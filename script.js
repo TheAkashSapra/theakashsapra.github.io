@@ -106,5 +106,26 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // 4. Pinterest Masonry Image Load & Layout Observer
+    const initPinterestMasonry = () => {
+        const grid = document.querySelector('.projects-grid');
+        if (!grid) return;
+
+        const images = grid.querySelectorAll('.project-thumbnail-img');
+        images.forEach(img => {
+            if (img.complete) {
+                img.style.opacity = '1';
+            } else {
+                img.style.opacity = '0';
+                img.style.transition = 'opacity 0.5s ease, transform 0.4s ease';
+                img.addEventListener('load', () => {
+                    img.style.opacity = '1';
+                });
+            }
+        });
+    };
+
+    initPinterestMasonry();
 });
 

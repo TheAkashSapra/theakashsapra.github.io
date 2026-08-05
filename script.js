@@ -94,6 +94,27 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
         document.addEventListener('click', handleInitialClick, { once: true });
+
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+        if (!bgAudio.paused) {
+            bgAudio.pause();
+            musicBtn.classList.remove('playing');
+        }
+    } else {
+        // Tab is now visible; resume playback with fade-in if it was paused
+        if (bgAudio.paused) {
+            playMusicWithFade();
+        }
+    }
+});
+    if (document.hidden) {
+        if (!bgAudio.paused) {
+            bgAudio.pause();
+            musicBtn.classList.remove('playing');
+        }
+    }
+});
     }
 
     // 3. Navigation Tabs Active State Handler
@@ -186,19 +207,19 @@ document.addEventListener('DOMContentLoaded', () => {
             };
 
             const sectionObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const sectionId = entry.target.getAttribute('id');
-                        const matchingNavItem = document.querySelector(`.mobile-nav-item[href="#${sectionId}"]`);
-                        if (matchingNavItem) {
-                            setActiveNavItem(matchingNavItem);
-                        }
+                const visible = entries.filter(e => e.isIntersecting);
+                if (visible.length === 0) return;
+                const best = visible.reduce((prev, curr) => (curr.intersectionRatio > (prev?.intersectionRatio || 0) ? curr : prev), null);
+                if (best) {
+                    const sectionId = best.target.getAttribute('id');
+                    const matchingNavItem = document.querySelector(`.mobile-nav-item[href="#${sectionId}"]`);
+                    if (matchingNavItem) {
+                        setActiveNavItem(matchingNavItem);
                     }
-                });
+                }
             }, observerOptions);
 
             sections.forEach(sec => sectionObserver.observe(sec));
         }
     }
-});
 

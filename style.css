@@ -361,23 +361,11 @@ body.projects-page {
 
 
 
-/* Header & Sticky Nav for Projects & Experience Page */
-.site-header {
+/* Floating Back to Profil/* .site-header removed - back button now fixed */
+.nav-back-btn {
     position: fixed;
     top: 1.5rem;
-    left: 0;
-    right: 0;
-    width: 100%;
-    max-width: 1050px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    z-index: 90;
-}
-
-.nav-back-btn {
+    right: 2.2rem;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -392,39 +380,13 @@ body.projects-page {
     font-size: 0.9rem;
     font-weight: 500;
     transition: all 0.3s ease;
+    z-index: 90;
 }
 
 .nav-back-btn:hover {
     background: rgba(56, 189, 248, 0.15);
     border-color: rgba(56, 189, 248, 0.4);
     transform: translateX(-3px);
-}
-
-.header-nav-tabs {
-    display: flex;
-    gap: 0.5rem;
-    background: rgba(15, 23, 42, 0.75);
-    border: 1px solid var(--card-border);
-    padding: 0.35rem 0.5rem;
-    border-radius: 24px;
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-}
-
-.nav-tab {
-    padding: 0.45rem 1rem;
-    border-radius: 18px;
-    color: rgba(248, 250, 252, 0.8);
-    text-decoration: none;
-    font-size: 0.88rem;
-    font-weight: 500;
-    transition: all 0.3s ease;
-}
-
-.nav-tab:hover, .nav-tab.active {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.1);
 }
 
 /* Page Content Layout */
@@ -1158,37 +1120,18 @@ body.projects-page {
         overflow-x: hidden;
     }
 
-    .site-header {
-        position: relative;
-        top: 0;
-        left: 0;
-        right: 0;
-        width: 100%;
-        margin: 0 auto;
-        padding: 1rem 1rem 0.5rem 1rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.8rem;
-    }
-
-    .header-nav-tabs {
-        width: 100%;
-        max-width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        padding: 0.35rem;
-        gap: 0.25rem;
-    }
-
-    .nav-tab {
-        padding: 0.35rem 0.65rem;
-        font-size: 0.78rem;
+    .nav-back-btn {
+        top: 1.2rem;
+        left: 1.2rem;
+        padding: 0.5rem 0.9rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        z-index: 100;
     }
 
     .content-container {
         margin: 1rem auto 3rem auto;
-        padding: 0 1rem;
+        padding: 0 0.85rem;
         width: 100%;
         max-width: 100%;
     }
@@ -1242,7 +1185,7 @@ body.projects-page {
 
 @media (max-width: 480px) {
     .content-container {
-        padding: 0 0.75rem 2.5rem 0.75rem;
+        padding: 0 0.75rem 5.5rem 0.75rem;
     }
 
     .project-card {
@@ -1262,6 +1205,133 @@ body.projects-page {
 
     .metric-item {
         width: 100%;
+    }
+}
+
+/* Mobile-Only Bottom Navigation (Full Screen Width) */
+.mobile-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        box-sizing: border-box;
+        z-index: 999;
+        pointer-events: auto;
+        animation: fadeInUpNav 0.5s ease forwards;
+    }
+
+    .mobile-nav-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        width: 100%;
+        height: 64px;
+        padding: 0 0.5rem calc(0.2rem + env(safe-area-inset-bottom, 0px)) 0.5rem;
+        background: rgba(13, 15, 23, 0.94);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6),
+                    0 0 20px rgba(56, 189, 248, 0.12);
+        box-sizing: border-box;
+    }
+
+    .mobile-nav-indicator {
+        position: absolute;
+        top: 6px;
+        left: 0;
+        width: 64px;
+        height: 50px;
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.22));
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        border-radius: 18px;
+        box-shadow: 0 0 20px rgba(56, 189, 248, 0.35),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        transition: transform 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .mobile-nav-item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        color: rgba(248, 250, 252, 0.5);
+        text-decoration: none;
+        z-index: 2;
+        transition: color 0.3s ease;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-nav-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .mobile-nav-icon svg {
+        width: 19px;
+        height: 19px;
+        stroke: currentColor;
+        transition: stroke 0.3s ease, transform 0.3s ease;
+    }
+
+    .mobile-nav-label {
+        font-size: 0.64rem;
+        font-weight: 600;
+        margin-top: 2px;
+        opacity: 0;
+        transform: translateY(4px);
+        transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
+        white-space: nowrap;
+    }
+
+    .mobile-nav-item.active {
+        color: #ffffff;
+    }
+
+    .mobile-nav-item.active .mobile-nav-icon {
+        color: var(--accent-blue);
+        transform: translateY(-2px) scale(1.1);
+    }
+
+    .mobile-nav-item.active .mobile-nav-icon svg {
+        stroke: var(--accent-blue);
+    }
+
+    .mobile-nav-item.active .mobile-nav-label {
+        opacity: 1;
+        transform: translateY(0);
+        color: var(--accent-blue);
+    }
+}
+
+@keyframes fadeInUpNav {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 

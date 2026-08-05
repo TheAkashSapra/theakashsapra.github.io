@@ -127,5 +127,78 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     initPinterestMasonry();
+
+    // 5. Mobile-Only Floating Bottom Navigation Controller
+    const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
+    const mobileNavIndicator = document.getElementById('mobileNavIndicator');
+    const mobileNavContainer = document.querySelector('.mobile-nav-container');
+
+    if (mobileNavItems.length > 0 && mobileNavIndicator && mobileNavContainer) {
+        const updateIndicatorPosition = (targetItem) => {
+            if (!targetItem) return;
+            const containerRect = mobileNavContainer.getBoundingClientRect();
+            const itemRect = targetItem.getBoundingClientRect();
+            const indicatorWidth = 64; // Indicator pill width matching CSS
+            const offsetLeft = (itemRect.left - containerRect.left) + (itemRect.width / 2) - (indicatorWidth / 2);
+            mobileNavIndicator.style.transform = `translateX(${offsetLeft}px)`;
+        };
+
+        const setActiveNavItem = (targetItem) => {
+            mobileNavItems.forEach(item => item.classList.remove('active'));
+            targetItem.classList.add('active');
+            updateIndicatorPosition(targetItem);
+        };
+
+        // Initialize indicator position for active item on load
+        const initialActive = document.querySelector('.mobile-nav-item.active') || mobileNavItems[0];
+        if (initialActive) {
+            setTimeout(() => updateIndicatorPosition(initialActive), 100);
+        }
+
+        // Recalculate indicator position on window resize or orientation change
+        window.addEventListener('resize', () => {
+            const currentActive = document.querySelector('.mobile-nav-item.active');
+            if (currentActive) updateIndicatorPosition(currentActive);
+        });
+
+        // Click event listener on bottom nav items
+        mobileNavItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    e.preventDefault();
+                    const targetSection = document.querySelector(href);
+                    if (targetSection) {
+                        setActiveNavItem(this);
+                        targetSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Scroll IntersectionObserver to auto-slide indicator to active section while scrolling
+        const sections = document.querySelectorAll('section[id]');
+        if (sections.length > 0 && 'IntersectionObserver' in window) {
+            const observerOptions = {
+                root: null,
+                rootMargin: '-20% 0px -50% 0px',
+                threshold: 0.1
+            };
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const sectionId = entry.target.getAttribute('id');
+                        const matchingNavItem = document.querySelector(`.mobile-nav-item[href="#${sectionId}"]`);
+                        if (matchingNavItem) {
+                            setActiveNavItem(matchingNavItem);
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(sec => sectionObserver.observe(sec));
+        }
+    }
 });
 

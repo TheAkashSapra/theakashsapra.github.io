@@ -248,7 +248,7 @@ body.projects-page {
 /* Circular Music Button & Animated Wave Icon */
 .music-btn {
     position: fixed;
-    top: 2rem;
+    top: 4.5rem;
     right: 2.2rem;
     width: 48px;
     height: 48px;
@@ -393,7 +393,7 @@ body.projects-page {
 .content-container {
     width: 100%;
     max-width: 1050px;
-    margin: 6.5rem auto 4rem auto;
+    margin: 9rem auto 4rem auto;
     padding: 0 1.5rem;
     display: flex;
     flex-direction: column;
@@ -428,7 +428,7 @@ body.projects-page {
     display: flex;
     flex-direction: column;
     gap: 2rem;
-    scroll-margin-top: 6.5rem;
+    scroll-margin-top: 9rem;
     animation: fadeInUp 0.9s ease forwards;
 }
 

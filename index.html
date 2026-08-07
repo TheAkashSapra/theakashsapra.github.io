@@ -54,9 +54,30 @@
                         <span>Explore Projects & Experience</span>
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                     </a>
+                    <div class="summary-btn-wrapper">
+                        <button id="summary-btn" class="summary-pill-btn" aria-label="View Professional Summary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                            Professional Summary
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
     </main>
+
+    <div id="modal-overlay" class="modal-overlay" aria-modal="true" role="dialog" aria-label="Professional Summary">
+        <div class="modal-content">
+            <h2 class="modal-title">Professional Summary</h2>
+            <p class="modal-summary-text">
+                Machine Learning Engineer (B.Tech CSE, graduating 2026) specializing in retrieval-augmented and agentic LLM systems. Built LLM CiteShield, a full-stack pipeline (Llama 3.3&nbsp;+&nbsp;Groq) that verifies brand claims across the live web via a custom citation-tracking metric, and StudioOps AI, a memory-driven agent with a custom persistent memory architecture — one of five deployed AI systems built to date. Certified by Stanford (ML, NLP) and UC Boulder (Computer Vision). Proficient in Python, MLOps (Kubernetes, MLflow), and full-stack deployment (React, FastAPI).
+            </p>
+            <div class="modal-footer">
+                <button id="close-modal" class="take-back-btn" aria-label="Close summary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    Take me back
+                </button>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

@@ -238,12 +238,36 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (matchingNavItem) {
                         setActiveNavItem(matchingNavItem);
                     }
+                    document.querySelectorAll('.desktop-nav-link').forEach(link => {
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        } else {
+                            link.classList.remove('active');
+                        }
+                    });
                 }
             }, observerOptions);
 
             sections.forEach(sec => sectionObserver.observe(sec));
         }
     }
+
+    // Desktop Top Navigation Smooth Scroll Handler
+    const desktopNavLinks = document.querySelectorAll('.desktop-nav-link');
+    desktopNavLinks.forEach(link => {
+        link.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href && href.startsWith('#')) {
+                e.preventDefault();
+                const targetSection = document.querySelector(href);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                    desktopNavLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            }
+        });
+    });
 
     // ─────────────────────────────────────────────
     // 6. Professional Summary Modal

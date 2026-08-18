@@ -579,15 +579,50 @@ body.projects-page {
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px), (orientation: portrait) and (max-width: 900px) {
+    .page-container {
+        padding: 1rem 0.8rem;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
     .pc-card-wrapper {
-        max-width: 350px;
+        max-width: 340px;
+        width: 100%;
+        --card-opacity: 0.95;
+    }
+
+    .pc-behind {
+        opacity: 0.85;
+        inset: -15px;
     }
 
     .pc-card {
-        height: 78svh;
-        max-height: 540px;
-        min-height: 480px;
+        height: auto;
+        min-height: unset;
+        max-height: calc(100svh - 90px);
+        aspect-ratio: 762 / 1128;
+        width: 100%;
+    }
+
+    .pc-avatar-content {
+        height: 100%;
+        width: 100%;
+        top: 0;
+        bottom: 0;
+    }
+
+    .pc-avatar-content .avatar {
+        top: 0;
+        bottom: 0;
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        object-position: top center;
+        transform: translateX(calc(-50% + (var(--pointer-from-left) - 0.5) * 4px));
     }
 
     .pc-front-layer {
@@ -595,26 +630,32 @@ body.projects-page {
     }
 
     .pc-bottom-hub {
-        padding: 11px 12px;
+        padding: 10px 12px;
         gap: 8px;
+        border-radius: 18px;
     }
 
     .pc-user-name {
-        font-size: 1.18rem;
+        font-size: 1.15rem;
     }
 
     .pc-user-role {
-        font-size: 0.75rem;
+        font-size: 0.72rem;
+    }
+
+    .pc-icon-link {
+        width: 30px;
+        height: 30px;
     }
 
     .pc-cta-btn {
-        font-size: 0.7rem;
-        padding: 0.55rem 0.5rem;
+        font-size: 0.68rem;
+        padding: 0.5rem 0.45rem;
     }
 
     .pc-summary-btn {
-        font-size: 0.7rem;
-        padding: 0.55rem 0.5rem;
+        font-size: 0.68rem;
+        padding: 0.5rem 0.45rem;
     }
 }
 

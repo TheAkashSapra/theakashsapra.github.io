@@ -339,6 +339,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const INITIAL_TAU = 0.6;
         let initialUntil = 0;
 
+        let isHovered = false;
+        let isTouching = false;
+        let autoAngle = 0;
+
+        const isVerticalOrTouchScreen = () => {
+            return window.innerWidth <= 768 || window.matchMedia('(pointer: coarse)').matches || (window.innerHeight > window.innerWidth);
+        };
+
         const setVarsFromXY = (x, y) => {
             const width = shell.clientWidth || 1;
             const height = shell.clientHeight || 1;
@@ -357,8 +365,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 '--pointer-from-center': `${clamp(Math.hypot(percentY - 50, percentX - 50) / 50, 0, 1)}`,
                 '--pointer-from-top': `${percentY / 100}`,
                 '--pointer-from-left': `${percentX / 100}`,
-                '--rotate-x': `${round(-(centerX / 5))}deg`,
-                '--rotate-y': `${round(centerY / 4)}deg`
+                '--rotate-x': `${round(-(centerX / 5.5))}deg`,
+                '--rotate-y': `${round(centerY / 4.5)}deg`
             };
 
             for (const [k, v] of Object.entries(properties)) {
@@ -372,6 +380,18 @@ document.addEventListener('DOMContentLoaded', () => {
             const dt = (ts - lastTs) / 1000;
             lastTs = ts;
 
+            // Automatic slow ambient motion on vertical/mobile screens when not touched/hovered
+            const onVertical = isVerticalOrTouchScreen();
+            if (onVertical && !isHovered && !isTouching) {
+                autoAngle += dt * 0.7; // slow, organic, continuous sweep
+                const w = shell.clientWidth || 340;
+                const h = shell.clientHeight || 500;
+                const radX = w * 0.26;
+                const radY = h * 0.2;
+                targetX = (w / 2) + Math.sin(autoAngle) * radX;
+                targetY = (h / 2) + Math.cos(autoAngle * 0.8) * radY;
+            }
+
             const tau = ts < initialUntil ? INITIAL_TAU : DEFAULT_TAU;
             const k = 1 - Math.exp(-dt / tau);
 
@@ -382,7 +402,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const stillFar = Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05;
 
-            if (stillFar || document.hasFocus()) {
+            if (onVertical || stillFar || isHovered || document.hasFocus()) {
                 rafId = requestAnimationFrame(step);
             } else {
                 running = false;
@@ -431,6 +451,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let leaveRaf = null;
 
         shell.addEventListener('pointerenter', (event) => {
+            isHovered = true;
             shell.classList.add('active');
             wrap.classList.add('active');
             shell.classList.add('entering');
@@ -449,23 +470,49 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         shell.addEventListener('pointerleave', () => {
-            toCenter();
-            const checkSettle = () => {
-                const settled = Math.hypot(targetX - currentX, targetY - currentY) < 0.6;
-                if (settled) {
-                    shell.classList.remove('active');
-                    wrap.classList.remove('active');
-                    leaveRaf = null;
-                } else {
-                    leaveRaf = requestAnimationFrame(checkSettle);
-                }
-            };
-            if (leaveRaf) cancelAnimationFrame(leaveRaf);
-            leaveRaf = requestAnimationFrame(checkSettle);
+            isHovered = false;
+            if (!isVerticalOrTouchScreen()) {
+                toCenter();
+                const checkSettle = () => {
+                    const settled = Math.hypot(targetX - currentX, targetY - currentY) < 0.6;
+                    if (settled) {
+                        shell.classList.remove('active');
+                        wrap.classList.remove('active');
+                        leaveRaf = null;
+                    } else {
+                        leaveRaf = requestAnimationFrame(checkSettle);
+                    }
+                };
+                if (leaveRaf) cancelAnimationFrame(leaveRaf);
+                leaveRaf = requestAnimationFrame(checkSettle);
+            } else {
+                start();
+            }
         });
 
+        // Touch event handlers
+        shell.addEventListener('touchstart', (e) => {
+            isTouching = true;
+            if (e.touches && e.touches[0]) {
+                const rect = shell.getBoundingClientRect();
+                setTarget(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
+            }
+        }, { passive: true });
+
+        shell.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches[0]) {
+                const rect = shell.getBoundingClientRect();
+                setTarget(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
+            }
+        }, { passive: true });
+
+        shell.addEventListener('touchend', () => {
+            isTouching = false;
+            start();
+        }, { passive: true });
+
         // Gyroscope tilt on mobile
-        const mobileTiltSensitivity = 5;
+        const mobileTiltSensitivity = 4;
         window.addEventListener('deviceorientation', (event) => {
             const { beta, gamma } = event;
             if (beta == null || gamma == null) return;
@@ -476,12 +523,13 @@ document.addEventListener('DOMContentLoaded', () => {
             setTarget(x, y);
         });
 
-        // Initial entrance motion
+        // Initial entrance motion & start automatic ambient loop
         const initialX = (shell.clientWidth || 360) - ANIMATION_CONFIG.INITIAL_X_OFFSET;
         const initialY = ANIMATION_CONFIG.INITIAL_Y_OFFSET;
         setImmediate(initialX, initialY);
         toCenter();
         beginInitial(ANIMATION_CONFIG.INITIAL_DURATION);
+        start();
     };
 
     initProfileCardTilt();

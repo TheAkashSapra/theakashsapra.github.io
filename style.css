@@ -594,15 +594,15 @@ body.projects-page {
 @keyframes mobile-sunpillar-wave {
     0% {
         background-position: 0% 50%, center, 0% 0%;
-        filter: brightness(1.25) contrast(2.2) saturate(1.45);
+        filter: brightness(1.15) contrast(1.8) saturate(1.3);
     }
     50% {
         background-position: 100% 50%, center, 50% 50%;
-        filter: brightness(1.45) contrast(2.5) saturate(1.75);
+        filter: brightness(1.3) contrast(2.0) saturate(1.5);
     }
     100% {
         background-position: 0% 50%, center, 100% 100%;
-        filter: brightness(1.25) contrast(2.2) saturate(1.45);
+        filter: brightness(1.15) contrast(1.8) saturate(1.3);
     }
 }
 
@@ -661,23 +661,72 @@ body.projects-page {
         ) !important;
     }
 
-    /* Continuous regular vivid colors on bottom half without requiring touch */
+    /* Continuous gentle vivid colors on bottom half using exclusively: Sea Green, Blue, White, Dark Purple */
     .pc-shine {
+        --mobile-sea-green: #10b981;
+        --mobile-blue: #38bdf8;
+        --mobile-white: #ffffff;
+        --mobile-dark-purple: #3b0764;
+
         -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.05) 30%, rgba(0, 0, 0, 0.5) 55%, rgba(0, 0, 0, 0.95) 85%, rgba(0, 0, 0, 1) 100%) !important;
         mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.05) 30%, rgba(0, 0, 0, 0.5) 55%, rgba(0, 0, 0, 0.95) 85%, rgba(0, 0, 0, 1) 100%) !important;
-        filter: brightness(0.95) contrast(1.4) saturate(1.25) opacity(0.9) !important;
-        animation: mobile-holo-bg 8s linear infinite !important;
+        background-image:
+            repeating-linear-gradient(
+                0deg,
+                var(--mobile-sea-green) calc(6% * 1),
+                var(--mobile-blue) calc(6% * 2),
+                var(--mobile-white) calc(6% * 3),
+                var(--mobile-dark-purple) calc(6% * 4),
+                var(--mobile-sea-green) calc(6% * 5)
+            ),
+            repeating-linear-gradient(
+                -45deg,
+                #0a0f24 0%,
+                #10b981 3.5%,
+                #38bdf8 5.5%,
+                #3b0764 9%,
+                #0a0f24 12%
+            ),
+            radial-gradient(
+                farthest-corner circle at 50% 80%,
+                rgba(255, 255, 255, 0.15) 12%,
+                rgba(56, 189, 248, 0.2) 40%,
+                rgba(59, 7, 100, 0.4) 100%
+            ) !important;
+        filter: brightness(0.95) contrast(1.35) saturate(1.2) opacity(0.9) !important;
+        animation: mobile-holo-bg 18s linear infinite !important;
         animation-play-state: running !important;
     }
 
     .pc-shine::before {
         opacity: 0.88 !important;
-        animation: mobile-sunpillar-wave 6s ease-in-out infinite alternate !important;
+        background-image:
+            linear-gradient(
+                45deg,
+                var(--mobile-sea-green),
+                var(--mobile-blue),
+                var(--mobile-white),
+                var(--mobile-dark-purple),
+                var(--mobile-sea-green),
+                var(--mobile-blue)
+            ),
+            radial-gradient(circle at 50% 75%, rgba(255, 255, 255, 0.8) 0%, rgba(59, 7, 100, 0.3) 85%),
+            var(--grain) !important;
+        animation: mobile-sunpillar-wave 16s ease-in-out infinite alternate !important;
     }
 
     .pc-shine::after {
         opacity: 0.75 !important;
-        animation: mobile-foil-shift 10s linear infinite !important;
+        background-image:
+            repeating-linear-gradient(
+                135deg,
+                var(--mobile-dark-purple) 0%,
+                var(--mobile-blue) 25%,
+                var(--mobile-white) 45%,
+                var(--mobile-sea-green) 70%,
+                var(--mobile-dark-purple) 100%
+            ) !important;
+        animation: mobile-foil-shift 22s linear infinite !important;
     }
 
     .pc-glare {

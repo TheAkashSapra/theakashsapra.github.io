@@ -527,5 +527,592 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initProfileCardTilt();
 
+    // ─────────────────────────────────────────────
+    // 8. Developer/AI Particle System Engine (Exact Reference Match)
+    // ─────────────────────────────────────────────
+    const initDeveloperAIParticleSystem = () => {
+        const canvas = document.getElementById('pc-particle-canvas');
+        const card = document.querySelector('.pc-card');
+        if (!canvas || !card) return;
+
+        const ctx = canvas.getContext('2d', { alpha: true });
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let isMobile = false;
+
+        let symbolParticles = [];
+        let portraitParticles = [];
+
+        // Interactive physics state
+        let mouseX = -9999;
+        let mouseY = -9999;
+        let targetMouseX = -9999;
+        let targetMouseY = -9999;
+        let mouseActive = false;
+
+        // Gravity / Mobile device motion vector
+        let gravityX = 0;
+        let gravityY = 0;
+        let targetGravityX = 0;
+        let targetGravityY = 0;
+
+        const checkMobile = () => {
+            return window.innerWidth <= 768 ||
+                window.matchMedia('(max-width: 768px), (orientation: portrait) and (max-width: 1024px)').matches ||
+                (window.innerHeight > window.innerWidth && window.innerWidth <= 1024);
+        };
+
+        const resizeCanvas = () => {
+            const rect = card.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+            width = rect.width;
+            height = rect.height;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            canvas.style.width = `${width}px`;
+            canvas.style.height = `${height}px`;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            isMobile = checkMobile();
+        };
+
+        // Color palettes per symbol region to match reference image
+        const REGION_PALETTES = {
+            topLeft: [
+                { r: 232, g: 121, b: 249 }, // Magenta #e879f9
+                { r: 168, g: 85, b: 247 },  // Violet #a855f7
+                { r: 6, g: 182, b: 212 },    // Cyan #06b6d4
+                { r: 255, g: 255, b: 255 },  // White #ffffff
+                { r: 59, g: 7, b: 100 }      // Dark Purple
+            ],
+            topRight: [
+                { r: 56, g: 189, b: 248 },  // Sky Blue #38bdf8
+                { r: 0, g: 240, b: 255 },    // Neon Cyan #00f0ff
+                { r: 20, g: 184, b: 166 },  // Teal #14b8a6
+                { r: 255, g: 255, b: 255 },  // White #ffffff
+                { r: 37, g: 99, b: 235 }     // Blue #2563eb
+            ],
+            centerFace: [
+                { r: 255, g: 255, b: 255 },  // Bright White #ffffff
+                { r: 34, g: 211, b: 238 },   // Cyan #22d3ee
+                { r: 16, g: 185, b: 129 },   // Sea Green #10b981
+                { r: 255, g: 255, b: 255 },  // Extra White for glow
+                { r: 147, g: 197, b: 253 }   // Soft Blue #93c5fd
+            ],
+            bottomLeft: [
+                { r: 16, g: 185, b: 129 },   // Sea Green #10b981
+                { r: 5, g: 150, b: 105 },    // Emerald #059669
+                { r: 6, g: 182, b: 212 },    // Cyan #06b6d4
+                { r: 255, g: 255, b: 255 },  // White #ffffff
+                { r: 45, g: 212, b: 191 }   // Teal #2dd4bf
+            ],
+            bottomRight: [
+                { r: 37, g: 99, b: 235 },    // Vivid Blue #2563eb
+                { r: 56, g: 189, b: 248 },   // Sky Blue #38bdf8
+                { r: 139, g: 92, b: 246 },   // Purple #8b5cf6
+                { r: 255, g: 255, b: 255 },  // White #ffffff
+                { r: 59, g: 7, b: 100 }      // Dark Purple #3b0764
+            ],
+            topHead: [
+                { r: 16, g: 185, b: 129 },   // Sea Green #10b981
+                { r: 6, g: 182, b: 212 },    // Cyan #06b6d4
+                { r: 255, g: 255, b: 255 }   // White #ffffff
+            ]
+        };
+
+        // Generate the exact bold, unmistakably defined developer brackets and slashes
+        const buildSymbolParticles = () => {
+            const offCanvas = document.createElement('canvas');
+            const offCtx = offCanvas.getContext('2d');
+            const offW = 360;
+            const offH = 520;
+            offCanvas.width = offW;
+            offCanvas.height = offH;
+
+            const symbols = [
+                {
+                    name: 'topLeft',
+                    // Defined </ tag
+                    draw: (c) => {
+                        c.save();
+                        c.translate(offW * 0.19, offH * 0.20);
+                        c.lineWidth = 10;
+                        c.lineCap = 'round';
+                        c.lineJoin = 'miter';
+                        c.miterLimit = 4;
+                        c.strokeStyle = '#ffffff';
+                        
+                        // Bracket <
+                        c.beginPath();
+                        c.moveTo(-2, -24);
+                        c.lineTo(-24, 0);
+                        c.lineTo(-2, 24);
+                        c.stroke();
+
+                        // Slash /
+                        c.beginPath();
+                        c.moveTo(22, -24);
+                        c.lineTo(8, 24);
+                        c.stroke();
+                        c.restore();
+                    }
+                },
+                {
+                    name: 'topRight',
+                    // Defined /> tag
+                    draw: (c) => {
+                        c.save();
+                        c.translate(offW * 0.81, offH * 0.20);
+                        c.lineWidth = 10;
+                        c.lineCap = 'round';
+                        c.lineJoin = 'miter';
+                        c.miterLimit = 4;
+                        c.strokeStyle = '#ffffff';
+
+                        // Slash /
+                        c.beginPath();
+                        c.moveTo(-8, -24);
+                        c.lineTo(-22, 24);
+                        c.stroke();
+
+                        // Bracket >
+                        c.beginPath();
+                        c.moveTo(2, -24);
+                        c.lineTo(24, 0);
+                        c.lineTo(2, 24);
+                        c.stroke();
+                        c.restore();
+                    }
+                },
+                {
+                    name: 'centerFace',
+                    // Highly defined, clean < / > spanning across lower face/chin
+                    draw: (c) => {
+                        c.save();
+                        c.translate(offW * 0.50, offH * 0.49);
+                        c.lineWidth = 10;
+                        c.lineCap = 'round';
+                        c.lineJoin = 'miter';
+                        c.miterLimit = 4;
+                        c.strokeStyle = '#ffffff';
+
+                        // Left Bracket <
+                        c.beginPath();
+                        c.moveTo(-24, -22);
+                        c.lineTo(-44, 0);
+                        c.lineTo(-24, 22);
+                        c.stroke();
+
+                        // Center Slash /
+                        c.beginPath();
+                        c.moveTo(8, -25);
+                        c.lineTo(-8, 25);
+                        c.stroke();
+
+                        // Right Bracket >
+                        c.beginPath();
+                        c.moveTo(24, -22);
+                        c.lineTo(44, 0);
+                        c.lineTo(24, 22);
+                        c.stroke();
+                        c.restore();
+                    }
+                },
+                {
+                    name: 'bottomLeft',
+                    // Defined Square / Angle Bracket on Left Shoulder
+                    draw: (c) => {
+                        c.save();
+                        c.translate(offW * 0.18, offH * 0.81);
+                        c.lineWidth = 11;
+                        c.lineCap = 'round';
+                        c.lineJoin = 'miter';
+                        c.strokeStyle = '#ffffff';
+
+                        // Square Bracket [
+                        c.beginPath();
+                        c.moveTo(18, -32);
+                        c.lineTo(-20, -32);
+                        c.lineTo(-20, 32);
+                        c.lineTo(18, 32);
+                        c.stroke();
+
+                        // Inner Slash /
+                        c.beginPath();
+                        c.moveTo(16, -14);
+                        c.lineTo(4, 14);
+                        c.stroke();
+                        c.restore();
+                    }
+                },
+                {
+                    name: 'bottomRight',
+                    // Defined Square / Angle Bracket on Right Shoulder
+                    draw: (c) => {
+                        c.save();
+                        c.translate(offW * 0.82, offH * 0.81);
+                        c.lineWidth = 11;
+                        c.lineCap = 'round';
+                        c.lineJoin = 'miter';
+                        c.strokeStyle = '#ffffff';
+
+                        // Square Bracket ]
+                        c.beginPath();
+                        c.moveTo(-18, -32);
+                        c.lineTo(20, -32);
+                        c.lineTo(20, 32);
+                        c.lineTo(-18, 32);
+                        c.stroke();
+
+                        // Inner Slash /
+                        c.beginPath();
+                        c.moveTo(-4, -14);
+                        c.lineTo(-16, 14);
+                        c.stroke();
+                        c.restore();
+                    }
+                },
+                {
+                    name: 'topHead',
+                    draw: (c) => {
+                        c.save();
+                        c.translate(offW * 0.50, offH * 0.04);
+                        c.lineWidth = 8;
+                        c.lineCap = 'round';
+                        c.strokeStyle = '#ffffff';
+                        c.beginPath();
+                        c.moveTo(-20, 0);
+                        c.lineTo(-5, 0);
+                        c.stroke();
+                        c.beginPath();
+                        c.moveTo(5, 0);
+                        c.lineTo(20, 0);
+                        c.stroke();
+                        c.restore();
+                    }
+                }
+            ];
+
+            symbolParticles = [];
+
+            symbols.forEach(sym => {
+                offCtx.clearRect(0, 0, offW, offH);
+                sym.draw(offCtx);
+
+                const imgData = offCtx.getImageData(0, 0, offW, offH).data;
+                const palette = REGION_PALETTES[sym.name] || REGION_PALETTES.centerFace;
+                const step = 1.8;
+
+                for (let y = 0; y < offH; y += step) {
+                    for (let x = 0; x < offW; x += step) {
+                        const idx = (Math.floor(y) * offW + Math.floor(x)) * 4;
+                        const alpha = imgData[idx + 3];
+
+                        if (alpha > 60) {
+                            const normX = x / offW;
+                            const normY = y / offH;
+                            const col = palette[Math.floor(Math.random() * palette.length)];
+
+                            symbolParticles.push({
+                                normX: normX,
+                                normY: normY,
+                                x: normX * width,
+                                y: normY * height,
+                                vx: 0,
+                                vy: 0,
+                                size: 1.1 + Math.random() * 1.2,
+                                baseAlpha: 0.8 + Math.random() * 0.2,
+                                color: col,
+                                twinkleSpeed: 0.03 + Math.random() * 0.05,
+                                twinklePhase: Math.random() * Math.PI * 2,
+                                seedX: Math.random() * 1000,
+                                seedY: Math.random() * 1000,
+                                region: sym.name
+                            });
+                        }
+                    }
+                }
+            });
+        };
+
+        // Sample Portrait Image pixels for ambient background particles
+        const samplePortrait = () => {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.src = 'profile.png';
+
+            const onImgReady = () => {
+                const sampleW = 120;
+                const sampleH = 170;
+                const off = document.createElement('canvas');
+                off.width = sampleW;
+                off.height = sampleH;
+                const octx = off.getContext('2d');
+                octx.drawImage(img, 0, 0, sampleW, sampleH);
+
+                let imgData;
+                try {
+                    imgData = octx.getImageData(0, 0, sampleW, sampleH).data;
+                } catch (e) {
+                    portraitParticles = [];
+                    return;
+                }
+
+                portraitParticles = [];
+                for (let y = 0; y < sampleH; y += 3) {
+                    for (let x = 0; x < sampleW; x += 3) {
+                        const idx = (y * sampleW + x) * 4;
+                        const r = imgData[idx];
+                        const g = imgData[idx + 1];
+                        const b = imgData[idx + 2];
+                        const a = imgData[idx + 3];
+
+                        if (a > 40) {
+                            const brightness = (r * 0.299 + g * 0.587 + b * 0.114) / 255;
+                            if (Math.random() < 0.25 * (brightness > 0.2 ? 1 : 0.3)) {
+                                const normX = x / sampleW;
+                                const normY = y / sampleH;
+                                portraitParticles.push({
+                                    normX: normX,
+                                    normY: normY,
+                                    x: normX * width,
+                                    y: normY * height,
+                                    vx: 0,
+                                    vy: 0,
+                                    size: 0.9 + Math.random() * 1.0,
+                                    baseAlpha: 0.25 + brightness * 0.35,
+                                    color: { r: 56, g: 189, b: 248 },
+                                    twinkleSpeed: 0.02 + Math.random() * 0.03,
+                                    twinklePhase: Math.random() * Math.PI * 2,
+                                    seedX: Math.random() * 500,
+                                    seedY: Math.random() * 500
+                                });
+                            }
+                        }
+                    }
+                }
+            };
+
+            img.onload = onImgReady;
+            if (img.complete) onImgReady();
+        };
+
+        // Continuous Vivid Color Wave Interpolator: Sea Green -> Blue -> White -> Dark Purple -> Sea Green
+        const VIVID_SPECTRUM = [
+            { r: 16, g: 185, b: 129 },    // Sea Green #10b981
+            { r: 14, g: 165, b: 233 },    // Sky/Electric Blue #0ea5e9
+            { r: 37, g: 99, b: 235 },     // Vivid Blue #2563eb
+            { r: 255, g: 255, b: 255 },   // Starlight White #ffffff
+            { r: 168, g: 85, b: 247 },    // Violet #a855f7
+            { r: 59, g: 7, b: 100 },      // Dark Purple #3b0764
+            { r: 16, g: 185, b: 129 }     // Loop back to Sea Green #10b981
+        ];
+
+        const getVividColor = (phase) => {
+            const p = ((phase % 1) + 1) % 1;
+            const numSegments = VIVID_SPECTRUM.length - 1;
+            const segment = p * numSegments;
+            const idx = Math.floor(segment);
+            const frac = segment - idx;
+            const c1 = VIVID_SPECTRUM[idx];
+            const c2 = VIVID_SPECTRUM[Math.min(idx + 1, VIVID_SPECTRUM.length - 1)];
+
+            return {
+                r: Math.round(c1.r + (c2.r - c1.r) * frac),
+                g: Math.round(c1.g + (c2.g - c1.g) * frac),
+                b: Math.round(c1.b + (c2.b - c1.b) * frac)
+            };
+        };
+
+        // Desktop mouse tracking & proximity repulsion
+        card.addEventListener('pointerenter', (e) => {
+            if (e.pointerType === 'touch' || isMobile) return;
+            mouseActive = true;
+            const rect = card.getBoundingClientRect();
+            targetMouseX = e.clientX - rect.left;
+            targetMouseY = e.clientY - rect.top;
+        });
+
+        card.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch' || isMobile) return;
+            mouseActive = true;
+            const rect = card.getBoundingClientRect();
+            targetMouseX = e.clientX - rect.left;
+            targetMouseY = e.clientY - rect.top;
+        });
+
+        card.addEventListener('pointerleave', () => {
+            mouseActive = false;
+            targetMouseX = -9999;
+            targetMouseY = -9999;
+        });
+
+        // Mobile Device Orientation / Gravity Handling
+        window.addEventListener('deviceorientation', (e) => {
+            if (!isMobile) return;
+            if (e.gamma !== null && e.beta !== null) {
+                targetGravityX = (e.gamma / 45) * 1.5;
+                targetGravityY = ((e.beta - 45) / 45) * 1.5;
+            }
+        });
+
+        // Main Animation Loop with Continuous Gentle Color Flow
+        let lastTime = 0;
+        let isVisible = true;
+        let animationFrameId = null;
+
+        const animate = (time) => {
+            if (!isVisible) {
+                animationFrameId = requestAnimationFrame(animate);
+                return;
+            }
+
+            if (lastTime === 0) lastTime = time;
+            const dt = Math.min((time - lastTime) / 1000, 0.1);
+            lastTime = time;
+
+            if (mouseActive) {
+                mouseX += (targetMouseX - mouseX) * 0.2;
+                mouseY += (targetMouseY - mouseY) * 0.2;
+            } else {
+                mouseX += (-9999 - mouseX) * 0.1;
+                mouseY += (-9999 - mouseY) * 0.1;
+            }
+
+            gravityX += (targetGravityX - gravityX) * 0.08;
+            gravityY += (targetGravityY - gravityY) * 0.08;
+
+            ctx.clearRect(0, 0, width, height);
+
+            const timeSec = time * 0.001;
+            const repulsionRadius = isMobile ? 50 : 75;
+            const repulsionRadiusSq = repulsionRadius * repulsionRadius;
+
+            // Gentle continuous color flow speed (approx 12s full gentle cycle)
+            const colorSpeed = isMobile ? 0.075 : 0.05;
+
+            // Render Ambient Portrait Particles
+            const portLen = portraitParticles.length;
+            for (let i = 0; i < portLen; i++) {
+                const p = portraitParticles[i];
+                const homeX = p.normX * width;
+                const homeY = p.normY * height;
+
+                const wobbleX = Math.sin(timeSec * 1.2 + p.seedX) * 1.0;
+                const wobbleY = Math.cos(timeSec * 1.0 + p.seedY) * 1.0;
+
+                let targetX = homeX + wobbleX;
+                let targetY = homeY + wobbleY;
+
+                if (isMobile) {
+                    const waveX = Math.sin(timeSec * 0.8 + p.normY * 3 + p.seedX) * 2.5;
+                    const waveY = Math.cos(timeSec * 0.6 + p.normX * 3 + p.seedY) * 2.5;
+                    targetX += gravityX * 10 + waveX;
+                    targetY += gravityY * 10 + waveY;
+                }
+
+                p.vx += (targetX - p.x) * 0.08;
+                p.vy += (targetY - p.y) * 0.08;
+                p.vx *= 0.8;
+                p.vy *= 0.8;
+                p.x += p.vx;
+                p.y += p.vy;
+
+                const twinkle = Math.sin(timeSec * 3 * p.twinkleSpeed * 50 + p.twinklePhase);
+                const alpha = Math.max(0.1, Math.min(0.8, p.baseAlpha + twinkle * 0.25));
+
+                // Dynamic flowing color on mobile/bottom half
+                const phase = (timeSec * colorSpeed + p.normY * 1.2 + p.normX * 0.5) % 1.0;
+                const dynColor = getVividColor(phase);
+
+                ctx.fillStyle = `rgba(${dynColor.r}, ${dynColor.g}, ${dynColor.b}, ${alpha.toFixed(3)})`;
+                ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+            }
+
+            // Render Dense Speckled Developer Symbol Brackets
+            const symLen = symbolParticles.length;
+            for (let i = 0; i < symLen; i++) {
+                const p = symbolParticles[i];
+                const homeX = p.normX * width;
+                const homeY = p.normY * height;
+
+                // High-frequency micro-jitter + slow organic wave
+                const jitterX = Math.sin(timeSec * 3.5 + p.seedX) * 0.8 + (Math.random() - 0.5) * 0.5;
+                const jitterY = Math.cos(timeSec * 3.0 + p.seedY) * 0.8 + (Math.random() - 0.5) * 0.5;
+
+                let targetX = homeX + jitterX;
+                let targetY = homeY + jitterY;
+
+                if (isMobile) {
+                    // Gentle continuous floating motion across the bottom half
+                    const floatWaveX = Math.sin(timeSec * 0.9 + p.normY * 3.5) * 3.5;
+                    const floatWaveY = Math.cos(timeSec * 0.7 + p.normX * 3.5) * 3.0;
+                    targetX += gravityX * 12 + floatWaveX;
+                    targetY += gravityY * 12 + floatWaveY;
+                }
+
+                // Mouse proximity repulsion (Desktop)
+                if (mouseActive) {
+                    const dx = p.x - mouseX;
+                    const dy = p.y - mouseY;
+                    const distSq = dx * dx + dy * dy;
+                    if (distSq < repulsionRadiusSq && distSq > 0.1) {
+                        const dist = Math.sqrt(distSq);
+                        const force = (1 - dist / repulsionRadius) * 24;
+                        targetX += (dx / dist) * force;
+                        targetY += (dy / dist) * force;
+                    }
+                }
+
+                p.vx += (targetX - p.x) * 0.1;
+                p.vy += (targetY - p.y) * 0.1;
+                p.vx *= 0.76;
+                p.vy *= 0.76;
+
+                p.x += p.vx;
+                p.y += p.vy;
+
+                // Sparkling twinkle
+                const twinkle = Math.sin(timeSec * 4 * p.twinkleSpeed * 50 + p.twinklePhase);
+                const alpha = Math.max(0.35, Math.min(1.0, p.baseAlpha + twinkle * 0.4));
+
+                // Dynamic chromatic color flow: Sea Green -> Blue -> White -> Dark Purple
+                const symbolPhase = (timeSec * colorSpeed + p.normY * 1.5 + p.normX * 0.7 + (p.seedX % 100) * 0.002) % 1.0;
+                const dynColor = isMobile ? getVividColor(symbolPhase) : (Math.random() < 0.35 ? getVividColor(symbolPhase) : p.color);
+
+                ctx.fillStyle = `rgba(${dynColor.r}, ${dynColor.g}, ${dynColor.b}, ${alpha.toFixed(3)})`;
+                ctx.fillRect(p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+            }
+
+            animationFrameId = requestAnimationFrame(animate);
+        };
+
+        document.addEventListener('visibilitychange', () => {
+            isVisible = !document.hidden;
+        });
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            symbolParticles.forEach(p => {
+                p.x = p.normX * width;
+                p.y = p.normY * height;
+            });
+            portraitParticles.forEach(p => {
+                p.x = p.normX * width;
+                p.y = p.normY * height;
+            });
+        });
+
+        resizeCanvas();
+        buildSymbolParticles();
+        samplePortrait();
+        animationFrameId = requestAnimationFrame(animate);
+    };
+
+    initDeveloperAIParticleSystem();
+
 });
 

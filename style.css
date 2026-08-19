@@ -188,7 +188,11 @@ body.projects-page {
 }
 
 .pc-card:hover,
-.pc-card.active {
+.pc-card.active,
+.pc-card-shell:hover .pc-card,
+.pc-card-shell.active .pc-card,
+.pc-card-wrapper:hover .pc-card,
+.pc-card-wrapper.active .pc-card {
     transition: none;
     transform: translateZ(0) rotateX(var(--rotate-y)) rotateY(var(--rotate-x));
     border-color: rgba(56, 189, 248, 0.4);
@@ -379,6 +383,19 @@ body.projects-page {
     z-index: 1;
     backdrop-filter: none;
     pointer-events: none;
+}
+
+.pc-particle-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+    mix-blend-mode: screen;
+    border-radius: var(--card-radius);
+    backface-visibility: hidden;
+    transform: translateZ(1px);
 }
 
 /* Front Layer: Dedicated container sitting cleanly on top */
@@ -579,39 +596,45 @@ body.projects-page {
     }
 }
 
-@keyframes mobile-holo-bg {
+@keyframes mobile-vivid-flow-1 {
     0% {
-        background-position: 0 0%, 0% 0%, center;
+        background-position: 0% 50%;
     }
     50% {
-        background-position: 0 100%, 100% 50%, center;
+        background-position: 100% 50%;
     }
     100% {
-        background-position: 0 0%, 200% 100%, center;
+        background-position: 0% 50%;
     }
 }
 
-@keyframes mobile-sunpillar-wave {
+@keyframes mobile-vivid-flow-2 {
     0% {
-        background-position: 0% 50%, center, 0% 0%;
-        filter: brightness(1.15) contrast(1.8) saturate(1.3);
+        background-position: 0% 0%;
+        opacity: 0.8;
     }
     50% {
-        background-position: 100% 50%, center, 50% 50%;
-        filter: brightness(1.3) contrast(2.0) saturate(1.5);
+        background-position: 100% 100%;
+        opacity: 0.95;
     }
     100% {
-        background-position: 0% 50%, center, 100% 100%;
-        filter: brightness(1.15) contrast(1.8) saturate(1.3);
+        background-position: 0% 0%;
+        opacity: 0.8;
     }
 }
 
-@keyframes mobile-foil-shift {
+@keyframes mobile-vivid-pulse {
     0% {
-        background-position: 0 0%, 0% 0%, center;
+        background-position: 0% 100%;
+        opacity: 0.7;
+    }
+    50% {
+        background-position: 100% 0%;
+        opacity: 0.9;
     }
     100% {
-        background-position: 0 100%, 100% 100%, center;
+        background-position: 0% 100%;
+        opacity: 0.7;
     }
 }
 
@@ -636,7 +659,11 @@ body.projects-page {
 
     .pc-card,
     .pc-card:hover,
-    .pc-card.active {
+    .pc-card.active,
+    .pc-card-shell:hover .pc-card,
+    .pc-card-shell.active .pc-card,
+    .pc-card-wrapper:hover .pc-card,
+    .pc-card-wrapper.active .pc-card {
         height: auto;
         min-height: unset;
         max-height: calc(100svh - 90px);
@@ -652,81 +679,86 @@ body.projects-page {
     }
 
     .pc-behind {
-        opacity: 0.75 !important;
+        opacity: 0.85 !important;
         inset: -15px;
         background: radial-gradient(
             circle at 50% 85%,
-            var(--behind-glow-color) 0%,
-            transparent 55%
+            rgba(16, 185, 129, 0.5) 0%,
+            rgba(56, 189, 248, 0.4) 30%,
+            rgba(59, 7, 100, 0.45) 60%,
+            transparent 75%
         ) !important;
     }
 
-    /* Continuous gentle vivid colors on bottom half using exclusively: Sea Green, Blue, White, Dark Purple */
+    /* Continuous gentle vivid colors on bottom half using strictly: Sea Green, Blue, White, Dark Purple */
     .pc-shine {
         --mobile-sea-green: #10b981;
-        --mobile-blue: #38bdf8;
+        --mobile-blue: #0ea5e9;
         --mobile-white: #ffffff;
         --mobile-dark-purple: #3b0764;
 
-        -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.05) 30%, rgba(0, 0, 0, 0.5) 55%, rgba(0, 0, 0, 0.95) 85%, rgba(0, 0, 0, 1) 100%) !important;
-        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.05) 30%, rgba(0, 0, 0, 0.5) 55%, rgba(0, 0, 0, 0.95) 85%, rgba(0, 0, 0, 1) 100%) !important;
-        background-image:
-            repeating-linear-gradient(
-                0deg,
-                var(--mobile-sea-green) calc(6% * 1),
-                var(--mobile-blue) calc(6% * 2),
-                var(--mobile-white) calc(6% * 3),
-                var(--mobile-dark-purple) calc(6% * 4),
-                var(--mobile-sea-green) calc(6% * 5)
-            ),
-            repeating-linear-gradient(
-                -45deg,
-                #0a0f24 0%,
-                #10b981 3.5%,
-                #38bdf8 5.5%,
-                #3b0764 9%,
-                #0a0f24 12%
-            ),
-            radial-gradient(
-                farthest-corner circle at 50% 80%,
-                rgba(255, 255, 255, 0.15) 12%,
-                rgba(56, 189, 248, 0.2) 40%,
-                rgba(59, 7, 100, 0.4) 100%
-            ) !important;
-        filter: brightness(0.95) contrast(1.35) saturate(1.2) opacity(0.9) !important;
-        animation: mobile-holo-bg 18s linear infinite !important;
+        position: absolute !important;
+        inset: 0 !important;
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 35%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.95) 80%, rgba(0, 0, 0, 1) 100%) !important;
+        mask-image: linear-gradient(180deg, transparent 0%, transparent 35%, rgba(0, 0, 0, 0.45) 55%, rgba(0, 0, 0, 0.95) 80%, rgba(0, 0, 0, 1) 100%) !important;
+        mix-blend-mode: screen !important;
+        background-blend-mode: normal !important;
+        filter: brightness(1.1) contrast(1.25) saturate(1.3) !important;
+        opacity: 0.95 !important;
+        background: linear-gradient(
+            135deg,
+            #10b981 0%,
+            #0ea5e9 20%,
+            #3b0764 42%,
+            #ffffff 58%,
+            #059669 72%,
+            #2563eb 88%,
+            #3b0764 100%
+        ) !important;
+        background-size: 300% 300% !important;
+        animation: mobile-vivid-flow-1 14s ease-in-out infinite !important;
         animation-play-state: running !important;
+        pointer-events: none !important;
     }
 
     .pc-shine::before {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
         opacity: 0.88 !important;
-        background-image:
-            linear-gradient(
-                45deg,
-                var(--mobile-sea-green),
-                var(--mobile-blue),
-                var(--mobile-white),
-                var(--mobile-dark-purple),
-                var(--mobile-sea-green),
-                var(--mobile-blue)
-            ),
-            radial-gradient(circle at 50% 75%, rgba(255, 255, 255, 0.8) 0%, rgba(59, 7, 100, 0.3) 85%),
-            var(--grain) !important;
-        animation: mobile-sunpillar-wave 16s ease-in-out infinite alternate !important;
+        mix-blend-mode: screen !important;
+        background-blend-mode: normal !important;
+        filter: none !important;
+        background: radial-gradient(
+            circle at 50% 85%,
+            #ffffff 0%,
+            #10b981 25%,
+            #2563eb 50%,
+            #3b0764 75%,
+            transparent 95%
+        ) !important;
+        background-size: 200% 200% !important;
+        animation: mobile-vivid-flow-2 16s ease-in-out infinite !important;
     }
 
     .pc-shine::after {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
         opacity: 0.75 !important;
-        background-image:
-            repeating-linear-gradient(
-                135deg,
-                var(--mobile-dark-purple) 0%,
-                var(--mobile-blue) 25%,
-                var(--mobile-white) 45%,
-                var(--mobile-sea-green) 70%,
-                var(--mobile-dark-purple) 100%
-            ) !important;
-        animation: mobile-foil-shift 22s linear infinite !important;
+        mix-blend-mode: overlay !important;
+        background-blend-mode: normal !important;
+        filter: none !important;
+        background: linear-gradient(
+            45deg,
+            #3b0764 0%,
+            #10b981 25%,
+            #ffffff 45%,
+            #38bdf8 70%,
+            #3b0764 100%
+        ) !important;
+        background-size: 250% 250% !important;
+        animation: mobile-vivid-pulse 18s ease-in-out infinite !important;
     }
 
     .pc-glare {

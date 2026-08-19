@@ -307,6 +307,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ─────────────────────────────────────────────
+    // ─────────────────────────────────────────────
     // 7. React Bits ProfileCard 3D Tilt Engine
     // ─────────────────────────────────────────────
     const initProfileCardTilt = () => {
@@ -318,7 +319,6 @@ document.addEventListener('DOMContentLoaded', () => {
             INITIAL_DURATION: 1200,
             INITIAL_X_OFFSET: 70,
             INITIAL_Y_OFFSET: 60,
-            DEVICE_BETA_OFFSET: 20,
             ENTER_TRANSITION_MS: 180
         };
 
@@ -340,11 +340,23 @@ document.addEventListener('DOMContentLoaded', () => {
         let initialUntil = 0;
 
         let isHovered = false;
-        let isTouching = false;
-        let autoAngle = 0;
 
-        const isVerticalOrTouchScreen = () => {
-            return window.innerWidth <= 768 || window.matchMedia('(pointer: coarse)').matches || (window.innerHeight > window.innerWidth);
+        const isVerticalOrMobile = () => {
+            return window.innerWidth <= 768 ||
+                window.matchMedia('(max-width: 768px), (orientation: portrait) and (max-width: 1024px)').matches ||
+                (window.innerHeight > window.innerWidth && window.innerWidth <= 1024);
+        };
+
+        const resetToCenter = () => {
+            wrap.style.setProperty('--pointer-x', '50%');
+            wrap.style.setProperty('--pointer-y', '50%');
+            wrap.style.setProperty('--background-x', '50%');
+            wrap.style.setProperty('--background-y', '50%');
+            wrap.style.setProperty('--pointer-from-center', '0');
+            wrap.style.setProperty('--pointer-from-top', '0.5');
+            wrap.style.setProperty('--pointer-from-left', '0.5');
+            wrap.style.setProperty('--rotate-x', '0deg');
+            wrap.style.setProperty('--rotate-y', '0deg');
         };
 
         const setVarsFromXY = (x, y) => {
@@ -375,22 +387,17 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         const step = (ts) => {
-            if (!running) return;
+            if (!running || isVerticalOrMobile()) {
+                running = false;
+                if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                return;
+            }
             if (lastTs === 0) lastTs = ts;
             const dt = (ts - lastTs) / 1000;
             lastTs = ts;
-
-            // Automatic slow ambient motion on vertical/mobile screens when not touched/hovered
-            const onVertical = isVerticalOrTouchScreen();
-            if (onVertical && !isHovered && !isTouching) {
-                autoAngle += dt * 0.7; // slow, organic, continuous sweep
-                const w = shell.clientWidth || 340;
-                const h = shell.clientHeight || 500;
-                const radX = w * 0.26;
-                const radY = h * 0.2;
-                targetX = (w / 2) + Math.sin(autoAngle) * radX;
-                targetY = (h / 2) + Math.cos(autoAngle * 0.8) * radY;
-            }
 
             const tau = ts < initialUntil ? INITIAL_TAU : DEFAULT_TAU;
             const k = 1 - Math.exp(-dt / tau);
@@ -402,7 +409,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const stillFar = Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05;
 
-            if (onVertical || stillFar || isHovered || document.hasFocus()) {
+            if (stillFar || isHovered) {
                 rafId = requestAnimationFrame(step);
             } else {
                 running = false;
@@ -415,6 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         const start = () => {
+            if (isVerticalOrMobile()) return;
             if (running) return;
             running = true;
             lastTs = 0;
@@ -422,12 +430,14 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         const setImmediate = (x, y) => {
+            if (isVerticalOrMobile()) return;
             currentX = x;
             currentY = y;
             setVarsFromXY(currentX, currentY);
         };
 
         const setTarget = (x, y) => {
+            if (isVerticalOrMobile()) return;
             targetX = x;
             targetY = y;
             start();
@@ -438,6 +448,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         const beginInitial = (durationMs) => {
+            if (isVerticalOrMobile()) return;
             initialUntil = performance.now() + durationMs;
             start();
         };
@@ -450,7 +461,9 @@ document.addEventListener('DOMContentLoaded', () => {
         let enterTimer = null;
         let leaveRaf = null;
 
+        // Desktop Pointer Listeners (ignored on mobile/vertical screens)
         shell.addEventListener('pointerenter', (event) => {
+            if (isVerticalOrMobile() || event.pointerType === 'touch') return;
             isHovered = true;
             shell.classList.add('active');
             wrap.classList.add('active');
@@ -465,71 +478,51 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         shell.addEventListener('pointermove', (event) => {
+            if (isVerticalOrMobile() || event.pointerType === 'touch') return;
             const { x, y } = getOffsets(event, shell);
             setTarget(x, y);
         });
 
-        shell.addEventListener('pointerleave', () => {
+        shell.addEventListener('pointerleave', (event) => {
+            if (isVerticalOrMobile() || event.pointerType === 'touch') return;
             isHovered = false;
-            if (!isVerticalOrTouchScreen()) {
-                toCenter();
-                const checkSettle = () => {
-                    const settled = Math.hypot(targetX - currentX, targetY - currentY) < 0.6;
-                    if (settled) {
-                        shell.classList.remove('active');
-                        wrap.classList.remove('active');
-                        leaveRaf = null;
-                    } else {
-                        leaveRaf = requestAnimationFrame(checkSettle);
-                    }
-                };
-                if (leaveRaf) cancelAnimationFrame(leaveRaf);
-                leaveRaf = requestAnimationFrame(checkSettle);
-            } else {
-                start();
+            toCenter();
+            const checkSettle = () => {
+                const settled = Math.hypot(targetX - currentX, targetY - currentY) < 0.6;
+                if (settled) {
+                    shell.classList.remove('active');
+                    wrap.classList.remove('active');
+                    leaveRaf = null;
+                } else {
+                    leaveRaf = requestAnimationFrame(checkSettle);
+                }
+            };
+            if (leaveRaf) cancelAnimationFrame(leaveRaf);
+            leaveRaf = requestAnimationFrame(checkSettle);
+        });
+
+        // Handle viewport resize / orientation change seamlessly
+        window.addEventListener('resize', () => {
+            if (isVerticalOrMobile()) {
+                if (rafId) cancelAnimationFrame(rafId);
+                running = false;
+                shell.classList.remove('active', 'entering');
+                wrap.classList.remove('active');
+                resetToCenter();
             }
         });
 
-        // Touch event handlers
-        shell.addEventListener('touchstart', (e) => {
-            isTouching = true;
-            if (e.touches && e.touches[0]) {
-                const rect = shell.getBoundingClientRect();
-                setTarget(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
-            }
-        }, { passive: true });
-
-        shell.addEventListener('touchmove', (e) => {
-            if (e.touches && e.touches[0]) {
-                const rect = shell.getBoundingClientRect();
-                setTarget(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
-            }
-        }, { passive: true });
-
-        shell.addEventListener('touchend', () => {
-            isTouching = false;
+        // Initial setup
+        if (isVerticalOrMobile()) {
+            resetToCenter();
+        } else {
+            const initialX = (shell.clientWidth || 360) - ANIMATION_CONFIG.INITIAL_X_OFFSET;
+            const initialY = ANIMATION_CONFIG.INITIAL_Y_OFFSET;
+            setImmediate(initialX, initialY);
+            toCenter();
+            beginInitial(ANIMATION_CONFIG.INITIAL_DURATION);
             start();
-        }, { passive: true });
-
-        // Gyroscope tilt on mobile
-        const mobileTiltSensitivity = 4;
-        window.addEventListener('deviceorientation', (event) => {
-            const { beta, gamma } = event;
-            if (beta == null || gamma == null) return;
-            const centerX = shell.clientWidth / 2;
-            const centerY = shell.clientHeight / 2;
-            const x = clamp(centerX + gamma * mobileTiltSensitivity, 0, shell.clientWidth);
-            const y = clamp(centerY + (beta - ANIMATION_CONFIG.DEVICE_BETA_OFFSET) * mobileTiltSensitivity, 0, shell.clientHeight);
-            setTarget(x, y);
-        });
-
-        // Initial entrance motion & start automatic ambient loop
-        const initialX = (shell.clientWidth || 360) - ANIMATION_CONFIG.INITIAL_X_OFFSET;
-        const initialY = ANIMATION_CONFIG.INITIAL_Y_OFFSET;
-        setImmediate(initialX, initialY);
-        toCenter();
-        beginInitial(ANIMATION_CONFIG.INITIAL_DURATION);
-        start();
+        }
     };
 
     initProfileCardTilt();

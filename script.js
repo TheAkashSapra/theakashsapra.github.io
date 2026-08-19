@@ -1,6 +1,27 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     // ─────────────────────────────────────────────
+    // 0. 4-Second Intro Loading Screen Lifecycle
+    // ─────────────────────────────────────────────
+    const initIntroLoader = () => {
+        const loader = document.getElementById('intro-loader');
+        if (!loader) return;
+
+        const INTRO_DURATION_MS = 4000;
+        const FADE_START_MS = 3300;
+
+        setTimeout(() => {
+            loader.classList.add('fade-out');
+        }, FADE_START_MS);
+
+        setTimeout(() => {
+            loader.style.display = 'none';
+        }, INTRO_DURATION_MS);
+    };
+
+    initIntroLoader();
+
+    // ─────────────────────────────────────────────
     // 1. Seamless Background Video Ping-Pong Switcher
     // ─────────────────────────────────────────────
     const vFwd = document.getElementById('v-fwd');

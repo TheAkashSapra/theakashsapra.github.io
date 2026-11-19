@@ -59,85 +59,352 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ─────────────────────────────────────────────
-    // 2. Background Music – Autoplay + Tab Visibility
+    // 2. Background Music Controller (Fades, State Persistence, Video & Tab Pause)
     // ─────────────────────────────────────────────
     const bgAudio = document.getElementById('bg-audio');
     const musicBtn = document.getElementById('music-toggle');
 
     if (bgAudio && musicBtn) {
-        const TARGET_VOLUME = 0.6;
-        const FADE_DURATION_MS = 5000;
+        const TARGET_VOLUME = 1.0; // 100% volume
+        const FADE_IN_DURATION_MS = 5000; // 5s fade in (0 -> 100)
+        const FADE_OUT_DURATION_MS = 3000; // 3s fade out (100 -> 0)
         let fadeInterval = null;
-        // Track whether the user manually paused (so we don't auto-resume in that case)
-        let userPaused = false;
+
+        // Detect if this page load is a refresh / reload
+        const isReload = (() => {
+            try {
+                const navEntries = performance.getEntriesByType('navigation');
+                if (navEntries && navEntries.length > 0) {
+                    return navEntries[0].type === 'reload';
+                }
+                return performance.navigation && performance.navigation.type === 1;
+            } catch (e) {
+                return false;
+            }
+        })();
+
+        // On refresh, reset muted state so music toggles on automatically
+        if (isReload) {
+            try {
+                sessionStorage.removeItem('portfolio_music_user_muted');
+                sessionStorage.removeItem('portfolio_music_saved_time');
+            } catch (e) {}
+        }
+
+        // Retrieve persisted mute state & playback time
+        let isUserMuted = false;
+        let savedMuteTime = 0;
+        try {
+            const storedMuted = sessionStorage.getItem('portfolio_music_user_muted');
+            if (storedMuted === 'true') {
+                isUserMuted = true;
+            }
+            const storedTime = parseFloat(sessionStorage.getItem('portfolio_music_saved_time'));
+            if (!isNaN(storedTime) && storedTime > 0) {
+                savedMuteTime = storedTime;
+            }
+        } catch (e) {}
+
+        let isVideoPlaying = false;
+        let isTabHidden = document.hidden || false;
 
         bgAudio.volume = 0;
         bgAudio.loop = true;
 
-        const fadeInAudio = () => {
-            if (fadeInterval) clearInterval(fadeInterval);
-            bgAudio.volume = 0;
-            const startTime = Date.now();
-            fadeInterval = setInterval(() => {
-                const elapsed = Date.now() - startTime;
-                if (elapsed >= FADE_DURATION_MS) {
-                    bgAudio.volume = TARGET_VOLUME;
-                    clearInterval(fadeInterval);
-                } else {
-                    bgAudio.volume = (elapsed / FADE_DURATION_MS) * TARGET_VOLUME;
-                }
-            }, 50);
+        // Apply saved time if present
+        if (savedMuteTime > 0) {
+            bgAudio.currentTime = savedMuteTime;
+        }
+
+        // Cancel any active volume animation
+        const cancelFade = () => {
+            if (fadeInterval) {
+                clearInterval(fadeInterval);
+                fadeInterval = null;
+            }
         };
 
-        const playMusicWithFade = () => {
+        // Fade in volume: from current volume up to 100% (TARGET_VOLUME) over 5 seconds
+        const fadeInAudio = (durationMs = FADE_IN_DURATION_MS) => {
+            cancelFade();
+            const startVol = bgAudio.volume;
+            const startTime = performance.now();
+
+            fadeInterval = setInterval(() => {
+                const elapsed = performance.now() - startTime;
+                const progress = Math.min(1, elapsed / durationMs);
+                bgAudio.volume = Math.min(TARGET_VOLUME, startVol + (TARGET_VOLUME - startVol) * progress);
+                if (progress >= 1) {
+                    bgAudio.volume = TARGET_VOLUME;
+                    cancelFade();
+                }
+            }, 30);
+        };
+
+        // Fade out volume: from current volume down to 0 over 3 seconds, then pause audio and store timestamp
+        const fadeOutAudioAndPause = (durationMs = FADE_OUT_DURATION_MS) => {
+            cancelFade();
+            const startVol = bgAudio.volume;
+            const startTime = performance.now();
+
+            if (startVol <= 0.01) {
+                bgAudio.volume = 0;
+                bgAudio.pause();
+                savedMuteTime = bgAudio.currentTime;
+                try {
+                    sessionStorage.setItem('portfolio_music_saved_time', savedMuteTime.toString());
+                } catch (e) {}
+                return;
+            }
+
+            fadeInterval = setInterval(() => {
+                const elapsed = performance.now() - startTime;
+                const progress = Math.min(1, elapsed / durationMs);
+                bgAudio.volume = Math.max(0, startVol * (1 - progress));
+                if (progress >= 1) {
+                    bgAudio.volume = 0;
+                    cancelFade();
+                    bgAudio.pause();
+                    savedMuteTime = bgAudio.currentTime;
+                    try {
+                        sessionStorage.setItem('portfolio_music_saved_time', savedMuteTime.toString());
+                    } catch (e) {}
+                }
+            }, 30);
+        };
+
+        // Start playback and fade in
+        const playMusic = () => {
+            if (isUserMuted || isVideoPlaying || isTabHidden) return;
+
+            if (savedMuteTime > 0 && Math.abs(bgAudio.currentTime - savedMuteTime) > 0.5) {
+                bgAudio.currentTime = savedMuteTime;
+            }
+
             bgAudio.play().then(() => {
                 musicBtn.classList.add('playing');
-                fadeInAudio();
+                fadeInAudio(FADE_IN_DURATION_MS);
             }).catch(err => {
-                console.log('Audio autoplay blocked, waiting for user interaction:', err);
-                musicBtn.classList.remove('playing');
+                console.log('Audio autoplay blocked by browser policy, waiting for interaction:', err);
             });
         };
 
-        // Try autoplaying immediately on load
-        playMusicWithFade();
+        // Initial setup on page load
+        if (isUserMuted) {
+            musicBtn.classList.remove('playing');
+        } else {
+            musicBtn.classList.add('playing');
+            playMusic();
+        }
 
-        // Music Toggle Button – manual play/pause
+        // Music Toggle Button (Click to mute/un-mute)
         musicBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            if (bgAudio.paused) {
-                userPaused = false;
-                playMusicWithFade();
-            } else {
-                userPaused = true;
-                if (fadeInterval) clearInterval(fadeInterval);
-                bgAudio.pause();
+
+            if (!isUserMuted && (!bgAudio.paused || fadeInterval !== null)) {
+                // User mutes: fade out over 3 seconds and pause, remember muted state and time
+                isUserMuted = true;
+                try {
+                    sessionStorage.setItem('portfolio_music_user_muted', 'true');
+                } catch (e) {}
                 musicBtn.classList.remove('playing');
+                fadeOutAudioAndPause(FADE_OUT_DURATION_MS);
+            } else {
+                // User un-mutes: start from where it was muted, fade in over 5 seconds (0 -> 100)
+                isUserMuted = false;
+                try {
+                    sessionStorage.setItem('portfolio_music_user_muted', 'false');
+                } catch (e) {}
+                musicBtn.classList.add('playing');
+
+                if (isVideoPlaying) {
+                    return;
+                }
+
+                cancelFade();
+                if (savedMuteTime > 0) {
+                    bgAudio.currentTime = savedMuteTime;
+                }
+                bgAudio.volume = 0;
+                bgAudio.play().then(() => {
+                    fadeInAudio(FADE_IN_DURATION_MS);
+                }).catch(err => {
+                    console.log('Audio play error:', err);
+                });
             }
         });
 
-        // Fallback: start on first user interaction if browser blocked autoplay
-        document.addEventListener('click', () => {
-            if (bgAudio.paused && !userPaused) {
-                playMusicWithFade();
+        // Fallback: Start playback on first user interaction if browser blocked autoplay
+        const handleFirstInteraction = () => {
+            if (!isUserMuted && bgAudio.paused && !isVideoPlaying && !isTabHidden) {
+                playMusic();
             }
-        }, { once: true });
+        };
+        ['click', 'keydown', 'touchstart'].forEach(evt => {
+            document.addEventListener(evt, handleFirstInteraction, { once: true, passive: true });
+        });
 
-        // Pause when user leaves the tab; resume when they return (unless manually paused)
+        // Save currentTime continuously before unloading / navigating
+        const persistState = () => {
+            if (!bgAudio.paused) {
+                savedMuteTime = bgAudio.currentTime;
+            }
+            try {
+                sessionStorage.setItem('portfolio_music_saved_time', (savedMuteTime || bgAudio.currentTime || 0).toString());
+                sessionStorage.setItem('portfolio_music_user_muted', isUserMuted ? 'true' : 'false');
+            } catch (e) {}
+        };
+        window.addEventListener('beforeunload', persistState);
+        window.addEventListener('pagehide', persistState);
+
+        // ─────────────────────────────────────────────
+        // Tab Visibility & Window Minimize Handler
+        // ─────────────────────────────────────────────
         document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
-                // Page is hidden – pause music
+            isTabHidden = document.hidden;
+            if (isTabHidden) {
+                // User switched tabs or minimized: pause automatically
+                cancelFade();
                 if (!bgAudio.paused) {
-                    if (fadeInterval) clearInterval(fadeInterval);
+                    savedMuteTime = bgAudio.currentTime;
                     bgAudio.pause();
                     musicBtn.classList.remove('playing');
                 }
             } else {
-                // Page is visible again – resume only if user hadn't manually paused
-                if (bgAudio.paused && !userPaused) {
-                    playMusicWithFade();
+                // User returned to tab: resume with 5s fade-in if not manually muted
+                if (!isUserMuted && !isVideoPlaying) {
+                    musicBtn.classList.add('playing');
+                    bgAudio.volume = 0;
+                    if (savedMuteTime > 0) {
+                        bgAudio.currentTime = savedMuteTime;
+                    }
+                    bgAudio.play().then(() => {
+                        fadeInAudio(FADE_IN_DURATION_MS);
+                    }).catch(err => console.log('Resume playback error:', err));
                 }
             }
+        });
+
+        // ─────────────────────────────────────────────
+        // Video Detection (Database / Local / YouTube)
+        // Whenever a video plays, pause background music automatically
+        // ─────────────────────────────────────────────
+        const isBackgroundMedia = (el) => {
+            if (!el) return true;
+            return el === bgAudio ||
+                el.id === 'v-fwd' ||
+                el.id === 'v-rev' ||
+                el.classList?.contains('bg-video');
+        };
+
+        const onVideoStarted = () => {
+            isVideoPlaying = true;
+            cancelFade();
+            if (!bgAudio.paused) {
+                savedMuteTime = bgAudio.currentTime;
+                bgAudio.pause();
+                musicBtn.classList.remove('playing');
+            }
+        };
+
+        const onVideoEndedOrPaused = () => {
+            // Check if any other non-background HTML5 video is still playing
+            const allVideos = document.querySelectorAll('video');
+            let anotherPlaying = false;
+            allVideos.forEach(v => {
+                if (!isBackgroundMedia(v) && !v.paused && !v.ended) {
+                    anotherPlaying = true;
+                }
+            });
+
+            if (!anotherPlaying) {
+                isVideoPlaying = false;
+                // Resume background music if user hasn't muted and tab is visible
+                if (!isUserMuted && !isTabHidden) {
+                    musicBtn.classList.add('playing');
+                    bgAudio.volume = 0;
+                    if (savedMuteTime > 0) {
+                        bgAudio.currentTime = savedMuteTime;
+                    }
+                    bgAudio.play().then(() => {
+                        fadeInAudio(FADE_IN_DURATION_MS);
+                    }).catch(err => console.log('Resume audio after video error:', err));
+                }
+            }
+        };
+
+        // Listen for all HTML5 video/audio events on the page
+        document.addEventListener('play', (e) => {
+            if (e.target && !isBackgroundMedia(e.target) && (e.target.tagName === 'VIDEO' || e.target.tagName === 'AUDIO')) {
+                onVideoStarted();
+            }
+        }, true);
+
+        document.addEventListener('pause', (e) => {
+            if (e.target && !isBackgroundMedia(e.target) && (e.target.tagName === 'VIDEO' || e.target.tagName === 'AUDIO')) {
+                onVideoEndedOrPaused();
+            }
+        }, true);
+
+        document.addEventListener('ended', (e) => {
+            if (e.target && !isBackgroundMedia(e.target) && (e.target.tagName === 'VIDEO' || e.target.tagName === 'AUDIO')) {
+                onVideoEndedOrPaused();
+            }
+        }, true);
+
+        // YouTube IFrame API PostMessage Detection
+        const enableYouTubeApiOnIframe = (iframe) => {
+            try {
+                let src = iframe.getAttribute('src');
+                if (src && (src.includes('youtube.com') || src.includes('youtu.be'))) {
+                    if (!src.includes('enablejsapi=1')) {
+                        const separator = src.includes('?') ? '&' : '?';
+                        iframe.src = src + separator + 'enablejsapi=1';
+                    }
+                    iframe.contentWindow?.postMessage('{"event":"listening"}', '*');
+                }
+            } catch (e) {}
+        };
+
+        // Prepare existing iframes
+        document.querySelectorAll('iframe').forEach(enableYouTubeApiOnIframe);
+
+        // Observer for dynamically added video or YouTube iframes (e.g. modals, database cards)
+        const mediaMutationObserver = new MutationObserver((mutations) => {
+            mutations.forEach(mutation => {
+                mutation.addedNodes.forEach(node => {
+                    if (node.nodeType === 1) {
+                        if (node.tagName === 'IFRAME') {
+                            enableYouTubeApiOnIframe(node);
+                        } else if (node.querySelectorAll) {
+                            node.querySelectorAll('iframe').forEach(enableYouTubeApiOnIframe);
+                        }
+                    }
+                });
+            });
+        });
+        mediaMutationObserver.observe(document.body, { childList: true, subtree: true });
+
+        // Listen for YouTube postMessage events
+        window.addEventListener('message', (event) => {
+            try {
+                let data = event.data;
+                if (typeof data === 'string') {
+                    if (data.includes('onStateChange') || data.includes('info')) {
+                        data = JSON.parse(data);
+                    }
+                }
+                if (data && data.event === 'onStateChange') {
+                    // 1 = YT.PlayerState.PLAYING, 3 = YT.PlayerState.BUFFERING
+                    if (data.info === 1 || data.info === 3) {
+                        onVideoStarted();
+                    }
+                    // 0 = YT.PlayerState.ENDED, 2 = YT.PlayerState.PAUSED
+                    else if (data.info === 0 || data.info === 2) {
+                        onVideoEndedOrPaused();
+                    }
+                }
+            } catch (e) {}
         });
     }
 

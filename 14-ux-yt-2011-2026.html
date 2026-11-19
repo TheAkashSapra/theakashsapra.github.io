@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14 UX YT 2011 2026 | Akash Sapra</title>
+    <meta name="description" content="14 UX YT 2011 2026 form for Akash Sapra's portfolio and projects.">
+    <!-- Google Fonts: Google Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=Google+Sans+Flex:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-warm: #fcfaf7;
+            --bg-warm-secondary: #f6f2ea;
+            --card-bg: #ffffff;
+            --text-primary: #1e1e1e;
+            --text-secondary: #635e59;
+            --text-muted: #8c857e;
+            --border-color: #ede7de;
+            --border-focus: #c29d62;
+            --accent-warm: #b8860b;
+            --accent-dark: #1f1d1a;
+            --input-bg: #faf8f5;
+            --input-focus-bg: #ffffff;
+            --success-bg: #eefbf1;
+            --success-text: #1d7334;
+            --success-border: #bbf0c8;
+            --error-bg: #fef2f2;
+            --error-text: #b91c1c;
+            --error-border: #fecaca;
+            --radius-card: 20px;
+            --radius-capsule: 9999px;
+            --radius-btn: 9999px;
+            --shadow-subtle: 0 4px 6px -1px rgba(60, 48, 30, 0.03), 0 2px 4px -2px rgba(60, 48, 30, 0.03);
+            --shadow-elevated: 0 20px 40px -15px rgba(60, 48, 30, 0.08), 0 1px 3px 0 rgba(60, 48, 30, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Google Sans', 'Google Sans Flex', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-warm);
+            background-image: 
+                radial-gradient(ellipse at 50% 0%, #fff7ed 0%, transparent 60%),
+                radial-gradient(circle at 10% 90%, #f5efe6 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, #f6f0e7 0%, transparent 40%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 14px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page-wrapper {
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-elevated);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        /* Top Banner Image Container */
+        .form-banner-wrap {
+            width: 100%;
+            position: relative;
+            background: #0b3419;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+            line-height: 0;
+        }
+
+        .form-banner-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Form Card Body */
+        .form-body {
+            padding: 22px 28px 26px 28px;
+        }
+
+        .form-title {
+            font-family: 'Google Sans', 'Google Sans Flex', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.025em;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        /* Form Fields */
+        .form-content {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            text-align: left;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            align-items: start;
+        }
+
+        label {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding-left: 6px;
+        }
+
+        .required-star {
+            color: #d94e4e;
+            font-weight: 700;
+        }
+
+        /* Capsule Filling Bars */
+        .capsule-bar {
+            display: flex;
+            align-items: center;
+            background-color: var(--input-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-capsule);
+            padding: 4px 14px 4px 6px;
+            transition: all 0.22s ease;
+            position: relative;
+        }
+
+        .capsule-bar:hover {
+            border-color: #d8cebf;
+            background-color: #fdfcf9;
+        }
+
+        .capsule-bar:focus-within {
+            background-color: var(--input-focus-bg);
+            border-color: #cca474;
+            box-shadow: 0 0 0 3px rgba(204, 164, 116, 0.18);
+        }
+
+        .capsule-bar.input-invalid {
+            border-color: #dc2626 !important;
+            background-color: #fff9f9 !important;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+        }
+
+        /* Colorful Circle on Left */
+        .capsule-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-right: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .capsule-bar:focus-within .capsule-circle {
+            transform: scale(1.05);
+        }
+
+        .capsule-circle svg {
+            width: 17px;
+            height: 17px;
+            stroke: #ffffff;
+            stroke-width: 2.2;
+            display: block;
+        }
+
+        /* Vibrant Colors for Each Field */
+        .circle-name {
+            background: linear-gradient(135deg, #4f46e5, #3b82f6);
+            box-shadow: 0 3px 8px rgba(79, 70, 229, 0.3);
+        }
+
+        .circle-country {
+            background: linear-gradient(135deg, #059669, #10b981);
+            box-shadow: 0 3px 8px rgba(16, 185, 129, 0.3);
+        }
+
+        .circle-phone {
+            background: linear-gradient(135deg, #ea580c, #f59e0b);
+            box-shadow: 0 3px 8px rgba(234, 88, 12, 0.3);
+        }
+
+        .circle-mail {
+            background: linear-gradient(135deg, #d946ef, #ec4899);
+            box-shadow: 0 3px 8px rgba(217, 70, 239, 0.3);
+        }
+
+        .capsule-bar input {
+            width: 100%;
+            border: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            padding: 9px 4px 9px 0 !important;
+            font-family: inherit;
+            font-size: 0.93rem;
+            color: var(--text-primary);
+            outline: none !important;
+        }
+
+        .capsule-bar input::placeholder {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* Why You Need Access - Multi-line Input */
+        textarea {
+            width: 100%;
+            font-family: inherit;
+            font-size: 0.93rem;
+            color: var(--text-primary);
+            background-color: var(--input-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 12px 14px;
+            transition: all 0.22s ease;
+            outline: none;
+            min-height: 80px;
+            resize: vertical;
+            line-height: 1.45;
+        }
+
+        textarea::placeholder {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        textarea:hover {
+            border-color: #d8cebf;
+            background-color: #fdfcf9;
+        }
+
+        textarea:focus {
+            background-color: var(--input-focus-bg);
+            border-color: #cca474;
+            box-shadow: 0 0 0 3px rgba(204, 164, 116, 0.18);
+        }
+
+        textarea.input-invalid {
+            border-color: #dc2626 !important;
+            background-color: #fff9f9 !important;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+        }
+
+        /* Terms / Authority & Ownership Agreement */
+        .terms-group {
+            margin-top: 2px;
+            margin-bottom: 2px;
+        }
+
+        .terms-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+            padding: 6px 4px;
+            border-radius: 12px;
+            transition: background 0.2s ease;
+        }
+
+        .terms-label:hover {
+            background: rgba(246, 242, 234, 0.6);
+        }
+
+        .checkbox-wrapper {
+            position: relative;
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .custom-checkbox {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            background: #faf8f5;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.22s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .checkbox-wrapper input[type="checkbox"]:hover ~ .custom-checkbox {
+            border-color: #c29d62;
+        }
+
+        .checkbox-wrapper input[type="checkbox"]:focus ~ .custom-checkbox {
+            box-shadow: 0 0 0 3px rgba(204, 164, 116, 0.25);
+            border-color: #cca474;
+        }
+
+        .checkbox-wrapper input[type="checkbox"]:checked ~ .custom-checkbox {
+            background: #0b3d1c;
+            border-color: #0b3d1c;
+            box-shadow: 0 2px 6px rgba(11, 61, 28, 0.25);
+        }
+
+        .custom-checkbox .check-icon {
+            width: 12px;
+            height: 12px;
+            stroke: #ffffff;
+            stroke-width: 3;
+            opacity: 0;
+            transform: scale(0.6);
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .checkbox-wrapper input[type="checkbox"]:checked ~ .custom-checkbox .check-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .terms-group.input-invalid .custom-checkbox {
+            border-color: #dc2626 !important;
+            background-color: #fff9f9 !important;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2) !important;
+        }
+
+        .terms-group.input-invalid .terms-text {
+            color: #b91c1c;
+        }
+
+        .terms-text {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        /* Inline Field Error Messages */
+        .field-error-msg {
+            display: none;
+            font-size: 0.78rem;
+            color: #b91c1c;
+            line-height: 1.35;
+            font-weight: 500;
+            padding: 4px 8px;
+            background: #fef2f2;
+            border-radius: 8px;
+            border-left: 3px solid #dc2626;
+            margin-top: 3px;
+            animation: fadeIn 0.22s ease forwards;
+        }
+
+        .field-error-msg.active {
+            display: flex;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        .error-dot {
+            flex-shrink: 0;
+            width: 13px;
+            height: 13px;
+            margin-top: 2px;
+        }
+
+        /* Helper note */
+        .field-hint {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-top: 1px;
+            padding-left: 6px;
+        }
+
+        /* Subtle Shake Animation for Validation Feedback */
+        @keyframes fieldShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-4px); }
+            40% { transform: translateX(4px); }
+            60% { transform: translateX(-3px); }
+            80% { transform: translateX(2px); }
+        }
+
+        .shake {
+            animation: fieldShake 0.35s ease-in-out;
+        }
+
+        /* Submit Button - Dynamic States */
+        .submit-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: #ded8cd;
+            color: #7d776f;
+            font-family: 'Google Sans', 'Google Sans Flex', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            padding: 13px 22px;
+            border: 1.5px solid #d5cec3;
+            border-radius: var(--radius-btn);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            margin-top: 6px;
+            box-shadow: none;
+        }
+
+        .submit-btn .btn-arrow {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            transition: transform 0.2s ease;
+        }
+
+        /* Active & Clickable: Rich Dark Green Banner Theme */
+        .submit-btn.ready {
+            background: linear-gradient(135deg, #0b3d1c 0%, #115729 100%) !important;
+            color: #ffffff !important;
+            border: 1.5px solid transparent !important;
+            cursor: pointer !important;
+            opacity: 1 !important;
+            box-shadow: 0 6px 18px -3px rgba(11, 61, 28, 0.45), 0 2px 5px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        .submit-btn.ready:hover {
+            background: linear-gradient(135deg, #0e4c23 0%, #156932 100%) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px -3px rgba(11, 61, 28, 0.55), 0 3px 8px rgba(0, 0, 0, 0.12) !important;
+        }
+
+        .submit-btn.ready:hover .btn-arrow {
+            transform: translateX(4px);
+        }
+
+        .submit-btn.ready:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 8px rgba(11, 61, 28, 0.35) !important;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Status / Alert Messages */
+        .status-box {
+            display: none;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.86rem;
+            text-align: center;
+            margin-top: 4px;
+            animation: fadeIn 0.25s ease forwards;
+        }
+
+        .status-box.error {
+            background-color: var(--error-bg);
+            color: var(--error-text);
+            border: 1px solid var(--error-border);
+        }
+
+        /* Success Card State */
+        .success-overlay {
+            display: none;
+            text-align: center;
+            padding: 20px 10px;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .success-icon-wrap {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: #eefbf1;
+            border: 2px solid #bbf0c8;
+            color: #1d7334;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 20px -5px rgba(29, 115, 52, 0.2);
+        }
+
+        .success-title {
+            font-family: 'Google Sans', 'Google Sans Flex', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .success-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-bottom: 22px;
+            line-height: 1.55;
+        }
+
+        .reset-btn {
+            background: var(--bg-warm-secondary);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 10px 22px;
+            border: 1px solid var(--border-color);
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .reset-btn:hover {
+            background: #ebe4d8;
+        }
+
+        /* Footer info */
+        .form-footer {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .form-footer span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 580px) {
+            body {
+                padding: 16px 10px;
+            }
+            .form-card {
+                border-radius: 16px;
+            }
+            .form-body {
+                padding: 18px 16px 22px 16px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .form-title {
+                font-size: 1.4rem;
+                margin-bottom: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <main class="form-card" id="formCard">
+            <!-- Top Banner Image -->
+            <div class="form-banner-wrap">
+                <img src="assets/access-banner.png" alt="14 UX Decisions That Made YouTube Billions" class="form-banner-img">
+            </div>
+
+            <!-- Form Content Container -->
+            <div class="form-body">
+                <h1 class="form-title">Request Access</h1>
+
+                <!-- Access Request Form -->
+                <form id="accessForm" class="form-content" novalidate>
+                    <!-- Full Name Field -->
+                    <div class="form-group" id="group-name">
+                        <label for="name">
+                            <span>Full Name</span>
+                            <span class="required-star">*</span>
+                        </label>
+                        <div class="capsule-bar">
+                            <div class="capsule-circle circle-name" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </div>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="name">
+                        </div>
+                        <div class="field-error-msg" id="nameError"></div>
+                    </div>
+
+                    <!-- Country & Phone Number Row -->
+                    <div class="form-row">
+                        <!-- Country Field -->
+                        <div class="form-group" id="group-country">
+                            <label for="country">
+                                <span>Country</span>
+                                <span class="required-star">*</span>
+                            </label>
+                            <div class="capsule-bar">
+                                <div class="capsule-circle circle-country" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                    </svg>
+                                </div>
+                                <input type="text" id="country" name="country" list="countryList" placeholder="e.g. India" autocomplete="country-name">
+                                <datalist id="countryList">
+                                    <option value="India">
+                                    <option value="United States">
+                                    <option value="United Kingdom">
+                                    <option value="Canada">
+                                    <option value="Australia">
+                                    <option value="Germany">
+                                    <option value="France">
+                                    <option value="Singapore">
+                                    <option value="United Arab Emirates">
+                                    <option value="Japan">
+                                    <option value="Netherlands">
+                                    <option value="Switzerland">
+                                </datalist>
+                            </div>
+                            <div class="field-error-msg" id="countryError"></div>
+                        </div>
+
+                        <!-- Number Field (With mandatory country code validation) -->
+                        <div class="form-group" id="group-number">
+                            <label for="number">
+                                <span>Phone Number</span>
+                                <span class="required-star">*</span>
+                            </label>
+                            <div class="capsule-bar">
+                                <div class="capsule-circle circle-phone" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                    </svg>
+                                </div>
+                                <input type="tel" id="number" name="number" placeholder="+91 98765 43210" autocomplete="tel">
+                            </div>
+                            <span class="field-hint">Must include country code (e.g., +91, +1, +44)</span>
+                            <div class="field-error-msg" id="numberError"></div>
+                        </div>
+                    </div>
+
+                    <!-- Your Mail Field (With detailed format validation) -->
+                    <div class="form-group" id="group-email">
+                        <label for="email">
+                            <span>Your Mail</span>
+                            <span class="required-star">*</span>
+                        </label>
+                        <div class="capsule-bar">
+                            <div class="capsule-circle circle-mail" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                </svg>
+                            </div>
+                            <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email">
+                        </div>
+                        <div class="field-error-msg" id="emailError"></div>
+                    </div>
+
+                    <!-- Why you need the access Field -->
+                    <div class="form-group" id="group-reason">
+                        <label for="reason">
+                            <span>Why do you need the access?</span>
+                            <span class="required-star">*</span>
+                        </label>
+                        <textarea id="reason" name="reason" rows="3" placeholder="Please describe why you need access, your organization or project..."></textarea>
+                        <span class="field-hint">Provide context to expedite approval.</span>
+                        <div class="field-error-msg" id="reasonError"></div>
+                    </div>
+
+                    <!-- Authority and Ownership Agreement Checkbox (Required) -->
+                    <div class="form-group terms-group" id="group-terms">
+                        <label class="terms-label" for="termsConsent">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="termsConsent" name="terms_consent">
+                                <span class="custom-checkbox" aria-hidden="true">
+                                    <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                            </div>
+                            <span class="terms-text">
+                                By submitting the request, I acknowledge that I only have authority to read, not having the right on the ownership of the content. <span class="required-star">*</span>
+                            </span>
+                        </label>
+                        <div class="field-error-msg" id="termsError"></div>
+                    </div>
+
+                    <!-- Status alert box -->
+                    <div id="statusBox" class="status-box" role="alert"></div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="submitBtn" class="submit-btn" title="Submit Request">
+                        <span class="spinner" id="btnSpinner"></span>
+                        <span id="btnText">Submit Request</span>
+                        <svg class="btn-arrow" id="btnArrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- Success Overlay State -->
+                <div id="successOverlay" class="success-overlay" style="display: none;">
+                    <div class="success-icon-wrap">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h2 class="success-title">Request Submitted!</h2>
+                    <p class="success-desc" id="successDetails">
+                        Thank you! Your access request has been sent to Akash Sapra. A confirmation will be sent to your email after review.
+                    </p>
+                    <button type="button" id="resetFormBtn" class="reset-btn">Submit Another Request</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="form-footer">
+            <span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                Secure Submission • Direct Delivery to Akash Sapra
+            </span>
+        </footer>
+    </div>
+
+    <!-- JavaScript Handling Form Submission, Validation, and Mail Dispatch -->
+    <script>
+        const form = document.getElementById('accessForm');
+        const nameInput = document.getElementById('name');
+        const countryInput = document.getElementById('country');
+        const numberInput = document.getElementById('number');
+        const emailInput = document.getElementById('email');
+        const reasonInput = document.getElementById('reason');
+
+        const nameError = document.getElementById('nameError');
+        const countryError = document.getElementById('countryError');
+        const numberError = document.getElementById('numberError');
+        const emailError = document.getElementById('emailError');
+        const reasonError = document.getElementById('reasonError');
+        const termsConsent = document.getElementById('termsConsent');
+        const termsError = document.getElementById('termsError');
+        const termsGroup = document.getElementById('group-terms');
+
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnSpinner = document.getElementById('btnSpinner');
+        const btnArrow = document.getElementById('btnArrow');
+        const statusBox = document.getElementById('statusBox');
+        const successOverlay = document.getElementById('successOverlay');
+        const successDetails = document.getElementById('successDetails');
+        const resetFormBtn = document.getElementById('resetFormBtn');
+
+        // Target recipient email
+        const RECIPIENT_EMAIL = "akashrajinder5@gmail.com";
+
+        // SVG warning icon for errors
+        const errorIconSvg = `<svg class="error-dot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+
+        // ============================================
+        // Validation Functions
+        // ============================================
+
+        /**
+         * Validates Phone Number requiring '+' country code
+         */
+        function validatePhone(val) {
+            const trimmed = (val || '').trim();
+            if (!trimmed) {
+                return "Phone number is required.";
+            }
+
+            // Check if country code '+' is missing
+            if (!trimmed.startsWith('+')) {
+                return "Missing country code: Please prefix your phone number with '+' and your country code (e.g., +91 98765 43210 or +1 555-0123).";
+            }
+
+            // Check for illegal non-phone characters (allowed: +, digits, spaces, hyphens, brackets)
+            if (/[^0-9+\s\-()]/.test(trimmed)) {
+                return "Invalid characters: Phone number should only contain numbers, spaces, and hyphens with the '+' country code.";
+            }
+
+            // Count actual digits
+            const digits = trimmed.replace(/\D/g, '');
+            if (digits.length < 6) {
+                return `Phone number too short (${digits.length} digits): Please include at least 6 digits with country code.`;
+            }
+            if (digits.length > 16) {
+                return `Phone number too long (${digits.length} digits): International phone numbers cannot exceed 16 digits.`;
+            }
+
+            return null; // Valid
+        }
+
+        /**
+         * Validates Email format with precise mistake detection
+         */
+        function validateEmailFormat(val) {
+            const trimmed = (val || '').trim();
+            if (!trimmed) {
+                return "Email address is required.";
+            }
+
+            // Check for spaces
+            if (/\s/.test(trimmed)) {
+                return "Invalid spacing: Email addresses cannot contain any spaces.";
+            }
+
+            // Check for '@' symbol
+            if (!trimmed.includes('@')) {
+                return "Missing '@' symbol: A valid email must contain an '@' sign (e.g., yourname@domain.com).";
+            }
+
+            const parts = trimmed.split('@');
+            if (parts.length > 2) {
+                return "Multiple '@' symbols: Email addresses can only have one '@' symbol.";
+            }
+
+            const userPart = parts[0];
+            const domainPart = parts[1];
+
+            if (!userPart || userPart.length === 0) {
+                return "Missing username: Please enter the name portion before the '@' (e.g., yourname@example.com).";
+            }
+
+            if (!domainPart || domainPart.length === 0) {
+                return "Missing domain: Please enter the domain name after '@' (e.g., yourname@gmail.com).";
+            }
+
+            if (!domainPart.includes('.')) {
+                return "Incomplete domain: Your email domain needs a dot and an extension like '.com' or '.in' (e.g., name@gmail.com).";
+            }
+
+            const domainSegments = domainPart.split('.');
+            const lastSegment = domainSegments[domainSegments.length - 1];
+
+            if (!lastSegment || lastSegment.length < 2) {
+                return "Incomplete extension: Domain extension (like '.com' or '.org') must be at least 2 letters.";
+            }
+
+            return null; // Valid
+        }
+
+        // ============================================
+        // UI Error Setters and Clearers
+        // ============================================
+
+        function setFieldError(inputEl, errorEl, message) {
+            inputEl.classList.add('input-invalid');
+            const wrapper = inputEl.closest('.capsule-bar') || inputEl;
+            wrapper.classList.add('input-invalid');
+            errorEl.innerHTML = `${errorIconSvg} <span>${message}</span>`;
+            errorEl.classList.add('active');
+            inputEl.closest('.form-group').classList.add('shake');
+            setTimeout(() => {
+                inputEl.closest('.form-group').classList.remove('shake');
+            }, 400);
+        }
+
+        function clearFieldError(inputEl, errorEl) {
+            inputEl.classList.remove('input-invalid');
+            const wrapper = inputEl.closest('.capsule-bar') || inputEl;
+            wrapper.classList.remove('input-invalid');
+            errorEl.innerHTML = '';
+            errorEl.classList.remove('active');
+        }
+
+        // ============================================
+        // Real-Time Button State Evaluation
+        // ============================================
+
+        let isSubmitting = false;
+
+        /**
+         * Checks if all required fields are filled out properly
+         */
+        function checkIsFormValid() {
+            const nameVal = nameInput.value.trim();
+            if (!nameVal) return false;
+
+            const countryVal = countryInput.value.trim();
+            if (!countryVal) return false;
+
+            const phoneErr = validatePhone(numberInput.value);
+            if (phoneErr !== null) return false;
+
+            const emailErr = validateEmailFormat(emailInput.value);
+            if (emailErr !== null) return false;
+
+            const reasonVal = reasonInput.value.trim();
+            if (!reasonVal) return false;
+
+            if (!termsConsent.checked) return false;
+
+            return true;
+        }
+
+        /**
+         * Updates submit button to clickable dark green when all is valid
+         */
+        function updateSubmitButtonState() {
+            if (isSubmitting) return;
+
+            const isValid = checkIsFormValid();
+            if (isValid) {
+                submitBtn.classList.add('ready');
+                submitBtn.title = "All fields ready — Click to submit your request";
+            } else {
+                submitBtn.classList.remove('ready');
+                submitBtn.title = "Click to submit or see required fields";
+            }
+        }
+
+        // Listen for all input/change/blur/paste events on all inputs
+        ['input', 'change', 'blur', 'keyup', 'paste'].forEach(evt => {
+            nameInput.addEventListener(evt, () => {
+                if (nameInput.value.trim().length > 0) clearFieldError(nameInput, nameError);
+                updateSubmitButtonState();
+            });
+            countryInput.addEventListener(evt, () => {
+                if (countryInput.value.trim().length > 0) clearFieldError(countryInput, countryError);
+                updateSubmitButtonState();
+            });
+            numberInput.addEventListener(evt, () => {
+                if (validatePhone(numberInput.value) === null) clearFieldError(numberInput, numberError);
+                updateSubmitButtonState();
+            });
+            emailInput.addEventListener(evt, () => {
+                if (validateEmailFormat(emailInput.value) === null) clearFieldError(emailInput, emailError);
+                updateSubmitButtonState();
+            });
+            reasonInput.addEventListener(evt, () => {
+                if (reasonInput.value.trim().length > 0) clearFieldError(reasonInput, reasonError);
+                updateSubmitButtonState();
+            });
+        });
+
+        termsConsent.addEventListener('change', () => {
+            if (termsConsent.checked) {
+                termsGroup.classList.remove('input-invalid');
+                termsError.innerHTML = '';
+                termsError.classList.remove('active');
+            }
+            updateSubmitButtonState();
+        });
+
+        // Initial state check
+        updateSubmitButtonState();
+
+        // ============================================
+        // Form Submission Handler
+        // ============================================
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Clear general alert box
+            statusBox.style.display = 'none';
+
+            let hasErrors = false;
+            let firstInvalidEl = null;
+
+            // 1. Validate Name
+            const nameVal = nameInput.value.trim();
+            if (!nameVal) {
+                setFieldError(nameInput, nameError, "Full Name is required.");
+                hasErrors = true;
+                if (!firstInvalidEl) firstInvalidEl = nameInput;
+            } else {
+                clearFieldError(nameInput, nameError);
+            }
+
+            // 2. Validate Country
+            const countryVal = countryInput.value.trim();
+            if (!countryVal) {
+                setFieldError(countryInput, countryError, "Country is required.");
+                hasErrors = true;
+                if (!firstInvalidEl) firstInvalidEl = countryInput;
+            } else {
+                clearFieldError(countryInput, countryError);
+            }
+
+            // 3. Validate Phone Number (with Country Code)
+            const phoneErr = validatePhone(numberInput.value);
+            if (phoneErr) {
+                setFieldError(numberInput, numberError, phoneErr);
+                hasErrors = true;
+                if (!firstInvalidEl) firstInvalidEl = numberInput;
+            } else {
+                clearFieldError(numberInput, numberError);
+            }
+
+            // 4. Validate Email Format
+            const emailErr = validateEmailFormat(emailInput.value);
+            if (emailErr) {
+                setFieldError(emailInput, emailError, emailErr);
+                hasErrors = true;
+                if (!firstInvalidEl) firstInvalidEl = emailInput;
+            } else {
+                clearFieldError(emailInput, emailError);
+            }
+
+            // 5. Validate Reason
+            const reasonVal = reasonInput.value.trim();
+            if (!reasonVal) {
+                setFieldError(reasonInput, reasonError, "Please provide the reason why you need access.");
+                hasErrors = true;
+                if (!firstInvalidEl) firstInvalidEl = reasonInput;
+            } else {
+                clearFieldError(reasonInput, reasonError);
+            }
+
+            // 6. Validate Read-Only Authority & Ownership Checkbox
+            if (!termsConsent.checked) {
+                termsGroup.classList.add('input-invalid');
+                termsError.innerHTML = `${errorIconSvg} <span>This section is required: You cannot submit the application without checking this box to confirm read-only authority.</span>`;
+                termsError.classList.add('active');
+                termsGroup.classList.add('shake');
+                setTimeout(() => {
+                    termsGroup.classList.remove('shake');
+                }, 400);
+                hasErrors = true;
+                if (!firstInvalidEl) firstInvalidEl = termsConsent;
+            } else {
+                termsGroup.classList.remove('input-invalid');
+                termsError.innerHTML = '';
+                termsError.classList.remove('active');
+            }
+
+            // If any validation failed, focus first invalid input and stop
+            if (hasErrors) {
+                if (firstInvalidEl) {
+                    firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstInvalidEl.focus();
+                }
+                updateSubmitButtonState();
+                return;
+            }
+
+            // Set Loading state
+            setLoading(true);
+
+            // Payload sent to mail service
+            const payload = {
+                _subject: `New Request for 14 UX YT 2011 2026 from ${nameVal} (${countryVal})`,
+                _template: "table",
+                _captcha: "false",
+                Name: nameVal,
+                Country: countryVal,
+                "Phone Number": numberInput.value.trim(),
+                Email: emailInput.value.trim(),
+                "Why Access is Needed": reasonVal,
+                "Authority & Ownership Acknowledgement": "Confirmed (Read-only authority, no rights or ownership over content)",
+                SubmittedAt: new Date().toLocaleString()
+            };
+
+            try {
+                // Submit via FormSubmit AJAX service directly to akashrajinder5@gmail.com
+                const response = await fetch(`https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success !== "false") {
+                    // Success! Display the success screen
+                    form.style.display = 'none';
+                    successDetails.innerHTML = `Thank you, <strong>${escapeHtml(nameVal)}</strong>! Your access request has been delivered to Akash Sapra (<span style="color: #635e59;">${RECIPIENT_EMAIL}</span>). You will be contacted at <strong>${escapeHtml(emailInput.value.trim())}</strong>.`;
+                    successOverlay.style.display = 'block';
+                    form.reset();
+                    updateSubmitButtonState();
+                } else {
+                    // If error returned by service
+                    showGeneralError(data.message || "Failed to submit request. Please try again or email directly.");
+                }
+            } catch (err) {
+                console.error("Submission error:", err);
+                showGeneralError("Network connection issue. Please check your internet connection and try again.");
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        // Reset button on success overlay
+        resetFormBtn.addEventListener('click', () => {
+            successOverlay.style.display = 'none';
+            form.style.display = 'flex';
+            statusBox.style.display = 'none';
+            [nameInput, countryInput, numberInput, emailInput, reasonInput].forEach(inp => {
+                inp.classList.remove('input-invalid');
+                const wrapper = inp.closest('.capsule-bar');
+                if (wrapper) wrapper.classList.remove('input-invalid');
+            });
+            [nameError, countryError, numberError, emailError, reasonError, termsError].forEach(errEl => {
+                errEl.classList.remove('active');
+                errEl.innerHTML = '';
+            });
+            termsConsent.checked = false;
+            termsGroup.classList.remove('input-invalid');
+            updateSubmitButtonState();
+        });
+
+        function setLoading(isLoading) {
+            isSubmitting = isLoading;
+            submitBtn.disabled = isLoading;
+            if (isLoading) {
+                btnSpinner.style.display = 'inline-block';
+                btnArrow.style.display = 'none';
+                btnText.textContent = 'Submitting Request...';
+            } else {
+                btnSpinner.style.display = 'none';
+                btnArrow.style.display = 'inline-block';
+                btnText.textContent = 'Submit Request';
+                updateSubmitButtonState();
+            }
+        }
+
+        function showGeneralError(message) {
+            statusBox.textContent = message;
+            statusBox.className = 'status-box error';
+            statusBox.style.display = 'block';
+        }
+
+        function escapeHtml(string) {
+            const div = document.createElement('div');
+            div.innerText = string;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

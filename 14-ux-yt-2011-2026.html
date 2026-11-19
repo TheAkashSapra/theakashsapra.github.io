@@ -512,6 +512,26 @@
             border: 1px solid var(--error-border);
         }
 
+        .status-box.activation {
+            background-color: #fff9e6;
+            color: #7a4800;
+            border: 1px solid #fed268;
+            text-align: left;
+            padding: 14px 16px;
+            font-size: 0.86rem;
+            line-height: 1.5;
+        }
+
+        .status-box.activation .activation-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            color: #573300;
+        }
+
         /* Success Card State */
         .success-overlay {
             display: none;
@@ -618,7 +638,7 @@
         <main class="form-card" id="formCard">
             <!-- Top Banner Image -->
             <div class="form-banner-wrap">
-                <img src="assets/access-banner.png" alt="14 UX Decisions That Made YouTube Billions" class="form-banner-img">
+                <img src="assets/access-banner.png" alt="14 UX Decisions That Made YouTube Extra Billions" class="form-banner-img">
             </div>
 
             <!-- Form Content Container -->
@@ -1135,8 +1155,13 @@
                     form.reset();
                     updateSubmitButtonState();
                 } else {
-                    // If error returned by service
-                    showGeneralError(data.message || "Failed to submit request. Please try again or email directly.");
+                    // Check if FormSubmit requires initial recipient email activation
+                    const responseMsg = (data && data.message) ? String(data.message) : "";
+                    if (responseMsg.toLowerCase().includes('activat')) {
+                        showActivationNotice();
+                    } else {
+                        showGeneralError(responseMsg || "Failed to submit request. Please try again or email directly.");
+                    }
                 }
             } catch (err) {
                 console.error("Submission error:", err);
@@ -1178,6 +1203,23 @@
                 btnText.textContent = 'Submit Request';
                 updateSubmitButtonState();
             }
+        }
+
+        function showActivationNotice() {
+            statusBox.innerHTML = `
+                <div class="activation-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    One-Time Activation Required
+                </div>
+                <div>FormSubmit has sent an activation email to <strong>${escapeHtml(RECIPIENT_EMAIL)}</strong>. Please open your inbox (or spam) and click the <strong>'Activate Form'</strong> link. Once clicked, this form is permanently active and all future requests will arrive seamlessly!</div>
+            `;
+            statusBox.className = 'status-box activation';
+            statusBox.style.display = 'block';
+            statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
         function showGeneralError(message) {

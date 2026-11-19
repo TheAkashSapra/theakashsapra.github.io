@@ -1150,7 +1150,7 @@
                 if (response.ok && data.success !== "false") {
                     // Success! Display the success screen
                     form.style.display = 'none';
-                    successDetails.innerHTML = `Thank you, <strong>${escapeHtml(nameVal)}</strong>! Your access request has been delivered to Akash Sapra (<span style="color: #635e59;">${RECIPIENT_EMAIL}</span>). You will be contacted at <strong>${escapeHtml(emailInput.value.trim())}</strong>.`;
+                    successDetails.innerHTML = `Thank you, <strong>${escapeHtml(nameVal)}</strong>! Your access request has been submitted successfully to Akash Sapra. If approved, you will be contacted directly at <strong>${escapeHtml(emailInput.value.trim())}</strong>.`;
                     successOverlay.style.display = 'block';
                     form.reset();
                     updateSubmitButtonState();
@@ -1215,7 +1215,7 @@
                     </svg>
                     One-Time Activation Required
                 </div>
-                <div>FormSubmit has sent an activation email to <strong>${escapeHtml(RECIPIENT_EMAIL)}</strong>. Please open your inbox (or spam) and click the <strong>'Activate Form'</strong> link. Once clicked, this form is permanently active and all future requests will arrive seamlessly!</div>
+                <div>FormSubmit has sent a one-time verification link to the recipient inbox. Once verified, this form will be permanently enabled and all requests will be received!</div>
             `;
             statusBox.className = 'status-box activation';
             statusBox.style.display = 'block';

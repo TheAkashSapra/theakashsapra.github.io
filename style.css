@@ -1814,44 +1814,57 @@ body.home-page .pc-user-role {
 
 @media (max-width: 768px), (orientation: portrait) {
     body.home-page {
-        height: 100svh;
-        max-height: 100svh;
-        overflow: hidden;
+        height: auto;
+        overflow-y: auto;
+        overflow-x: hidden;
     }
 
     body.home-page .home-bg-layer {
-        left: 0;
-        width: 100%;
-        height: 100svh;
-        background: url("assets/home-bg-mobile.png") center bottom / cover no-repeat;
+        display: none;
     }
 
+    body.home-page .home-top-nav {
+        position: absolute;
+        top: 1.2rem;
+        right: 4.8rem;
+    }
+
+    body.home-page .music-btn {
+        position: absolute;
+        top: 1.2rem;
+        right: 1rem;
+    }
+
+    /* Unified scrollable scene locked 1:1 to Sunlit Archway to Rolling Hills (793x1983) */
     body.home-page .page-container {
         position: relative;
-        padding: 0;
-        height: 100svh;
+        width: 100%;
+        aspect-ratio: 793 / 1983;
+        height: auto;
         min-height: 100svh;
-        max-height: 100svh;
+        padding: 0;
+        margin: 0;
+        background: url("assets/home-bg-mobile.png") top center / 100% 100% no-repeat;
         overflow: hidden;
         display: block;
     }
 
-    /* Upper Wall (0% - 41%): Top menu + Name & UX statement */
+    /* Upper Wall (0% - 40%): Name & UX statement */
     body.home-page .home-right-panel {
         position: absolute;
-        top: 3.6rem;
+        top: 8%;
         left: 0;
         right: 0;
-        height: calc(41svh - 3.6rem);
+        height: 30%;
         margin: 0 auto;
-        max-width: 92vw;
+        max-width: 90vw;
         padding: 0 0.75rem;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         text-align: center;
-        gap: 6px;
+        gap: 10px;
     }
 
     body.home-page .home-right-identity {
@@ -1859,12 +1872,12 @@ body.home-page .pc-user-role {
     }
 
     body.home-page .home-right-name {
-        font-size: 1.2rem;
+        font-size: 1.3rem;
     }
 
     body.home-page .home-right-statement {
-        font-size: clamp(0.88rem, 3.3vw, 1.06rem);
-        line-height: 1.38;
+        font-size: clamp(0.95rem, 3.8vw, 1.2rem);
+        line-height: 1.45;
     }
 
     /* Gateway & Grass (41% - 100%): Folders inside the arch + Bottom bar on grass */
@@ -1879,12 +1892,12 @@ body.home-page .pc-user-role {
 
     body.home-page .home-folders-grid {
         position: absolute;
-        top: 44svh;
+        top: 53%;
         left: 50%;
         transform: translateX(-50%);
-        width: 76vw;
+        width: 74%;
         max-width: 340px;
-        height: 38svh;
+        height: auto;
         display: grid;
         grid-template-columns: 1fr 1fr !important;
         align-items: center;
@@ -1892,21 +1905,21 @@ body.home-page .pc-user-role {
     }
 
     body.home-page .folder-card {
-        height: 158px;
+        height: 168px;
     }
 
     body.home-page .folder-back {
-        top: 50px;
+        top: 54px;
     }
 
     body.home-page .folder-papers {
-        height: 76px;
+        height: 80px;
         top: 6px;
     }
 
     body.home-page .folder-front {
-        height: 108px;
-        padding: 10px 11px 12px;
+        height: 114px;
+        padding: 11px 12px 13px;
         border-radius: 8px 8px 18px 18px;
     }
 
@@ -1916,7 +1929,7 @@ body.home-page .pc-user-role {
     }
 
     body.home-page .folder-title {
-        font-size: 0.84rem;
+        font-size: 0.85rem;
     }
 
     body.home-page .folder-sub {
@@ -1925,12 +1938,13 @@ body.home-page .pc-user-role {
 
     body.home-page .home-bottom-bar {
         position: absolute;
-        bottom: 3.5svh;
+        top: 89%;
+        bottom: auto;
         left: 50%;
         transform: translateX(-50%);
-        width: 84vw;
+        width: 84%;
         max-width: 360px;
-        height: 50px;
+        height: 52px;
     }
 }
 

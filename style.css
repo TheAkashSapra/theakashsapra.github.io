@@ -1149,9 +1149,9 @@ body.home-page .home-right-panel {
 
 .home-right-identity {
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
 }
 
 .home-right-name {
@@ -1164,17 +1164,15 @@ body.home-page .home-right-panel {
 }
 
 .home-right-role-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 13px;
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.85);
-    border: 1px solid rgba(17, 24, 39, 0.12);
-    color: #111827;
-    font-size: 0.78rem;
+    display: inline-block;
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+    color: rgba(17, 24, 39, 0.72);
+    font-size: 0.92rem;
     font-weight: 600;
     letter-spacing: 0.02em;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
 .home-right-statement {
@@ -1825,14 +1823,31 @@ body.home-page .pc-user-role {
 
     body.home-page .home-top-nav {
         position: absolute;
-        top: 1.2rem;
-        right: 4.8rem;
+        top: 0.9rem;
+        left: 0.75rem;
+        right: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+
+    body.home-page .home-top-pill {
+        flex: 1 1 0;
+        min-width: 0;
+        height: 36px;
+        padding: 0 8px;
+        font-size: 0.75rem;
+        white-space: nowrap;
     }
 
     body.home-page .music-btn {
         position: absolute;
-        top: 1.2rem;
-        right: 1rem;
+        top: 3.7rem;
+        right: 0.85rem;
+        width: 40px;
+        height: 40px;
     }
 
     /* Unified scrollable scene locked 1:1 to Sunlit Archway to Rolling Hills (793x1983) */
@@ -1849,53 +1864,62 @@ body.home-page .pc-user-role {
         display: block;
     }
 
-    /* Upper Wall (0% - 40%): Name & UX statement */
+    /* Upper Wall (0% - 40%): Name, UX Designer & UX statement filling the wall cleanly */
     body.home-page .home-right-panel {
         position: absolute;
-        top: 8%;
+        top: 9.5%;
         left: 0;
         right: 0;
-        height: 30%;
+        height: 30.5%;
         margin: 0 auto;
-        max-width: 90vw;
-        padding: 0 0.75rem;
+        max-width: 100%;
+        padding: 0 1.4rem;
         display: flex;
         flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
-        text-align: center;
-        gap: 10px;
+        text-align: left;
+        gap: 12px;
     }
 
     body.home-page .home-right-identity {
-        justify-content: center;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 6px;
     }
 
     body.home-page .home-right-name {
-        font-size: 1.3rem;
+        font-size: clamp(1.75rem, 6.4vw, 2.25rem);
     }
 
     body.home-page .home-right-statement {
-        font-size: clamp(0.95rem, 3.8vw, 1.2rem);
-        line-height: 1.45;
+        font-size: clamp(1.12rem, 4.4vw, 1.42rem);
+        line-height: 1.42;
     }
 
-    /* Gateway & Grass (41% - 100%): Folders inside the arch + Bottom bar on grass */
+    /* Gateway & Grass (41% - 100%): Folders inside the arch + Bottom bar just after them */
     body.home-page .home-left-panel {
-        position: static;
-        width: 100%;
-        height: auto;
-        max-width: none;
-        padding: 0;
-        display: block;
-    }
-
-    body.home-page .home-folders-grid {
         position: absolute;
         top: 53%;
         left: 50%;
         transform: translateX(-50%);
-        width: 74%;
+        width: 84%;
+        max-width: 360px;
+        height: auto;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+    }
+
+    body.home-page .home-folders-grid {
+        position: static;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 88%;
         max-width: 340px;
         height: auto;
         display: grid;
@@ -1937,12 +1961,12 @@ body.home-page .pc-user-role {
     }
 
     body.home-page .home-bottom-bar {
-        position: absolute;
-        top: 89%;
+        position: static;
+        top: auto;
         bottom: auto;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 84%;
+        left: auto;
+        transform: none;
+        width: 100%;
         max-width: 360px;
         height: 52px;
     }

@@ -1402,5 +1402,102 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initDeveloperAIParticleSystem();
 
+    // ─────────────────────────────────────────────
+    // 4. Global Liquid Glass Optical Refraction
+    // ─────────────────────────────────────────────
+    const initLiquidGlass = () => {
+        if (!document.getElementById('liquid-glass-lens')) {
+            const svgMarkup = `
+                <svg width="0" height="0" style="position: absolute; pointer-events: none;" aria-hidden="true">
+                    <defs>
+                        <filter id="liquid-glass-lens" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+                            <feImage id="liquid-glass-map" x="0" y="0" width="100%" height="100%" result="dispMap" preserveAspectRatio="none" />
+                            <feDisplacementMap in="SourceGraphic" in2="dispMap" scale="30" xChannelSelector="R" yChannelSelector="G" result="refracted" />
+                            <feColorMatrix in="refracted" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="redCh" />
+                            <feOffset in="redCh" dx="1.6" dy="0.4" result="redShift" />
+                            <feColorMatrix in="refracted" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="greenCh" />
+                            <feColorMatrix in="refracted" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blueCh" />
+                            <feOffset in="blueCh" dx="-1.6" dy="-0.4" result="blueShift" />
+                            <feBlend in="redShift" in2="greenCh" mode="screen" result="rg" />
+                            <feBlend in="rg" in2="blueShift" mode="screen" />
+                        </filter>
+                    </defs>
+                </svg>
+            `;
+            document.body.insertAdjacentHTML('afterbegin', svgMarkup);
+        }
+
+        const mapEl = document.getElementById('liquid-glass-map');
+        if (mapEl && !mapEl.getAttribute('href')) {
+            const size = 96;
+            const c = document.createElement('canvas');
+            c.width = size;
+            c.height = size;
+            const ctx = c.getContext('2d');
+            const img = ctx.createImageData(size, size);
+            const half = size / 2;
+
+            for (let y = 0; y < size; y++) {
+                for (let x = 0; x < size; x++) {
+                    const nx = (x - half) / half;
+                    const ny = (y - half) / half;
+                    const dist = Math.hypot(nx, ny);
+                    const idx = (y * size + x) * 4;
+
+                    if (dist <= 1 && dist > 0.001) {
+                        // True convex magnifying lens: linear magnification across interior + spherical edge bend
+                        const mag = 0.55 * dist + 0.45 * Math.pow(dist, 2.4);
+                        const rx = (nx / dist) * mag;
+                        const ry = (ny / dist) * mag;
+                        img.data[idx] = Math.round(128 - rx * 127);
+                        img.data[idx + 1] = Math.round(128 - ry * 127);
+                        img.data[idx + 2] = 128;
+                        img.data[idx + 3] = 255;
+                    } else {
+                        img.data[idx] = 128;
+                        img.data[idx + 1] = 128;
+                        img.data[idx + 2] = 128;
+                        img.data[idx + 3] = 255;
+                    }
+                }
+            }
+            ctx.putImageData(img, 0, 0);
+            const dataUrl = c.toDataURL('image/png');
+            mapEl.setAttribute('href', dataUrl);
+            mapEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', dataUrl);
+        }
+
+        const targets = document.querySelectorAll('.music-btn, .nav-back-btn, .folder-card, .home-bottom-bar, .pc-bottom-hub');
+        targets.forEach((el) => {
+            el.addEventListener('pointermove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const px = Math.max(0, Math.min(100, (x / rect.width) * 100));
+                const py = Math.max(0, Math.min(100, (y / rect.height) * 100));
+                const cx = rect.width / 2;
+                const cy = rect.height / 2;
+                const dx = ((x - cx) / cx) * 4;
+                const dy = ((y - cy) / cy) * 4;
+                const angle = Math.atan2(y - cy, x - cx) * (180 / Math.PI);
+
+                el.style.setProperty('--mx', `${px.toFixed(1)}%`);
+                el.style.setProperty('--my', `${py.toFixed(1)}%`);
+                el.style.setProperty('--mdx', `${dx.toFixed(2)}px`);
+                el.style.setProperty('--mdy', `${dy.toFixed(2)}px`);
+                el.style.setProperty('--mangle', `${angle.toFixed(1)}deg`);
+            });
+
+            el.addEventListener('pointerleave', () => {
+                el.style.setProperty('--mx', '32%');
+                el.style.setProperty('--my', '28%');
+                el.style.setProperty('--mdx', '0px');
+                el.style.setProperty('--mdy', '0px');
+            });
+        });
+    };
+
+    initLiquidGlass();
+
 });
 

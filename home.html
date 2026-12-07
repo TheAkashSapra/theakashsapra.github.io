@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akash Sapra | UX Designer</title>
+    <meta name="description" content="Portfolio of Akash Sapra, UX Designer.">
+    <!-- Google Fonts: Google Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,700&family=Google+Sans+Flex:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body class="home-page">
+    <!-- 4-Second Intro Loading Screen with Moving Circular Gradients & Liquid Glass Text -->
+    <div id="intro-loader" class="intro-loader">
+        <div class="intro-orbs-container">
+            <div class="intro-orb intro-orb-1"></div>
+            <div class="intro-orb intro-orb-2"></div>
+            <div class="intro-orb intro-orb-3"></div>
+            <div class="intro-orb intro-orb-4"></div>
+        </div>
+        <div class="intro-noise-overlay"></div>
+        <div class="intro-content">
+            <div class="intro-title-wrapper">
+                <h1 class="intro-title">
+                    <span class="intro-title-text">Akash Sapra</span>
+                </h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="home-bg-layer" aria-hidden="true"></div>
+    <div class="glow-effect"></div>
+
+    <nav class="home-top-nav" aria-label="Quick Actions">
+        <button type="button" id="article-btn" class="home-top-pill">Article</button>
+        <a href="assets/Akash-Sapra-UX-Resume.pdf" target="_blank" rel="noopener noreferrer" class="home-top-pill" aria-label="View Resume" title="Resume">Resume</a>
+        <button type="button" id="contact-me-btn" class="home-top-pill">Contact Me</button>
+        <button type="button" id="summary-btn" class="home-top-pill">About</button>
+    </nav>
+
+    <button id="music-toggle" class="music-btn playing" aria-label="Toggle Music" title="Toggle Music">
+        <div class="wave-icon">
+            <span class="bar bar-1"></span>
+            <span class="bar bar-2"></span>
+            <span class="bar bar-3"></span>
+        </div>
+    </button>
+    <audio id="bg-audio" src="bg-music.mp3" loop preload="auto"></audio>
+
+    <main class="page-container">
+        <div class="home-left-panel">
+            <div class="home-folders-grid">
+                <button type="button" id="exp-btn" class="folder-card folder-exp" aria-label="Professional Experience" title="Professional Experience">
+                    <div class="folder-back" aria-hidden="true"></div>
+                    <div class="folder-papers" aria-hidden="true">
+                        <div class="folder-paper paper-1">
+                            <span class="paper-tag">RESUME</span>
+                            <span class="paper-line w-70"></span>
+                            <span class="paper-line w-50"></span>
+                        </div>
+                        <div class="folder-paper paper-2">
+                            <span class="paper-tag">EXPERIENCE</span>
+                            <span class="paper-line w-80"></span>
+                            <span class="paper-line w-60"></span>
+                        </div>
+                        <div class="folder-paper paper-3">
+                            <span class="paper-tag">PROJECTS</span>
+                            <span class="paper-line w-75"></span>
+                            <span class="paper-line w-55"></span>
+                        </div>
+                    </div>
+                    <div class="folder-front">
+                        <span class="folder-pill">Open</span>
+                        <div class="folder-meta">
+                            <h2 class="folder-title">Professional Experience</h2>
+                            <p class="folder-sub">Work &amp; Projects</p>
+                        </div>
+                    </div>
+                </button>
+
+                <a href="youtube-ux-case-study.html" class="folder-card folder-cs" aria-label="Case Study" title="Case Study">
+                    <div class="folder-back" aria-hidden="true"></div>
+                    <div class="folder-papers" aria-hidden="true">
+                        <div class="folder-paper paper-1">
+                            <span class="paper-tag">RESEARCH</span>
+                            <span class="paper-line w-70"></span>
+                            <span class="paper-line w-50"></span>
+                        </div>
+                        <div class="folder-paper paper-2">
+                            <span class="paper-tag">YOUTUBE UX</span>
+                            <span class="paper-line w-80"></span>
+                            <span class="paper-line w-60"></span>
+                        </div>
+                        <div class="folder-paper paper-3">
+                            <span class="paper-tag">SOLUTIONS</span>
+                            <span class="paper-line w-75"></span>
+                            <span class="paper-line w-55"></span>
+                        </div>
+                    </div>
+                    <div class="folder-front">
+                        <span class="folder-pill">Read</span>
+                        <div class="folder-meta">
+                            <h2 class="folder-title">Case Study</h2>
+                            <p class="folder-sub">YouTube UX Design</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="home-bottom-bar" role="group" aria-label="Contact Links">
+                <a href="https://www.linkedin.com/in/akashsapra/" target="_blank" rel="noopener noreferrer" class="home-bar-item" aria-label="LinkedIn" title="LinkedIn">
+                    <span class="home-bar-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="-2 -2 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="overflow: visible;"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                    </span>
+                    <span>LinkedIn</span>
+                </a>
+
+                <span class="home-bar-divider" aria-hidden="true"></span>
+
+                <button type="button" id="dm-btn" class="home-bar-item" aria-label="Mail" title="Mail">
+                    <span class="home-bar-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="14" viewBox="-350 -350 6488.86 4944.45" fill="currentColor" style="overflow: visible;"><path d="M924.35 0.2l3934.54 0c255.23,0 487.08,104.24 655,272.16 167.93,167.93 272.16,399.78 272.16,655l0 2390.13c0,255.23 -104.24,487.08 -272.16,655 -167.93,167.93 -399.78,272.16 -655,272.16l-3934.54 0c-255.23,0 -487.08,-104.24 -655,-272.16 -167.93,-167.93 -272.16,-399.78 -272.16,-655l0 -2390.13c0,-255.23 104.24,-487.08 272.16,-655 167.93,-167.93 399.78,-272.16 655,-272.16zm3934.54 500l-3934.54 0c-117.21,0 -223.95,48.13 -301.49,125.67 -77.54,77.54 -125.67,184.28 -125.67,301.49l0 2390.13c0,117.21 48.13,223.95 125.67,301.49 77.54,77.54 184.28,125.67 301.49,125.67l3934.54 0c117.21,0 223.95,-48.13 301.49,-125.67 77.54,-77.54 125.67,-184.28 125.67,-301.49l0 -2390.13c0,-117.21 -48.13,-223.95 -125.67,-301.49 -77.54,-77.54 -184.28,-125.67 -301.49,-125.67z"/><path d="M2891.63 1825.28l1747.63 -1358.74 -3495.27 0 1747.64 1358.74zm1391.43 -448.87l-1391.43 1081.81 -2574.45 -2001.57 5148.89 0 -1183.01 919.76z"/><path d="M2620.99 1034.13l0 -263.09 88.93 0c27.93,0 51.99,5.57 72.2,16.72 20.21,11.15 35.77,26.58 46.67,46.3 10.9,19.72 16.35,42.56 16.35,68.53 0,25.96 -5.45,48.87 -16.35,68.71 -10.9,19.84 -26.46,35.28 -46.67,46.3 -20.21,11.02 -44.28,16.54 -72.2,16.54l-88.93 0zm49.61 -47.04l37.11 0c19.35,0 35.52,-3.49 48.5,-10.47 12.98,-6.98 22.72,-16.84 29.21,-29.58 6.49,-12.74 9.74,-27.56 9.74,-44.46 0,-17.15 -3.25,-32.03 -9.74,-44.65 -6.49,-12.62 -16.23,-22.41 -29.21,-29.4 -12.98,-6.98 -29.15,-10.47 -48.5,-10.47l-37.11 0 0 169.03z"/><polygon points="2891.44,1034.13 2891.44,771.04 2955.37,771.04 3025.19,955.86 3028.13,955.86 3097.94,771.04 3162.25,771.04 3162.25,1034.13 3113.01,1034.13 3113.01,904.42 3115.95,860.69 3113.01,860.69 3046.13,1034.13 3007.55,1034.13 2940.31,860.69 2937.37,860.69 2940.31,904.42 2940.31,1034.13"/></svg>
+                    </span>
+                    <span>Mail</span>
+                </button>
+            </div>
+        </div>
+
+        <section class="home-right-panel" aria-label="Introduction">
+            <div class="home-right-identity">
+                <h1 class="home-right-name">Akash Sapra</h1>
+                <span class="home-right-role-pill">UX Designer</span>
+            </div>
+            <p class="home-right-statement">
+                <strong>UX Designer</strong> with a background in <span class="kw kw-design">Designing</span>, <span class="kw kw-ai">AI Technology</span>, <span class="kw kw-research">User Research</span>, <span class="kw kw-marketing">Marketing</span>, and <span class="kw kw-coding">Coding</span> — where I design and solve user problems to enhance user experience, drive <strong>higher retention</strong>, and <strong>increase profits</strong>.
+            </p>
+        </section>
+    </main>
+
+    <div id="article-modal-overlay" class="modal-overlay" aria-modal="true" role="dialog" aria-label="Articles">
+        <div class="modal-content dm-modal-content about-modal-content">
+            <h2 class="modal-title">Articles</h2>
+            <p class="modal-summary-text">
+                UX research notes, product design breakdowns, and user psychology essays will appear here soon.
+            </p>
+            <div class="modal-footer">
+                <button type="button" id="close-article-modal" class="take-back-btn" aria-label="Close Articles">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6" />
+                    </svg>
+                    Take me back
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay" aria-modal="true" role="dialog" aria-label="About">
+        <div class="modal-content dm-modal-content about-modal-content">
+            <h2 class="modal-title">About</h2>
+            <p class="modal-summary-text">
+                I'm a <strong>UX Designer</strong> with a B.Tech. in Computer Science, blending human-centered design, user research, AI technology, marketing psychology, and front-end coding. I focus on uncovering friction in user journeys and crafting intuitive, retention-driven interfaces that solve real user problems while driving measurable business growth.
+            </p>
+            <p class="modal-summary-text">
+                From conducting in-person usability interviews and funnel retention analysis to building scalable design systems and AI-powered workflows, I bridge research insights with production-ready execution. Alongside freelance and hackathon work, I've pursued advanced coursework from Stanford University, EPFL, Imperial College London, the University of Michigan, Google Cloud, and the University of Colorado Boulder.
+            </p>
+            <div class="modal-footer">
+                <button id="close-modal" class="take-back-btn" aria-label="Close summary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6" />
+                    </svg>
+                    Take me back
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="dm-modal-overlay" class="modal-overlay" aria-modal="true" role="dialog" aria-label="Mail">
+        <div class="modal-content dm-modal-content">
+            <h2 class="modal-title">Mail</h2>
+
+            <form id="dm-form" class="dm-form" novalidate>
+                <div class="dm-field">
+                    <label for="dm-email">Your Mail ID <span class="dm-req">*</span></label>
+                    <input type="email" id="dm-email" name="email" class="dm-input" placeholder="name@example.com" required autocomplete="email">
+                </div>
+
+                <div class="dm-field">
+                    <label for="dm-name">Name <span class="dm-req">*</span></label>
+                    <input type="text" id="dm-name" name="name" class="dm-input" placeholder="Your full name" required autocomplete="name">
+                </div>
+
+                <div class="dm-field">
+                    <label for="dm-subject">Subject <span class="dm-req">*</span></label>
+                    <input type="text" id="dm-subject" name="subject" class="dm-input" placeholder="Subject of your mail" required>
+                </div>
+
+                <div class="dm-field">
+                    <label for="dm-message">Message <span class="dm-req">*</span></label>
+                    <textarea id="dm-message" name="message" rows="4" class="dm-textarea" placeholder="Write your message for Akash..." required></textarea>
+                </div>
+
+                <div id="dm-status" class="dm-status" role="alert" hidden></div>
+
+                <div class="dm-actions">
+                    <button type="button" id="close-dm-modal" class="take-back-btn" aria-label="Close Mail">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m15 18-6-6 6-6" />
+                        </svg>
+                        Take me back
+                    </button>
+                    <button type="submit" id="dm-submit-btn" class="dm-submit-btn">
+                        <span id="dm-submit-text">Send Mail</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+
+            <div id="dm-success" class="dm-success" hidden>
+                <div class="dm-success-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+                <h3 class="dm-success-title">Mail Sent</h3>
+                <p id="dm-success-text" class="dm-success-text"></p>
+                <div class="dm-actions">
+                    <button type="button" id="dm-done-btn" class="take-back-btn">Done</button>
+                    <button type="button" id="dm-another-btn" class="dm-submit-btn">Send Another</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="exp-modal-overlay" class="modal-overlay" aria-modal="true" role="dialog" aria-label="Professional Experience">
+        <div id="exp-main-view" class="exp-flow-container">
+            <div class="exp-boxes-row">
+                <div class="exp-card">
+                    <h3 class="exp-role">UX Designer — Darshan Education Foundation</h3>
+                    <div class="exp-meta-row">
+                        <span class="exp-badge">07.2026 – Present · Freelancer</span>
+                        <span class="exp-badge exp-badge-outline">Remote</span>
+                    </div>
+                    <p class="exp-desc">
+                        Consolidated the Foundation and its different branches into a user-friendly UX, tested by the top 15 employees of the Foundation with an 85% satisfaction rate, and 98% in comparison to other websites of the Foundation, analyzed through in-person interviews.
+                    </p>
+                    <div class="exp-metrics">
+                        <div class="exp-metric-pill">
+                            <strong>85%</strong>
+                            <span>Satisfaction Rate</span>
+                        </div>
+                        <div class="exp-metric-pill">
+                            <strong>98%</strong>
+                            <span>vs. Other Website</span>
+                        </div>
+                        <div class="exp-metric-pill">
+                            <strong>15</strong>
+                            <span>Employees Tested</span>
+                        </div>
+                    </div>
+                    <button type="button" id="def-view-btn" class="exp-view-btn" aria-label="View Darshan Education Foundation Preview">
+                        <span>View</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                </div>
+
+                <div class="exp-card">
+                    <h3 class="exp-role">UX check — Innergy App</h3>
+                    <div class="exp-meta-row">
+                        <span class="exp-badge">01.2025 – Present · Freelancer</span>
+                        <span class="exp-badge exp-badge-outline">Remote</span>
+                    </div>
+                    <ul class="exp-bullets">
+                        <li><strong>UX Researcher</strong> on interface launch workflows aligned with onboarding funnels.</li>
+                        <li><strong>Tracked retention and drop-off</strong> across 4 community micro-channels to sharpen messaging clarity.</li>
+                    </ul>
+                    <button type="button" id="innergy-view-btn" class="exp-view-btn" aria-label="View Innergy App Posters">
+                        <span>View</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                </div>
+
+                <div class="exp-card">
+                    <h3 class="exp-role">Freelance UI/UX &amp; Brand Designer — Emperorailbs</h3>
+                    <div class="exp-meta-row">
+                        <span class="exp-badge">09.2026 · Freelance</span>
+                        <span class="exp-badge exp-badge-outline">New Delhi, India</span>
+                    </div>
+                    <p class="exp-desc">
+                        Delivered responsive wireframes and UI prototypes for client web projects, and built brand identity and visual guidelines (typography, color tokens, templates) to standardize web and event interfaces.
+                    </p>
+                </div>
+
+                <div class="exp-card">
+                    <h3 class="exp-role">Hackathon Project</h3>
+                    <div class="exp-meta-row">
+                        <span class="exp-badge">05.2026 – 07.2026</span>
+                        <span class="exp-badge exp-badge-outline">New Delhi, India</span>
+                    </div>
+                    <ul class="exp-bullets">
+                        <li><strong>LLM-CiteShield:</strong> Designed transparent <strong>AI provenance workflows</strong> surfacing <strong>source citations</strong> and Citation Share of Voice (cSoV) to build user trust.</li>
+                        <li><strong>StudioOps AI:</strong> Conceptualized and designed <strong>persistent AI memory</strong> into an intuitive <strong>glassmorphism interface</strong>, simplifying workflows across 500+ tasks.</li>
+                        <li><strong>Cadoul Matematic (Romanian):</strong> As a <strong>UI/UX Tester</strong>, solved UI complexities with <strong>mathematical interfaces</strong>.</li>
+                    </ul>
+                    <div class="exp-skills-row">
+                        <span class="exp-skill-pill">AI UX Design</span>
+                        <span class="exp-skill-pill">Workflow Architecture</span>
+                        <span class="exp-skill-pill">UI/UX Testing</span>
+                        <span class="exp-skill-pill">Interface Prototyping</span>
+                    </div>
+                </div>
+
+                <div class="exp-card">
+                    <h3 class="exp-role">Visual Identity Designer — YUVAK (Indian Government organization)</h3>
+                    <div class="exp-meta-row">
+                        <span class="exp-badge">03.2026</span>
+                        <span class="exp-badge exp-badge-outline">Remote</span>
+                    </div>
+                    <p class="exp-desc">
+                        Developed the <strong>visual identity</strong> and <strong>branding</strong> for a professional conclave.
+                    </p>
+                    <div class="exp-skills-row">
+                        <span class="exp-skill-pill">Visual Identity</span>
+                        <span class="exp-skill-pill">Brand Strategy</span>
+                        <span class="exp-skill-pill">Visual Hierarchy</span>
+                        <span class="exp-skill-pill">Event Branding</span>
+                    </div>
+                </div>
+
+                <div class="exp-card">
+                    <h3 class="exp-role">Graphic Designer — HackLoop Hackathon Community</h3>
+                    <div class="exp-meta-row">
+                        <span class="exp-badge">09.2025 – 02.2026</span>
+                        <span class="exp-badge exp-badge-outline">Remote</span>
+                    </div>
+                    <p class="exp-desc">
+                        Built <strong>brand identity</strong> and <strong>visual guidelines</strong> (<strong>typography</strong>, <strong>color tokens</strong>, <strong>templates</strong>) to standardize web and event interfaces.
+                    </p>
+                    <div class="exp-skills-row">
+                        <span class="exp-skill-pill">Brand Identity</span>
+                        <span class="exp-skill-pill">Design Tokens</span>
+                        <span class="exp-skill-pill">Typography Systems</span>
+                        <span class="exp-skill-pill">UI Standardization</span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="close-exp-modal" class="take-back-btn exp-close-pill" aria-label="Close Professional Experience">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 18-6-6 6-6" />
+                </svg>
+                Take me back
+            </button>
+        </div>
+
+        <div id="innergy-gallery-view" class="exp-flow-container" hidden>
+            <div class="exp-boxes-row" id="innergy-posters-row">
+                <div class="exp-poster-card"><img src="assets/innergy/innergy-1.jpg" alt="Innergy App Poster 1" loading="lazy"></div>
+                <div class="exp-poster-card"><img src="assets/innergy/innergy-2.png" alt="Innergy App Poster 2" loading="lazy"></div>
+                <div class="exp-poster-card"><img src="assets/innergy/innergy-3.png" alt="Innergy App Poster 3" loading="lazy"></div>
+                <div class="exp-poster-card"><img src="assets/innergy/innergy-4.png" alt="Innergy App Poster 4" loading="lazy"></div>
+                <div class="exp-poster-card"><img src="assets/innergy/innergy-5.png" alt="Innergy App Poster 5" loading="lazy"></div>
+                <div class="exp-poster-card"><img src="assets/innergy/innergy-6.jpg" alt="Innergy App Poster 6" loading="lazy"></div>
+                <div class="exp-poster-card"><img src="assets/innergy/innergy-7.jpg" alt="Innergy App Poster 7" loading="lazy"></div>
+                <div class="exp-poster-card"><img src="assets/innergy/innergy-8.jpg" alt="Innergy App Poster 8" loading="lazy"></div>
+            </div>
+
+            <button type="button" id="close-innergy-gallery" class="take-back-btn exp-close-pill" aria-label="Back to Professional Experience">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 18-6-6 6-6" />
+                </svg>
+                Take me back
+            </button>
+        </div>
+
+        <div id="def-gallery-view" class="exp-flow-container" hidden>
+            <div class="exp-boxes-row exp-single-row" id="def-posters-row">
+                <div class="exp-poster-card"><img src="assets/def/def-1.png" alt="Darshan Education Foundation UX Design Preview" loading="lazy"></div>
+            </div>
+
+            <button type="button" id="close-def-gallery" class="take-back-btn exp-close-pill" aria-label="Back to Professional Experience">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 18-6-6 6-6" />
+                </svg>
+                Take me back
+            </button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const RECIPIENT_EMAIL = "akashrajinder5@gmail.com";
+            const dmBtn = document.getElementById('dm-btn');
+            const dmOverlay = document.getElementById('dm-modal-overlay');
+            const closeDmBtn = document.getElementById('close-dm-modal');
+            const dmForm = document.getElementById('dm-form');
+            const dmEmail = document.getElementById('dm-email');
+            const dmName = document.getElementById('dm-name');
+            const dmSubject = document.getElementById('dm-subject');
+            const dmMessage = document.getElementById('dm-message');
+            const dmStatus = document.getElementById('dm-status');
+            const dmSubmitBtn = document.getElementById('dm-submit-btn');
+            const dmSubmitText = document.getElementById('dm-submit-text');
+            const dmSuccess = document.getElementById('dm-success');
+            const dmSuccessText = document.getElementById('dm-success-text');
+            const dmDoneBtn = document.getElementById('dm-done-btn');
+            const dmAnotherBtn = document.getElementById('dm-another-btn');
+
+            if (!dmBtn || !dmOverlay) return;
+
+            function openDmModal() {
+                dmOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                setTimeout(() => dmEmail.focus(), 120);
+            }
+
+            function closeDmModal() {
+                dmOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            function showDmError(msg) {
+                dmStatus.textContent = msg;
+                dmStatus.hidden = false;
+            }
+
+            function clearDmError() {
+                dmStatus.hidden = true;
+                dmStatus.textContent = '';
+            }
+
+            dmBtn.addEventListener('click', openDmModal);
+            const contactMeBtn = document.getElementById('contact-me-btn');
+            if (contactMeBtn) contactMeBtn.addEventListener('click', openDmModal);
+            closeDmBtn.addEventListener('click', closeDmModal);
+            dmDoneBtn.addEventListener('click', closeDmModal);
+
+            dmOverlay.addEventListener('click', (e) => {
+                if (e.target === dmOverlay) closeDmModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && dmOverlay.classList.contains('active')) {
+                    closeDmModal();
+                }
+            });
+
+            dmAnotherBtn.addEventListener('click', () => {
+                dmSuccess.hidden = true;
+                dmForm.hidden = false;
+                clearDmError();
+                dmEmail.focus();
+            });
+
+            dmForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                clearDmError();
+
+                const emailVal = dmEmail.value.trim();
+                const nameVal = dmName.value.trim();
+                const subjectVal = dmSubject.value.trim();
+                const msgVal = dmMessage.value.trim();
+
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+                    showDmError('Please enter a valid Mail ID.');
+                    dmEmail.focus();
+                    return;
+                }
+
+                if (!nameVal) {
+                    showDmError('Please enter your name.');
+                    dmName.focus();
+                    return;
+                }
+
+                if (!subjectVal) {
+                    showDmError('Please enter a subject.');
+                    dmSubject.focus();
+                    return;
+                }
+
+                if (!msgVal) {
+                    showDmError('Please enter your message.');
+                    dmMessage.focus();
+                    return;
+                }
+
+                dmSubmitBtn.disabled = true;
+                dmSubmitText.textContent = 'Sending...';
+
+                const payload = {
+                    _subject: `${subjectVal} — from ${nameVal}`,
+                    _template: 'table',
+                    _captcha: 'false',
+                    "Mail ID": emailVal,
+                    Name: nameVal,
+                    Subject: subjectVal,
+                    Message: msgVal,
+                    SubmittedAt: new Date().toLocaleString()
+                };
+
+                try {
+                    const response = await fetch(`https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok && data.success !== 'false') {
+                        dmForm.hidden = true;
+                        dmSuccessText.textContent = `Thank you, ${nameVal}! Your mail has been sent to Akash Sapra.`;
+                        dmSuccess.hidden = false;
+                        dmForm.reset();
+                    } else {
+                        showDmError((data && data.message) ? String(data.message) : 'Failed to send mail. Please try again.');
+                    }
+                } catch (err) {
+                    showDmError('Network connection issue. Please check your internet connection and try again.');
+                } finally {
+                    dmSubmitBtn.disabled = false;
+                    dmSubmitText.textContent = 'Send Mail';
+                }
+            });
+        })();
+
+        (function () {
+            const expBtn = document.getElementById('exp-btn');
+            const expOverlay = document.getElementById('exp-modal-overlay');
+            const expMainView = document.getElementById('exp-main-view');
+            const innergyView = document.getElementById('innergy-gallery-view');
+            const defView = document.getElementById('def-gallery-view');
+            const innergyViewBtn = document.getElementById('innergy-view-btn');
+            const defViewBtn = document.getElementById('def-view-btn');
+            const closeExpBtn = document.getElementById('close-exp-modal');
+            const closeInnergyBtn = document.getElementById('close-innergy-gallery');
+            const closeDefBtn = document.getElementById('close-def-gallery');
+            const expRow = expMainView ? expMainView.querySelector('.exp-boxes-row') : null;
+            const postersRow = document.getElementById('innergy-posters-row');
+            const defRow = document.getElementById('def-posters-row');
+            if (!expBtn || !expOverlay) return;
+
+            function attachSmoothHorizontalScroll(rowEl) {
+                if (!rowEl) return { reset: () => {} };
+                let currentScroll = 0;
+                let targetScroll = 0;
+                let scrollRaf = null;
+                let lastFrameTime = 0;
+                let dragged = false;
+
+                function animateScroll(now) {
+                    if (!lastFrameTime) lastFrameTime = now;
+                    const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+                    lastFrameTime = now;
+
+                    const ease = 1 - Math.exp(-7.5 * dt);
+                    currentScroll += (targetScroll - currentScroll) * ease;
+
+                    if (Math.abs(targetScroll - currentScroll) < 0.25) {
+                        currentScroll = targetScroll;
+                        rowEl.scrollLeft = currentScroll;
+                        scrollRaf = null;
+                        lastFrameTime = 0;
+                        return;
+                    }
+
+                    rowEl.scrollLeft = currentScroll;
+                    scrollRaf = requestAnimationFrame(animateScroll);
+                }
+
+                rowEl.addEventListener('wheel', (e) => {
+                    let delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+                    if (e.deltaMode === 1) delta *= 24;
+                    else if (e.deltaMode === 2) delta *= rowEl.clientWidth;
+
+                    if (delta !== 0) {
+                        e.preventDefault();
+                        const maxScroll = rowEl.scrollWidth - rowEl.clientWidth;
+                        if (!scrollRaf) {
+                            currentScroll = rowEl.scrollLeft;
+                            targetScroll = currentScroll;
+                            lastFrameTime = 0;
+                        }
+                        targetScroll = Math.max(0, Math.min(maxScroll, targetScroll + delta * 0.95));
+                        if (!scrollRaf) scrollRaf = requestAnimationFrame(animateScroll);
+                    }
+                }, { passive: false });
+
+                let isDown = false;
+                let startX = 0;
+                let startScrollLeft = 0;
+
+                rowEl.addEventListener('pointerdown', (e) => {
+                    if (e.pointerType === 'touch') return;
+                    isDown = true;
+                    dragged = false;
+                    startX = e.clientX;
+                    startScrollLeft = rowEl.scrollLeft;
+                    currentScroll = startScrollLeft;
+                    targetScroll = startScrollLeft;
+                    if (scrollRaf) {
+                        cancelAnimationFrame(scrollRaf);
+                        scrollRaf = null;
+                        lastFrameTime = 0;
+                    }
+                    rowEl.classList.add('is-dragging');
+                });
+
+                window.addEventListener('pointermove', (e) => {
+                    if (!isDown) return;
+                    const dx = e.clientX - startX;
+                    if (Math.abs(dx) > 4) dragged = true;
+                    const maxScroll = rowEl.scrollWidth - rowEl.clientWidth;
+                    const next = Math.max(0, Math.min(maxScroll, startScrollLeft - dx));
+                    rowEl.scrollLeft = next;
+                    currentScroll = next;
+                    targetScroll = next;
+                });
+
+                window.addEventListener('pointerup', () => {
+                    if (!isDown) return;
+                    isDown = false;
+                    rowEl.classList.remove('is-dragging');
+                    setTimeout(() => { dragged = false; }, 50);
+                });
+
+                return {
+                    reset() {
+                        if (scrollRaf) cancelAnimationFrame(scrollRaf);
+                        scrollRaf = null;
+                        lastFrameTime = 0;
+                        currentScroll = 0;
+                        targetScroll = 0;
+                        rowEl.scrollLeft = 0;
+                    },
+                    wasDragged() {
+                        return dragged;
+                    }
+                };
+            }
+
+            const expScroll = attachSmoothHorizontalScroll(expRow);
+            const postersScroll = attachSmoothHorizontalScroll(postersRow);
+            const defScroll = attachSmoothHorizontalScroll(defRow);
+
+            function showMainExpView() {
+                if (innergyView) innergyView.hidden = true;
+                if (defView) defView.hidden = true;
+                if (expMainView) expMainView.hidden = false;
+            }
+
+            function showSubView(viewEl, scrollCtrl) {
+                if (expMainView) expMainView.hidden = true;
+                if (innergyView) innergyView.hidden = true;
+                if (defView) defView.hidden = true;
+                if (viewEl) viewEl.hidden = false;
+                if (scrollCtrl) scrollCtrl.reset();
+            }
+
+            function isSubViewOpen() {
+                return (innergyView && !innergyView.hidden) || (defView && !defView.hidden);
+            }
+
+            function openExpModal() {
+                expScroll.reset();
+                showMainExpView();
+                expOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeExpModal() {
+                expOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            expBtn.addEventListener('click', openExpModal);
+            closeExpBtn.addEventListener('click', closeExpModal);
+            if (innergyViewBtn) innergyViewBtn.addEventListener('click', () => showSubView(innergyView, postersScroll));
+            if (defViewBtn) defViewBtn.addEventListener('click', () => showSubView(defView, defScroll));
+            if (closeInnergyBtn) closeInnergyBtn.addEventListener('click', showMainExpView);
+            if (closeDefBtn) closeDefBtn.addEventListener('click', showMainExpView);
+
+            expOverlay.addEventListener('click', (e) => {
+                if (expScroll.wasDragged() || postersScroll.wasDragged() || defScroll.wasDragged()) return;
+                if (e.target === expOverlay || e.target.classList.contains('exp-flow-container') || e.target.classList.contains('exp-boxes-row')) {
+                    if (isSubViewOpen()) {
+                        showMainExpView();
+                    } else {
+                        closeExpModal();
+                    }
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && expOverlay.classList.contains('active')) {
+                    if (isSubViewOpen()) {
+                        showMainExpView();
+                    } else {
+                        closeExpModal();
+                    }
+                }
+            });
+        })();
+
+        (function () {
+            const articleBtn = document.getElementById('article-btn');
+            const articleOverlay = document.getElementById('article-modal-overlay');
+            const closeArticleBtn = document.getElementById('close-article-modal');
+            if (!articleBtn || !articleOverlay) return;
+
+            function openArticleModal() {
+                articleOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeArticleModal() {
+                articleOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            articleBtn.addEventListener('click', openArticleModal);
+            closeArticleBtn.addEventListener('click', closeArticleModal);
+
+            articleOverlay.addEventListener('click', (e) => {
+                if (e.target === articleOverlay) closeArticleModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && articleOverlay.classList.contains('active')) {
+                    closeArticleModal();
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>

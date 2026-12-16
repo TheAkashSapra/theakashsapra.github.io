@@ -294,7 +294,8 @@ document.addEventListener('DOMContentLoaded', () => {
             return el === bgAudio ||
                 el.id === 'v-fwd' ||
                 el.id === 'v-rev' ||
-                el.classList?.contains('bg-video');
+                el.classList?.contains('bg-video') ||
+                el.classList?.contains('main-left-video');
         };
 
         const onVideoStarted = () => {

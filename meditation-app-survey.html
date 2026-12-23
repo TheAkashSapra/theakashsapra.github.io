@@ -933,9 +933,40 @@
         }
 
         @media (max-width: 580px) {
+            body {
+                padding: 14px 12px 24px;
+                justify-content: flex-start;
+            }
+
+            .study-frame {
+                border-radius: 14px;
+            }
+
+            .study-inner {
+                padding: 20px 16px 20px;
+            }
+
+            .study-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                padding-bottom: 14px;
+                margin-bottom: 20px;
+            }
+
+            .study-header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
             .intro-details,
             .profile-grid-2 {
                 grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .intro-audio-card {
+                padding: 12px 13px;
                 gap: 12px;
             }
 
@@ -943,6 +974,49 @@
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 6px;
+            }
+
+            .option-key {
+                display: none;
+            }
+
+            .option-row {
+                grid-template-columns: 1fr auto;
+                gap: 12px;
+                padding: 12px 13px;
+            }
+
+            .option-label {
+                font-size: 0.9rem;
+            }
+
+            .app-picker-inline {
+                padding: 11px 12px 9px;
+            }
+
+            .app-pill {
+                padding: 8px 12px 8px 9px;
+                font-size: 0.81rem;
+            }
+
+            .field-input,
+            .open-textarea {
+                font-size: 16px;
+            }
+
+            .study-footer {
+                margin-top: 22px;
+                padding-top: 14px;
+                gap: 10px;
+            }
+
+            .btn-back,
+            .btn-next {
+                min-height: 44px;
+            }
+
+            .btn-next {
+                padding: 11px 18px;
             }
 
             .kbd-hint {

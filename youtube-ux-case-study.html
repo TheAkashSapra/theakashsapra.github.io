@@ -63,66 +63,68 @@
         }
 
         .step-screen[hidden] {
-            display: none;
+            display: none !important;
         }
 
         .step-screen.hero-split {
             max-width: 1140px;
-            padding: 40px 28px;
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            align-items: center;
+            padding: 48px 28px 64px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
             gap: 48px;
             text-align: left;
         }
 
-        .hero-left {
+        .hero-topbar {
+            width: 100%;
             display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 24px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-right: 220px;
         }
 
         .hero-header {
             padding: 0;
+            min-width: 0;
         }
 
         .big-heading {
-            font-size: clamp(2.4rem, 5vw, 4.3rem);
+            font-size: clamp(1.6rem, 2.8vw, 2.45rem);
             font-weight: 700;
-            line-height: 1.08;
-            letter-spacing: -0.035em;
+            line-height: 1.12;
+            letter-spacing: -0.03em;
             color: var(--text-primary);
-            max-width: 14ch;
-        }
-
-        .hero-hint {
-            font-size: 0.98rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
-            max-width: 40ch;
-        }
-
-        .hero-live-note {
-            display: block;
-            margin-top: 8px;
-            color: #15803d;
-            font-weight: 600;
-        }
-
-        .bottom-action {
-            width: 100%;
-            display: flex;
-            justify-content: flex-start;
-            padding-top: 8px;
+            white-space: nowrap;
+            max-width: none;
         }
 
         .hero-right {
+            width: 100%;
+            margin-top: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 14px;
+        }
+
+        .hero-right-header {
+            width: 100%;
+            margin-bottom: 6px;
+            text-align: left;
+        }
+
+        @media (max-width: 640px) {
+            .hero-topbar {
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            .big-heading {
+                white-space: normal;
+            }
         }
 
         /* Before / After Vertical Comparison Slider */
@@ -238,17 +240,845 @@
             }
         }
 
-        .read-btn {
+        .hero-meta-strip {
+            grid-column: 1 / -1;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 0.9fr 0.7fr 1.15fr 1.25fr;
+            align-items: start;
+            padding: 22px 0;
+            border-top: 1px solid rgba(30, 30, 30, 0.1);
+            border-bottom: 1px solid rgba(30, 30, 30, 0.1);
+        }
+
+        .hero-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 0 24px;
+            text-align: left;
+        }
+
+        .hero-meta-item:first-child {
+            padding-left: 0;
+        }
+
+        .hero-meta-item:last-child {
+            padding-right: 0;
+        }
+
+        .hero-meta-item + .hero-meta-item {
+            border-left: 1px solid rgba(30, 30, 30, 0.1);
+        }
+
+        .hero-meta-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--text-secondary);
+            line-height: 1.2;
+        }
+
+        .hero-meta-value {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        @media (max-width: 860px) {
+            .hero-meta-strip {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px 0;
+            }
+
+            .hero-meta-item:nth-child(odd) {
+                border-left: none;
+                padding-left: 0;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .hero-meta-strip {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .hero-meta-item,
+            .hero-meta-item + .hero-meta-item {
+                border-left: none;
+                padding: 0;
+            }
+        }
+
+        .cs-overview-section {
+            width: 100%;
+            margin: 0;
+        }
+
+        .cs-overview-heading {
+            margin: 0 0 20px;
+            font-size: clamp(1.35rem, 2.1vw, 1.7rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .cs-overview-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            align-items: start;
+            padding: 20px 0;
+            border-top: 1px solid rgba(30, 30, 30, 0.1);
+            border-bottom: 1px solid rgba(30, 30, 30, 0.1);
+        }
+
+        .cs-overview-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 0 20px;
+            text-align: left;
+        }
+
+        .cs-overview-item:first-child {
+            padding-left: 0;
+        }
+
+        .cs-overview-item:last-child {
+            padding-right: 0;
+        }
+
+        .cs-overview-item + .cs-overview-item {
+            border-left: 1px solid rgba(30, 30, 30, 0.1);
+        }
+
+        .cs-overview-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--text-secondary);
+            line-height: 1.2;
+        }
+
+        .cs-overview-value {
+            margin: 0;
+            font-size: 0.88rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        @media (max-width: 960px) {
+            .cs-overview-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px 0;
+            }
+
+            .cs-overview-item:nth-child(odd) {
+                border-left: none;
+                padding-left: 0;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .cs-overview-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .cs-overview-item,
+            .cs-overview-item + .cs-overview-item {
+                border-left: none;
+                padding: 0;
+            }
+        }
+
+        .cs-diagnostic-section {
+            width: 100%;
+            margin: 0;
+        }
+
+        .cs-diagnostic-header {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .cs-diagnostic-title {
+            margin: 0 0 6px;
+            font-size: clamp(1.35rem, 2.1vw, 1.7rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .cs-diagnostic-sub {
+            margin: 0;
+            font-size: 0.94rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        .diag-layout {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr minmax(240px, 285px) 1fr;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .diag-lines-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .diag-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .diag-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(30, 30, 30, 0.08);
+            box-shadow: 0 10px 26px -12px rgba(30, 30, 30, 0.14);
+            text-align: left;
+        }
+
+        .diag-num {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 0.76rem;
+            font-weight: 700;
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            margin-top: 1px;
+        }
+
+        .diag-card-body {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        .diag-card-title {
+            margin: 0;
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.25;
+        }
+
+        .diag-tag {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: #fde8e8;
+            color: #b91c1c;
+            font-size: 0.72rem;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .diag-card-desc {
+            margin: 2px 0 0;
+            font-size: 0.83rem;
+            color: var(--text-secondary);
+            line-height: 1.48;
+        }
+
+        .diag-phone-col {
+            display: flex;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .diag-phone-frame {
+            width: 100%;
+            max-width: 275px;
+            padding: 10px;
+            border-radius: 36px;
+            background: #141414;
+            box-shadow: 0 24px 56px -14px rgba(20, 20, 20, 0.35), 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .diag-phone-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 26px;
+        }
+
+        @media (max-width: 960px) {
+            .diag-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .diag-lines-svg {
+                display: none;
+            }
+
+            .diag-phone-col {
+                order: -1;
+            }
+        }
+
+        .cs-recs-section {
+            width: 100%;
+            margin: 0;
+        }
+
+        .cs-recs-header {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .cs-recs-title {
+            margin: 0 0 6px;
+            font-size: clamp(1.35rem, 2.1vw, 1.7rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .cs-recs-sub {
+            margin: 0;
+            font-size: 0.94rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        .cs-recs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .rec-row {
+            display: grid;
+            grid-template-columns: 1.1fr 2fr 1.15fr;
+            align-items: center;
+            gap: 20px;
+            padding: 18px 20px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(30, 30, 30, 0.08);
+            box-shadow: 0 10px 26px -14px rgba(30, 30, 30, 0.14);
+            text-align: left;
+        }
+
+        .rec-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .rec-num {
+            flex-shrink: 0;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        .rec-left-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .rec-heading {
+            margin: 0;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .rec-compare {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 14px;
+            border-left: 1px solid rgba(30, 30, 30, 0.08);
+            border-right: 1px solid rgba(30, 30, 30, 0.08);
+            min-width: 0;
+        }
+
+        .rec-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .rec-badge-label {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .rec-badge-label.is-before {
+            background: #ededed;
+            color: #3f3f3f;
+        }
+
+        .rec-badge-label.is-proposed {
+            background: #fde8e8;
+            color: #b91c1c;
+        }
+
+        .rec-arrow {
+            flex-shrink: 0;
+            color: #78716c;
+            font-size: 1.05rem;
+            margin-top: 20px;
+        }
+
+        .rec-chips {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .rec-chip {
+            padding: 4px 9px;
+            border-radius: 7px;
+            background: #f3f2f0;
+            color: #27272a;
+            font-size: 0.73rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .rec-chip.is-dark {
+            background: #141414;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .rec-chip.is-red {
+            background: #dc2626;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .rec-actions-mock {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: #f4f4f5;
+            color: #18181b;
+            font-size: 0.72rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .rec-actions-divider {
+            width: 1px;
+            height: 12px;
+            background: #d4d4d8;
+        }
+
+        .rec-comments-mock {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #18181b;
+            font-size: 0.74rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .rec-channel-mock {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .rec-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d6d3d1 0%, #78716c 100%);
+            color: #ffffff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .rec-channel-meta {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+
+        .rec-channel-name {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .rec-channel-subs {
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+        }
+
+        .rec-sub-btn {
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            background: #f4f4f5;
+            color: #18181b;
+        }
+
+        .rec-sub-btn.is-red {
+            background: #dc2626;
+            color: #ffffff;
+        }
+
+        .rec-rationale {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .rec-rationale-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+            line-height: 1.2;
+        }
+
+        .rec-rationale-text {
+            margin: 0;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.48;
+        }
+
+        @media (max-width: 1020px) {
+            .rec-row {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .rec-compare {
+                border-left: none;
+                border-right: none;
+                border-top: 1px solid rgba(30, 30, 30, 0.08);
+                border-bottom: 1px solid rgba(30, 30, 30, 0.08);
+                padding: 12px 0;
+                flex-wrap: wrap;
+            }
+        }
+
+        .cs-evidence-section {
+            width: 100%;
+            margin: 0;
+        }
+
+        .cs-evidence-card {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(30, 30, 30, 0.1);
+            background: #ffffff;
+            box-shadow: 0 10px 26px -14px rgba(30, 30, 30, 0.14);
+        }
+
+        .cs-evidence-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .cs-evidence-table thead th {
+            background: #2b3036;
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 14px 22px;
+            width: 50%;
+        }
+
+        .cs-evidence-table thead th + th {
+            border-left: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .cs-evidence-table tbody tr:nth-child(even) {
+            background: #f8f6f3;
+        }
+
+        .cs-evidence-table tbody td {
+            padding: 13px 22px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            border-top: 1px solid rgba(30, 30, 30, 0.06);
+        }
+
+        .cs-evidence-table tbody td + td {
+            border-left: 1px solid rgba(30, 30, 30, 0.08);
+        }
+
+        .ev-cell {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ev-status-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
+        .ev-status-dot.is-green {
+            background: #38a138;
+            color: #ffffff;
+        }
+
+        .ev-status-dot.is-amber {
+            background: #eab308;
+            color: #ffffff;
+        }
+
+        .ev-status-dot.is-muted {
+            background: #bdbdbd;
+            color: transparent;
+        }
+
+        .ev-text-strong {
+            font-weight: 700;
+        }
+
+        .ev-text-muted {
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        @media (max-width: 600px) {
+            .cs-evidence-table thead th,
+            .cs-evidence-table tbody td {
+                padding: 12px 14px;
+                font-size: 0.82rem;
+            }
+        }
+
+        .cs-takeaways-section {
+            width: 100%;
+            margin: 0;
+            padding-top: 36px;
+            border-top: 1px solid rgba(30, 30, 30, 0.1);
+        }
+
+        .takeaways-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .takeaways-list {
+            list-style: none;
+            margin: 0;
+            padding: 0 28px 0 0;
+            border-right: 1px solid rgba(30, 30, 30, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .takeaways-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-primary);
+            text-align: left;
+        }
+
+        .takeaway-check {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        .takeaways-next-box {
+            padding: 20px 24px;
+            border-radius: 16px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .takeaways-next-head {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #b91c1c;
+        }
+
+        .takeaways-next-text {
+            margin: 0;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: var(--text-primary);
+        }
+
+        @media (max-width: 820px) {
+            .takeaways-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .takeaways-list {
+                padding-right: 0;
+                border-right: none;
+            }
+        }
+
+        .floating-top-actions {
+            position: fixed;
+            top: 24px;
+            right: 28px;
+            z-index: 600;
+            display: flex;
+            align-items: center;
             gap: 10px;
-            min-width: 180px;
-            padding: 15px 36px;
+        }
+
+        body.in-step-2 .floating-top-actions {
+            display: none;
+        }
+
+        .home-btn {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 18px;
+            background: #ffffff;
+            color: var(--ink-main);
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            text-decoration: none;
+            border: 1px solid rgba(26, 26, 24, 0.12);
+            border-radius: var(--radius-btn);
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+        }
+
+        .home-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-color: rgba(26, 26, 24, 0.24);
+        }
+
+        .home-btn:active {
+            transform: translateY(0);
+        }
+
+        .home-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .read-btn {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 22px;
             background: linear-gradient(135deg, var(--accent-green-start) 0%, var(--accent-green-end) 100%);
             color: #ffffff;
             font-family: inherit;
-            font-size: 1.05rem;
+            font-size: 0.92rem;
             font-weight: 600;
             letter-spacing: 0.01em;
             border: none;
@@ -552,28 +1382,378 @@
     </style>
 </head>
 <body>
+    <div class="floating-top-actions">
+        <a href="main.html" class="home-btn" aria-label="Back to main page">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+            </svg>
+            <span>Home</span>
+        </a>
+        <button type="button" id="readBtn" class="read-btn">
+            <span>Read</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        </button>
+    </div>
+
     <!-- Step 1: Cover Heading & Before/After Comparison Slider -->
     <main id="step-1" class="step-screen hero-split">
-        <div class="hero-left">
+        <div class="hero-topbar">
             <header class="hero-header">
                 <h1 class="big-heading">Case Study of YouTube UX Design</h1>
             </header>
-            <p class="hero-hint">
-                A case study of YouTube UX that enhanced the user experience and retention.
-                <span class="hero-live-note">Very happy to say that many changes are implemented up to this document, which are live on YouTube.</span>
-            </p>
-            <footer class="bottom-action">
-                <button type="button" id="readBtn" class="read-btn">
-                    <span>Read</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </button>
-            </footer>
         </div>
 
+        <div class="hero-meta-strip" aria-label="Case Study Overview">
+            <div class="hero-meta-item">
+                <span class="hero-meta-label">Role</span>
+                <span class="hero-meta-value">UX Research &amp; Design</span>
+            </div>
+
+            <div class="hero-meta-item">
+                <span class="hero-meta-label">Duration</span>
+                <span class="hero-meta-value">2 Weeks</span>
+            </div>
+
+            <div class="hero-meta-item">
+                <span class="hero-meta-label">Scope</span>
+                <span class="hero-meta-value">Concept / UX Audit / Recommendations</span>
+            </div>
+
+            <div class="hero-meta-item">
+                <span class="hero-meta-label">Outcome</span>
+                <span class="hero-meta-value">Redesign concepts &amp; prioritized recommendations</span>
+            </div>
+        </div>
+
+        <section class="cs-overview-section" aria-label="Project overview">
+            <h2 class="cs-overview-heading">Project overview</h2>
+            <div class="cs-overview-grid">
+                <div class="cs-overview-item">
+                    <span class="cs-overview-label">Context</span>
+                    <p class="cs-overview-value">A self-initiated UX audit of YouTube's viewer experience (mobile).</p>
+                </div>
+                <div class="cs-overview-item">
+                    <span class="cs-overview-label">Goal</span>
+                    <p class="cs-overview-value">Identify key frictions and propose design improvements for a smoother viewing experience.</p>
+                </div>
+                <div class="cs-overview-item">
+                    <span class="cs-overview-label">Scope</span>
+                    <p class="cs-overview-value">Viewer experience (home, watch, comments, and subscription flow). Focused on mobile app.</p>
+                </div>
+                <div class="cs-overview-item">
+                    <span class="cs-overview-label">Method</span>
+                    <p class="cs-overview-value">Heuristic review, pattern review (competitors), and opportunity mapping.</p>
+                </div>
+                <div class="cs-overview-item">
+                    <span class="cs-overview-label">Deliverable</span>
+                    <p class="cs-overview-value">UX findings, redesign concepts (UI), and prioritized recommendations.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cs-diagnostic-section" aria-label="Diagnostic review">
+            <div class="cs-diagnostic-header">
+                <h2 class="cs-diagnostic-title">Diagnostic review</h2>
+                <p class="cs-diagnostic-sub">What I observed in the current experience and key areas for improvement.</p>
+            </div>
+
+            <div class="diag-layout" id="diagLayout">
+                <svg class="diag-lines-svg" id="diagLinesSvg" aria-hidden="true"></svg>
+
+                <div class="diag-col">
+                    <article class="diag-card" data-diag="1">
+                        <span class="diag-num">1</span>
+                        <div class="diag-card-body">
+                            <h3 class="diag-card-title">Rigid top bar &amp; unframed topics</h3>
+                            <span class="diag-tag">Attention &middot; Affordance</span>
+                            <p class="diag-card-desc">Fixed categories (Subs, Music, Live, Playables) replace user-interest topics, and unframed text lacks horizontal scroll affordance.</p>
+                        </div>
+                    </article>
+
+                    <article class="diag-card" data-diag="3">
+                        <span class="diag-num">3</span>
+                        <div class="diag-card-body">
+                            <h3 class="diag-card-title">Full-width thumbnail &amp; scattered metadata</h3>
+                            <span class="diag-tag">Hierarchy</span>
+                            <p class="diag-card-desc">Edge-to-edge banner thumbnails push video details aside, scattering channel name, views, upload time, and the three-dot menu.</p>
+                        </div>
+                    </article>
+
+                    <article class="diag-card" data-diag="5">
+                        <span class="diag-num">5</span>
+                        <div class="diag-card-body">
+                            <h3 class="diag-card-title">Feed repetition &amp; missing Subs tab</h3>
+                            <span class="diag-tag">Discoverability</span>
+                            <p class="diag-card-desc">Subscribed channels lack a dedicated top-level tab in the main navigation, causing repetitive suggestions across the home feed.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="diag-phone-col">
+                    <div class="diag-phone-frame" id="diagPhoneFrame">
+                        <img src="assets/yt-diagnostic-phone.png" alt="Current YouTube Mobile Interface Diagnostic">
+                    </div>
+                </div>
+
+                <div class="diag-col">
+                    <article class="diag-card" data-diag="2">
+                        <span class="diag-num">2</span>
+                        <div class="diag-card-body">
+                            <h3 class="diag-card-title">Limited search &amp; no explore filters</h3>
+                            <span class="diag-tag">Discoverability</span>
+                            <p class="diag-card-desc">The top search bar lacks quick explore categories, making it harder to discover new topics or jump to specific content.</p>
+                        </div>
+                    </article>
+
+                    <article class="diag-card" data-diag="4">
+                        <span class="diag-num">4</span>
+                        <div class="diag-card-body">
+                            <h3 class="diag-card-title">Dominant Shorts shelf &amp; cluttered titles</h3>
+                            <span class="diag-tag">Layout &middot; Attention</span>
+                            <p class="diag-card-desc">The Shorts shelf occupies excessive vertical space on the home feed with heavy text overlays competing across thumbnails.</p>
+                        </div>
+                    </article>
+
+                    <article class="diag-card" data-diag="6">
+                        <span class="diag-num">6</span>
+                        <div class="diag-card-body">
+                            <h3 class="diag-card-title">Settings hidden inside Profile</h3>
+                            <span class="diag-tag">Navigation</span>
+                            <p class="diag-card-desc">Core app settings are buried inside the Profile section instead of being directly accessible from the top navigation.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="cs-recs-section" aria-label="Recommendations">
+            <div class="cs-recs-header">
+                <h2 class="cs-recs-title">Recommendations</h2>
+                <p class="cs-recs-sub">Design concepts to address the key issues above.</p>
+            </div>
+
+            <div class="cs-recs-list">
+                <article class="rec-row">
+                    <div class="rec-left">
+                        <span class="rec-num">1</span>
+                        <div class="rec-left-text">
+                            <h3 class="rec-heading">Dynamic interest topics &amp; scroll pills</h3>
+                            <span class="diag-tag">Attention &middot; Affordance</span>
+                        </div>
+                    </div>
+
+                    <div class="rec-compare">
+                        <div class="rec-col">
+                            <span class="rec-badge-label is-before">Before</span>
+                            <div class="rec-actions-mock">
+                                <span>Home</span>
+                                <span>Subs</span>
+                                <span>Music</span>
+                                <span>Live</span>
+                            </div>
+                        </div>
+                        <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+                        <div class="rec-col">
+                            <span class="rec-badge-label is-proposed">Proposed</span>
+                            <div class="rec-chips">
+                                <span class="rec-chip is-red">For you</span>
+                                <span class="rec-chip">Tech</span>
+                                <span class="rec-chip">Design</span>
+                                <span class="rec-chip">AI&hellip;</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rec-rationale">
+                        <span class="rec-rationale-label">Rationale</span>
+                        <p class="rec-rationale-text">Replace fixed categories with algorithm-based user-interest topics in capsule pills and a clipped edge to cue horizontal scrolling.</p>
+                    </div>
+                </article>
+
+                <article class="rec-row">
+                    <div class="rec-left">
+                        <span class="rec-num">2</span>
+                        <div class="rec-left-text">
+                            <h3 class="rec-heading">Subscribed Channels tab &amp; direct Settings</h3>
+                            <span class="diag-tag">Navigation &middot; Discoverability</span>
+                        </div>
+                    </div>
+
+                    <div class="rec-compare">
+                        <div class="rec-col">
+                            <span class="rec-badge-label is-before">Before</span>
+                            <div class="rec-chips">
+                                <span class="rec-chip">+ Create</span>
+                                <span class="rec-chip">Settings in Profile</span>
+                            </div>
+                        </div>
+                        <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+                        <div class="rec-col">
+                            <span class="rec-badge-label is-proposed">Proposed</span>
+                            <div class="rec-chips">
+                                <span class="rec-chip is-red">Subs Tab</span>
+                                <span class="rec-chip">&#9881; Top-Right</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rec-rationale">
+                        <span class="rec-rationale-label">Rationale</span>
+                        <p class="rec-rationale-text">Replace the bottom (+) icon with a Subscribed Channels list (moving + to Profile) and move Settings to the top-right for direct access.</p>
+                    </div>
+                </article>
+
+                <article class="rec-row">
+                    <div class="rec-left">
+                        <span class="rec-num">3</span>
+                        <div class="rec-left-text">
+                            <h3 class="rec-heading">Rounded video card &amp; top channel header</h3>
+                            <span class="diag-tag">Hierarchy</span>
+                        </div>
+                    </div>
+
+                    <div class="rec-compare">
+                        <div class="rec-col">
+                            <span class="rec-badge-label is-before">Before</span>
+                            <div class="rec-chips">
+                                <span class="rec-chip">Full-width banner</span>
+                                <span class="rec-chip">Scattered meta</span>
+                            </div>
+                        </div>
+                        <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+                        <div class="rec-col">
+                            <span class="rec-badge-label is-proposed">Proposed</span>
+                            <div class="rec-chips">
+                                <span class="rec-chip is-red">Rounded card</span>
+                                <span class="rec-chip">Top header + menu</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rec-rationale">
+                        <span class="rec-rationale-label">Rationale</span>
+                        <p class="rec-rationale-text">Use rounded gradient cards with a unified channel header, clean view statistics, and a two-line menu grouped at the top.</p>
+                    </div>
+                </article>
+
+                <article class="rec-row">
+                    <div class="rec-left">
+                        <span class="rec-num">4</span>
+                        <div class="rec-left-text">
+                            <h3 class="rec-heading">Interest Shorts box &amp; Search/Explore tab</h3>
+                            <span class="diag-tag">Layout &middot; Discoverability</span>
+                        </div>
+                    </div>
+
+                    <div class="rec-compare">
+                        <div class="rec-col">
+                            <span class="rec-badge-label is-before">Before</span>
+                            <div class="rec-chips">
+                                <span class="rec-chip">Oversized Shorts</span>
+                                <span class="rec-chip">Top Search only</span>
+                            </div>
+                        </div>
+                        <span class="rec-arrow" aria-hidden="true">&rarr;</span>
+                        <div class="rec-col">
+                            <span class="rec-badge-label is-proposed">Proposed</span>
+                            <div class="rec-chips">
+                                <span class="rec-chip is-red">Interest Shorts box</span>
+                                <span class="rec-chip">Explore grid</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rec-rationale">
+                        <span class="rec-rationale-label">Rationale</span>
+                        <p class="rec-rationale-text">Frame Shorts in a gradient interest container with horizontal scroll cues, and add a center bottom Search/Explore tab with topic grids.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="cs-evidence-section" aria-label="Evidence and Validation">
+            <div class="cs-recs-header">
+                <h2 class="cs-recs-title">Evidence &amp; Validation</h2>
+                <p class="cs-recs-sub">Comparing inspection hypotheses against real user complaints.</p>
+            </div>
+            <div class="cs-evidence-card">
+                <table class="cs-evidence-table">
+                    <thead>
+                        <tr>
+                            <th>Ideas from inspection</th>
+                            <th>What user complaints actually support</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Settings discoverability</td>
+                            <td><span class="ev-cell"><span class="ev-status-dot is-green" aria-hidden="true">&#10003;</span><span>Strong support</span></span></td>
+                        </tr>
+                        <tr>
+                            <td>Shorts presentation</td>
+                            <td><span class="ev-cell"><span class="ev-status-dot is-amber" aria-hidden="true">~</span><span>Supported, mixed preferences</span></span></td>
+                        </tr>
+                        <tr>
+                            <td>Recommendation quality</td>
+                            <td><span class="ev-cell"><span class="ev-status-dot is-green" aria-hidden="true">&#10003;</span><span class="ev-text-strong">Supported</span></span></td>
+                        </tr>
+                        <tr>
+                            <td>Search / Explore</td>
+                            <td><span class="ev-cell"><span class="ev-status-dot is-muted" aria-hidden="true">&bull;</span><span class="ev-text-muted">Weak evidence</span></span></td>
+                        </tr>
+                        <tr>
+                            <td>Horizontal scrolling</td>
+                            <td><span class="ev-cell"><span class="ev-status-dot is-muted" aria-hidden="true">&bull;</span><span class="ev-text-muted">No evidence</span></span></td>
+                        </tr>
+                        <tr>
+                            <td>Channel hierarchy</td>
+                            <td><span class="ev-cell"><span class="ev-status-dot is-muted" aria-hidden="true">&bull;</span><span class="ev-text-muted">No evidence</span></span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="cs-takeaways-section" aria-label="Key takeaways">
+            <div class="cs-recs-header">
+                <h2 class="cs-recs-title">Key takeaways</h2>
+                <p class="cs-recs-sub">What this case study demonstrates.</p>
+            </div>
+            <div class="takeaways-grid">
+                <ul class="takeaways-list">
+                    <li>
+                        <span class="takeaway-check" aria-hidden="true">&#10003;</span>
+                        <span><strong>Product critique:</strong> ability to analyze an existing product and identify meaningful UX issues.</span>
+                    </li>
+                    <li>
+                        <span class="takeaway-check" aria-hidden="true">&#10003;</span>
+                        <span><strong>Prioritization:</strong> focus on high-impact problems for the viewer experience (e.g., attention, engagement, conversion).</span>
+                    </li>
+                    <li>
+                        <span class="takeaway-check" aria-hidden="true">&#10003;</span>
+                        <span><strong>Interface reasoning:</strong> turn findings into clear, realistic design recommendations with rationale.</span>
+                    </li>
+                </ul>
+
+                <div class="takeaways-next-box">
+                    <div class="takeaways-next-head">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+                        <span>Next step</span>
+                    </div>
+                    <p class="takeaways-next-text">Validate these recommendations with users or stakeholders before implementation.</p>
+                </div>
+            </div>
+        </section>
+
         <div class="hero-right">
+            <div class="hero-right-header">
+                <h2 class="cs-recs-title">Before &amp; After Comparison</h2>
+                <p class="cs-recs-sub">Drag the divider to compare the original and redesigned mobile experience.</p>
+            </div>
             <div id="baCompare" class="ba-compare" aria-label="Before and After YouTube UX Comparison">
                 <img src="assets/yt-after.png" alt="Redesigned YouTube UX (After)">
                 <div class="ba-before-wrap">
@@ -1017,6 +2197,64 @@
             baCompare.addEventListener('pointercancel', () => {
                 isSliding = false;
             });
+        })();
+
+        (function () {
+            const layout = document.getElementById('diagLayout');
+            const svg = document.getElementById('diagLinesSvg');
+            const phone = document.getElementById('diagPhoneFrame');
+            if (!layout || !svg || !phone) return;
+
+            const targets = {
+                '1': { side: 'left', px: 0.26, py: 0.09 },
+                '3': { side: 'left', px: 0.22, py: 0.32 },
+                '5': { side: 'left', px: 0.38, py: 0.955 },
+                '2': { side: 'right', px: 0.91, py: 0.04 },
+                '4': { side: 'right', px: 0.74, py: 0.64 },
+                '6': { side: 'right', px: 0.88, py: 0.955 }
+            };
+
+            function drawDiagLines() {
+                if (window.innerWidth <= 960) {
+                    svg.innerHTML = '';
+                    return;
+                }
+                const lRect = layout.getBoundingClientRect();
+                const pRect = phone.getBoundingClientRect();
+                if (lRect.width === 0 || pRect.width === 0) return;
+
+                svg.setAttribute('viewBox', `0 0 ${lRect.width} ${lRect.height}`);
+                let markup = '';
+
+                layout.querySelectorAll('.diag-card').forEach((card) => {
+                    const id = card.getAttribute('data-diag');
+                    const cfg = targets[id];
+                    if (!cfg) return;
+
+                    const cRect = card.getBoundingClientRect();
+                    const x1 = (cfg.side === 'left' ? cRect.right : cRect.left) - lRect.left;
+                    const y1 = (cRect.top + cRect.height * 0.5) - lRect.top;
+                    const x2 = (pRect.left + pRect.width * cfg.px) - lRect.left;
+                    const y2 = (pRect.top + pRect.height * cfg.py) - lRect.top;
+
+                    const mx = cfg.side === 'left'
+                        ? x1 + (pRect.left - cRect.right) * 0.48
+                        : x1 - (cRect.left - pRect.right) * 0.48;
+
+                    const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${mx.toFixed(1)} ${y1.toFixed(1)} L ${mx.toFixed(1)} ${y2.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+                    markup += `<path d="${d}" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+                    markup += `<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="3.5" fill="#dc2626"/>`;
+                });
+
+                svg.innerHTML = markup;
+            }
+
+            window.addEventListener('resize', drawDiagLines);
+            const phoneImg = phone.querySelector('img');
+            if (phoneImg && !phoneImg.complete) {
+                phoneImg.addEventListener('load', drawDiagLines);
+            }
+            requestAnimationFrame(drawDiagLines);
         })();
     </script>
 </body>

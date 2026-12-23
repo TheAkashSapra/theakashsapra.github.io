@@ -557,6 +557,18 @@ body.main-page .main-ux-white-pill {
     height: 36%;
     background: #ffffff;
     border-radius: 999px;
+    overflow: hidden;
+}
+
+body.main-page .main-ux-pill-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+body.main-page .main-ux-pill-img-top {
+    object-position: top center;
 }
 
 body.main-page .main-ux-title {
@@ -807,11 +819,38 @@ body.main-page .home-top-nav {
 body.main-page #contact-me-btn {
     position: relative;
     overflow: hidden;
+    transition:
+        width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.32s ease,
+        border-color 0.32s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.3s ease;
 }
 
 body.main-page #contact-me-btn .contact-btn-label {
     position: relative;
     z-index: 1;
+    white-space: nowrap;
+    transition: opacity 0.18s ease, transform 0.22s ease;
+}
+
+body.main-page #contact-me-btn .contact-btn-tick {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 20px;
+    height: 20px;
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    color: #ffffff;
+}
+
+body.main-page #contact-me-btn .contact-btn-tick polyline {
+    stroke-dasharray: 30;
+    stroke-dashoffset: 30;
 }
 
 body.main-page #contact-me-btn::before {
@@ -834,6 +873,40 @@ body.main-page #contact-me-btn.is-ready {
     background: #017f62;
     border-color: #017f62;
     color: #ffffff;
+}
+
+body.main-page #contact-me-btn.is-circle-tick {
+    padding: 0;
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.36);
+}
+
+body.main-page #contact-me-btn.is-circle-tick::before {
+    opacity: 0;
+}
+
+body.main-page #contact-me-btn.is-circle-tick .contact-btn-label {
+    opacity: 0;
+    transform: scale(0.6);
+}
+
+body.main-page #contact-me-btn.is-circle-tick .contact-btn-tick {
+    opacity: 1;
+}
+
+body.main-page #contact-me-btn.is-circle-tick .contact-btn-tick polyline {
+    animation: contactTickDraw 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
+}
+
+@keyframes contactTickDraw {
+    from {
+        stroke-dashoffset: 30;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
 }
 
 body.main-page #contact-me-btn.is-morphed-hidden {

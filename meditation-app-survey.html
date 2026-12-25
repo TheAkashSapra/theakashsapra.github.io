@@ -718,6 +718,159 @@
             box-shadow: 0 0 0 3px rgba(29, 92, 72, 0.08);
         }
 
+        .custom-answer-box {
+            margin-top: 10px;
+        }
+
+        .custom-answer-box[hidden] {
+            display: none;
+        }
+
+        .custom-answer-input {
+            width: 100%;
+            height: 42px;
+            padding: 0 13px;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--ink-primary);
+            box-shadow: 0 0 0 3px rgba(29, 92, 72, 0.07);
+        }
+
+        .custom-answer-input::placeholder {
+            color: var(--ink-muted);
+        }
+
+        .custom-answer-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(29, 92, 72, 0.14);
+        }
+
+        .dream-pills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .dream-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--rule);
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.83rem;
+            font-weight: 500;
+            color: var(--ink-primary);
+            cursor: pointer;
+            transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+        }
+
+        .dream-pill:hover {
+            border-color: var(--rule-strong);
+            background: var(--bg-subtle);
+            transform: translateY(-1px);
+        }
+
+        .dream-pill:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .dream-pill.is-make-own {
+            border-style: dashed;
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(29, 92, 72, 0.04);
+            font-weight: 600;
+        }
+
+        .dream-pill[hidden] {
+            display: none;
+        }
+
+        .dream-pill.is-selected {
+            border-style: solid;
+            border-color: var(--accent);
+            background: var(--accent);
+            color: var(--accent-ink);
+        }
+
+        .dream-inline-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 6px 4px 12px;
+            border-radius: 999px;
+            border: 1.5px solid var(--accent);
+            background: var(--bg-surface);
+            box-shadow: 0 0 0 3px rgba(29, 92, 72, 0.1);
+        }
+
+        .dream-inline-pill[hidden] {
+            display: none;
+        }
+
+        .dream-inline-input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-family: inherit;
+            font-size: 0.83rem;
+            color: var(--ink-primary);
+            width: 175px;
+        }
+
+        .dream-inline-input::placeholder {
+            color: var(--ink-muted);
+        }
+
+        .dream-inline-add {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: var(--accent);
+            color: var(--accent-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .dream-categories {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .dream-category {
+            padding-top: 12px;
+            border-top: 1px solid var(--rule);
+        }
+
+        .dream-category:first-child {
+            padding-top: 0;
+            border-top: none;
+        }
+
+        .dream-category-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-bottom: 9px;
+        }
+
         .privacy-callout {
             display: flex;
             align-items: flex-start;
@@ -1000,7 +1153,8 @@
             }
 
             .field-input,
-            .open-textarea {
+            .open-textarea,
+            .custom-answer-input {
                 font-size: 16px;
             }
 
@@ -1073,7 +1227,7 @@
                     </div>
                     <div>
                         <span class="intro-detail-label">Format</span>
-                        <span class="intro-detail-value">14 behavioral steps + optional profile</span>
+                        <span class="intro-detail-value">17 behavioral steps + optional profile</span>
                     </div>
                     <div>
                         <span class="intro-detail-label">Confidentiality</span>
@@ -1636,16 +1790,189 @@
                 </div>
             </section>
 
-            <!-- Step 14: Closing — Remove One Thing & Open Story -->
-            <section class="step-panel" data-step="14" data-key="feedback" data-mode="text" data-required="false">
-                <span class="q-section-tag">14 · Closing Reflection</span>
+            <!-- Step 14: Time & Distraction Barriers -->
+            <section class="step-panel" data-step="14" data-key="distractions" data-mode="multi" data-required="true">
+                <span class="q-section-tag">14 · Time &amp; Distractions</span>
+                <h2 class="q-title">What keeps you away or distracted from meditating — even when you do find a moment?</h2>
+                <p class="q-helper">Select what honestly stops you from finding time or opening the app when you have it.</p>
+                <div class="options-stack" role="group" aria-label="Time and distraction barriers">
+                    <button type="button" class="option-row" data-mode="multi" data-value="Schedule feels too packed to carve out time" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy"><span class="option-label">My schedule feels too packed to carve out uninterrupted time</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Too mentally tired when free time finally arrives" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy"><span class="option-label">When I do get free time, I feel too mentally drained to start</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Notifications, messages, or social feeds pull attention first" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy"><span class="option-label">Notifications, messages, or social feeds pull my attention first</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="No quiet or private space around me" aria-pressed="false">
+                        <span class="option-key">4</span>
+                        <span class="option-copy"><span class="option-label">I don't have a quiet or private space around me</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Opening the app feels like effort rather than rest" aria-pressed="false">
+                        <span class="option-key">5</span>
+                        <span class="option-copy"><span class="option-label">Opening the app feels like extra effort rather than rest</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+                <div class="selection-meta">
+                    <span class="validation-msg">Select at least one option to continue.</span>
+                </div>
+            </section>
+
+            <!-- Step 15: Practice Challenges -->
+            <section class="step-panel" data-step="15" data-key="challenges" data-mode="multi" data-required="true">
+                <span class="q-section-tag">15 · Practice Challenges</span>
+                <h2 class="q-title">What challenges or difficulties do you actually face while meditating?</h2>
+                <p class="q-helper">Select any obstacles you run into during a session.</p>
+                <div class="options-stack" role="group" aria-label="Challenges faced while meditating">
+                    <button type="button" class="option-row" data-mode="multi" data-value="Mind keeps racing or wandering constantly" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy"><span class="option-label">My mind keeps racing or wandering constantly</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Physical discomfort or restlessness sitting still" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy"><span class="option-label">Physical discomfort or restlessness while sitting still</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Feeling sleepy or losing focus halfway through" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy"><span class="option-label">Feeling sleepy or losing focus halfway through</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Unsure if doing it right or seeing any benefit" aria-pressed="false">
+                        <span class="option-key">4</span>
+                        <span class="option-copy"><span class="option-label">Unsure if I'm doing it right or seeing any real benefit</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Getting frustrated when distracted" aria-pressed="false">
+                        <span class="option-key">5</span>
+                        <span class="option-copy"><span class="option-label">Getting frustrated with myself when I get distracted</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+                <div class="selection-meta">
+                    <span class="validation-msg">Select at least one option to continue.</span>
+                </div>
+            </section>
+
+            <!-- Step 16: Co-Design Your Ideal App -->
+            <section class="step-panel" data-step="16" data-key="dreamFeatures" data-mode="dream" data-required="true">
+                <span class="q-section-tag">16 · Co-Design Your App</span>
+                <h2 class="q-title">Let's design the app for you and by you.</h2>
+                <p class="q-helper">Pick every feature and option you would want in your ideal meditation app — or start with <strong>Make your own</strong>.</p>
+                <div class="dream-categories" id="dreamPillsWrap" role="group" aria-label="Choose features for your ideal meditation app">
+                    <div class="dream-category">
+                        <span class="dream-category-label">Your Own Idea</span>
+                        <div class="dream-pills-wrap">
+                            <button type="button" class="dream-pill is-make-own" id="dreamMakeOwnBtn">+ Make your own</button>
+                            <div class="dream-inline-pill" id="dreamInlinePill" hidden>
+                                <input type="text" id="dreamInlineInput" class="dream-inline-input" placeholder="Type &amp; press Enter..." aria-label="Make your own feature">
+                                <button type="button" class="dream-inline-add" id="dreamInlineAddBtn" aria-label="Add custom feature">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dream-category">
+                        <span class="dream-category-label">Practice, Relief &amp; Core Sessions</span>
+                        <div class="dream-pills-wrap">
+                            <button type="button" class="dream-pill" data-value="1-Tap SOS Calm" aria-pressed="false">1-Tap SOS Calm</button>
+                            <button type="button" class="dream-pill" data-value="Handling Pressure" aria-pressed="false">Handling Pressure</button>
+                            <button type="button" class="dream-pill" data-value="Guided Audio Meditations" aria-pressed="false">Guided Audio Meditations</button>
+                            <button type="button" class="dream-pill" data-value="Unguided Timer & Bell" aria-pressed="false">Unguided Timer &amp; Bell</button>
+                            <button type="button" class="dream-pill" data-value="Quick Breathing Exercises" aria-pressed="false">Quick Breathing Exercises</button>
+                            <button type="button" class="dream-pill" data-value="Short 1–3 Min Micro-Breaks" aria-pressed="false">Short 1–3 Min Micro-Breaks</button>
+                            <button type="button" class="dream-pill" data-value="Body Scan & Progressive Relaxation" aria-pressed="false">Body Scan &amp; Progressive Relaxation</button>
+                            <button type="button" class="dream-pill" data-value="Sleep Stories & Soundscapes" aria-pressed="false">Sleep Stories &amp; Soundscapes</button>
+                            <button type="button" class="dream-pill" data-value="Binaural Beats & Ambient Music" aria-pressed="false">Binaural Beats &amp; Ambient Music</button>
+                            <button type="button" class="dream-pill" data-value="Nature & Rain Sounds" aria-pressed="false">Nature &amp; Rain Sounds</button>
+                        </div>
+                    </div>
+
+                    <div class="dream-category">
+                        <span class="dream-category-label">Science, Research &amp; Theory</span>
+                        <div class="dream-pills-wrap">
+                            <button type="button" class="dream-pill" data-value="Neuroscience Study" aria-pressed="false">Neuroscience Study</button>
+                            <button type="button" class="dream-pill" data-value="Meditation Study" aria-pressed="false">Meditation Study</button>
+                            <button type="button" class="dream-pill" data-value="Meditation Research Papers" aria-pressed="false">Meditation Research Papers</button>
+                            <button type="button" class="dream-pill" data-value="Scientific Theory of Meditation" aria-pressed="false">Scientific Theory of Meditation</button>
+                            <button type="button" class="dream-pill" data-value="Science & Psychology Bites" aria-pressed="false">Science &amp; Psychology Bites</button>
+                        </div>
+                    </div>
+
+                    <div class="dream-category">
+                        <span class="dream-category-label">Daily Life, Personalization &amp; Widgets</span>
+                        <div class="dream-pills-wrap">
+                            <button type="button" class="dream-pill" data-value="Auto-Suggested Content for Daily Life" aria-pressed="false">Auto-Suggested Content for Daily Life</button>
+                            <button type="button" class="dream-pill" data-value="Understand My Day & Suggest Content" aria-pressed="false">Understand My Day &amp; Suggest Content</button>
+                            <button type="button" class="dream-pill" data-value="Personalized Daily Suggestion" aria-pressed="false">Personalized Daily Suggestion</button>
+                            <button type="button" class="dream-pill" data-value="Mood Check-In" aria-pressed="false">Mood Check-In</button>
+                            <button type="button" class="dream-pill" data-value="Private Journaling" aria-pressed="false">Private Journaling</button>
+                            <button type="button" class="dream-pill" data-value="Widgets" aria-pressed="false">Widgets</button>
+                            <button type="button" class="dream-pill" data-value="Tracker" aria-pressed="false">Tracker</button>
+                            <button type="button" class="dream-pill" data-value="Tracker in My Home Screen" aria-pressed="false">Tracker in My Home Screen</button>
+                            <button type="button" class="dream-pill" data-value="Quiet Calendar (No Streak Guilt)" aria-pressed="false">Quiet Calendar (No Streak Guilt)</button>
+                            <button type="button" class="dream-pill" data-value="Gentle Mindful Reminders" aria-pressed="false">Gentle Mindful Reminders</button>
+                            <button type="button" class="dream-pill" data-value="Wearable / Health Sync" aria-pressed="false">Wearable / Health Sync</button>
+                            <button type="button" class="dream-pill" data-value="Offline Downloads" aria-pressed="false">Offline Downloads</button>
+                        </div>
+                    </div>
+
+                    <div class="dream-category">
+                        <span class="dream-category-label">Interface &amp; Human Integrity</span>
+                        <div class="dream-pills-wrap">
+                            <button type="button" class="dream-pill" data-value="Less Clutter" aria-pressed="false">Less Clutter</button>
+                            <button type="button" class="dream-pill" data-value="Minimalist Zero-Clutter Home" aria-pressed="false">Minimalist Zero-Clutter Home</button>
+                            <button type="button" class="dream-pill" data-value="Dark / Low-Light Night Mode" aria-pressed="false">Dark / Low-Light Night Mode</button>
+                            <button type="button" class="dream-pill" data-value="Voice & Accent Choice" aria-pressed="false">Voice &amp; Accent Choice</button>
+                            <button type="button" class="dream-pill" data-value="No AI — Only Human-Generated Content" aria-pressed="false">No AI — Only Human-Generated Content</button>
+                        </div>
+                    </div>
+
+                    <div class="dream-category">
+                        <span class="dream-category-label">Community &amp; Guidance</span>
+                        <div class="dream-pills-wrap">
+                            <button type="button" class="dream-pill" data-value="Community" aria-pressed="false">Community</button>
+                            <button type="button" class="dream-pill" data-value="Community with Same Hobby & Goal" aria-pressed="false">Community with Same Hobby &amp; Goal</button>
+                            <button type="button" class="dream-pill" data-value="Expert Section" aria-pressed="false">Expert Section</button>
+                            <button type="button" class="dream-pill" data-value="Story Share Section in Community" aria-pressed="false">Story Share Section in Community</button>
+                            <button type="button" class="dream-pill" data-value="Ask for Suggestions, Help & Guidance" aria-pressed="false">Ask for Suggestions, Help &amp; Guidance</button>
+                            <button type="button" class="dream-pill" data-value="AI Companion / Guided Chat" aria-pressed="false">AI Companion / Guided Chat</button>
+                        </div>
+                    </div>
+
+                    <div class="dream-category">
+                        <span class="dream-category-label">Motivation &amp; Gamification</span>
+                        <div class="dream-pills-wrap">
+                            <button type="button" class="dream-pill" data-value="Gamification" aria-pressed="false">Gamification</button>
+                            <button type="button" class="dream-pill" data-value="Rewards" aria-pressed="false">Rewards</button>
+                            <button type="button" class="dream-pill" data-value="Daily Streaks & Milestones" aria-pressed="false">Daily Streaks &amp; Milestones</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="selection-meta">
+                    <span class="validation-msg">Select at least one feature or write your own to continue.</span>
+                </div>
+            </section>
+
+            <!-- Step 17: Closing — Remove One Thing & Open Story -->
+            <section class="step-panel" data-step="17" data-key="feedback" data-mode="text" data-required="false">
+                <span class="q-section-tag">17 · Closing Reflection</span>
                 <h2 class="q-title">Any story, experience, or pain point you'd like to share with us?</h2>
                 <p class="q-helper">Optional. For instance: if you could <em>remove</em> one thing from meditation tools — or share a moment something actually helped in real life — tell us here.</p>
                 <textarea id="feedbackInput" class="open-textarea" placeholder="For example: I'd remove the streak counter — or share a real stressful moment where a practice helped (or didn't)..."></textarea>
             </section>
 
-            <!-- Step 15: Optional Demographics & Personal Details -->
-            <section class="step-panel" data-step="15" data-mode="profile" data-required="false">
+            <!-- Step 18: Optional Demographics & Personal Details -->
+            <section class="step-panel" data-step="18" data-mode="profile" data-required="false">
                 <h2 class="q-title">A little about you <span style="color: var(--ink-muted); font-style: italic;">(optional)</span></h2>
                 <p class="q-helper">Share only what you feel comfortable with to help us understand patterns across different readers.</p>
 
@@ -1718,8 +2045,8 @@
                 <p class="validation-msg" id="submitErrorMsg" style="margin-top: 12px;" role="alert"></p>
             </section>
 
-            <!-- Step 16: Completion Summary -->
-            <section class="step-panel" data-step="16" aria-labelledby="completeTitle">
+            <!-- Step 19: Completion Summary -->
+            <section class="step-panel" data-step="19" aria-labelledby="completeTitle">
                 <h2 class="intro-title" id="completeTitle">Thank you for your time</h2>
                 <p class="intro-lead">
                     Your response has been recorded for this UX research study. Below is a summary of what you shared.
@@ -1740,7 +2067,7 @@
     <script>
         (function () {
             const RECIPIENT_EMAIL = 'akashrajinder5@gmail.com';
-            const TOTAL_QUESTIONS = 15;
+            const TOTAL_QUESTIONS = 18;
             let currentStep = 0;
             let isSubmitting = false;
 
@@ -1761,6 +2088,9 @@
                 sensory: [],
                 safety: '',
                 privacyTrust: '',
+                distractions: [],
+                challenges: [],
+                dreamFeatures: [],
                 feedback: '',
                 gender: '',
                 age: '',
@@ -1786,6 +2116,12 @@
             const submitErrorMsg = document.getElementById('submitErrorMsg');
             const appPickerWrap = document.getElementById('appPickerWrap');
             const appPills = Array.from(document.querySelectorAll('.app-pill'));
+            const dreamPillsWrap = document.getElementById('dreamPillsWrap');
+            const dreamMakeOwnBtn = document.getElementById('dreamMakeOwnBtn');
+            const dreamInlinePill = document.getElementById('dreamInlinePill');
+            const dreamInlineInput = document.getElementById('dreamInlineInput');
+            const dreamInlineAddBtn = document.getElementById('dreamInlineAddBtn');
+            const dreamPills = Array.from(document.querySelectorAll('.dream-pill[data-value]'));
             const privacyReadMoreBtn = document.getElementById('privacyReadMoreBtn');
             const privacyMoreBody = document.getElementById('privacyMoreBody');
 
@@ -1815,6 +2151,9 @@
                 ['sensory', 'Sensory & audio fit'],
                 ['safety', 'Unexpected feelings'],
                 ['privacyTrust', 'Data privacy assumption'],
+                ['distractions', 'Time & distraction barriers'],
+                ['challenges', 'Challenges while meditating'],
+                ['dreamFeatures', 'Co-designed app features'],
                 ['feedback', 'Story / pain point'],
                 ['gender', 'Gender (optional)'],
                 ['age', 'Age group (optional)'],
@@ -1865,7 +2204,7 @@
                     progressFill.style.width = `${(currentStep / TOTAL_QUESTIONS) * 100}%`;
                     prevBtn.hidden = false;
                     nextBtn.textContent = currentStep === TOTAL_QUESTIONS ? 'Submit response' : 'Continue';
-                    kbdHint.textContent = currentStep >= 14 ? 'Optional · Enter to continue' : 'Keys 1–6 to choose · Enter';
+                    kbdHint.textContent = currentStep >= 17 ? 'Optional · Enter to continue' : 'Keys 1–6 to choose · Enter';
                 } else {
                     stepCounter.textContent = 'Complete';
                     progressFill.style.width = '100%';
@@ -1875,7 +2214,7 @@
                     renderSummary();
                 }
 
-                if (currentStep === 14) {
+                if (currentStep === 17) {
                     setTimeout(() => feedbackInput.focus(), 60);
                 }
 
@@ -1887,45 +2226,137 @@
 
             function validateStep() {
                 const panel = getActivePanel();
-                if (!panel || panel.dataset.required !== 'true') return true;
+                if (!panel) return true;
 
                 const key = panel.dataset.key;
                 const mode = panel.dataset.mode;
+                const customBtn = panel.querySelector('.option-row.is-custom-option');
+                const customInput = panel.querySelector('.custom-answer-input');
+                const msg = panel.querySelector('.validation-msg');
+
+                if (customBtn && customBtn.classList.contains('is-selected') && customInput) {
+                    const customVal = customInput.value.trim();
+                    if (!customVal) {
+                        if (msg) {
+                            msg.textContent = 'Please type your custom answer or pick an option above.';
+                            msg.classList.add('is-visible');
+                        }
+                        customInput.focus();
+                        return false;
+                    }
+                }
+
+                if (panel.dataset.required !== 'true') return true;
+
+                if (mode === 'dream') {
+                    const ok = Array.isArray(responses.dreamFeatures) && responses.dreamFeatures.length > 0;
+                    if (msg) {
+                        msg.textContent = 'Select at least one feature or write your own to continue.';
+                        msg.classList.toggle('is-visible', !ok);
+                    }
+                    return ok;
+                }
+
                 const val = responses[key];
                 const ok = mode === 'multi' ? Array.isArray(val) && val.length > 0 : Boolean(val);
 
-                const msg = panel.querySelector('.validation-msg');
-                if (msg) msg.classList.toggle('is-visible', !ok);
+                if (msg) {
+                    if (!ok) {
+                        msg.textContent = mode === 'multi'
+                            ? 'Select at least one option to continue.'
+                            : 'Select one option to continue.';
+                    }
+                    msg.classList.toggle('is-visible', !ok);
+                }
                 return ok;
+            }
+
+            function syncCustomAnswer(panel) {
+                const key = panel.dataset.key;
+                const mode = panel.dataset.mode;
+                const customBtn = panel.querySelector('.option-row.is-custom-option');
+                const customInput = panel.querySelector('.custom-answer-input');
+                if (!customBtn || !customInput) return;
+
+                const rawText = customInput.value.trim();
+                const formatted = rawText ? `Other: ${rawText}` : 'Other';
+
+                if (mode === 'single') {
+                    if (customBtn.classList.contains('is-selected')) {
+                        responses[key] = rawText ? formatted : '';
+                    }
+                } else if (mode === 'multi') {
+                    const arr = responses[key];
+                    const existingIdx = arr.findIndex((item) => item === 'Other' || item.startsWith('Other: '));
+                    if (customBtn.classList.contains('is-selected')) {
+                        if (existingIdx !== -1) {
+                            arr[existingIdx] = formatted;
+                        } else {
+                            arr.push(formatted);
+                        }
+                    } else if (existingIdx !== -1) {
+                        arr.splice(existingIdx, 1);
+                    }
+                }
             }
 
             function selectOption(panel, btn) {
                 const key = panel.dataset.key;
                 const mode = panel.dataset.mode;
+                const isCustom = btn.classList.contains('is-custom-option');
+                const customBox = panel.querySelector('.custom-answer-box');
+                const customInput = panel.querySelector('.custom-answer-input');
                 const value = btn.dataset.value || '';
                 const msg = panel.querySelector('.validation-msg');
                 if (msg) msg.classList.remove('is-visible');
 
                 if (mode === 'single') {
-                    responses[key] = value;
                     panel.querySelectorAll('.option-row').forEach((row) => {
                         const active = row === btn;
                         row.classList.toggle('is-selected', active);
                         row.setAttribute('aria-pressed', active ? 'true' : 'false');
                     });
+
+                    if (isCustom) {
+                        if (customBox) customBox.hidden = false;
+                        syncCustomAnswer(panel);
+                        if (customInput) setTimeout(() => customInput.focus(), 20);
+                    } else {
+                        if (customBox) customBox.hidden = true;
+                        responses[key] = value;
+                    }
                 } else if (mode === 'multi') {
                     const max = Number(panel.dataset.max || 99);
                     const arr = responses[key];
-                    const idx = arr.indexOf(value);
-                    if (idx !== -1) {
-                        arr.splice(idx, 1);
-                        btn.classList.remove('is-selected');
-                        btn.setAttribute('aria-pressed', 'false');
-                    } else if (arr.length < max) {
-                        arr.push(value);
-                        btn.classList.add('is-selected');
-                        btn.setAttribute('aria-pressed', 'true');
+
+                    if (isCustom) {
+                        const isCurrentlySelected = btn.classList.contains('is-selected');
+                        if (isCurrentlySelected) {
+                            btn.classList.remove('is-selected');
+                            btn.setAttribute('aria-pressed', 'false');
+                            if (customBox) customBox.hidden = true;
+                            if (customInput) customInput.value = '';
+                            syncCustomAnswer(panel);
+                        } else if (arr.length < max) {
+                            btn.classList.add('is-selected');
+                            btn.setAttribute('aria-pressed', 'true');
+                            if (customBox) customBox.hidden = false;
+                            syncCustomAnswer(panel);
+                            if (customInput) setTimeout(() => customInput.focus(), 20);
+                        }
+                    } else {
+                        const idx = arr.indexOf(value);
+                        if (idx !== -1) {
+                            arr.splice(idx, 1);
+                            btn.classList.remove('is-selected');
+                            btn.setAttribute('aria-pressed', 'false');
+                        } else if (arr.length < max) {
+                            arr.push(value);
+                            btn.classList.add('is-selected');
+                            btn.setAttribute('aria-pressed', 'true');
+                        }
                     }
+
                     if (key === 'tools' && appPickerWrap) {
                         const hasApps = arr.includes('Meditation or mindfulness apps');
                         appPickerWrap.hidden = !hasApps;
@@ -1949,8 +2380,125 @@
             panels.forEach((panel) => {
                 const mode = panel.dataset.mode;
                 if (mode !== 'single' && mode !== 'multi') return;
+
+                const stack = panel.querySelector('.options-stack');
+                if (stack && !stack.querySelector('.is-custom-option')) {
+                    const nextNum = stack.querySelectorAll('.option-row').length + 1;
+                    const customBtn = document.createElement('button');
+                    customBtn.type = 'button';
+                    customBtn.className = 'option-row is-custom-option';
+                    if (mode === 'multi') customBtn.setAttribute('data-mode', 'multi');
+                    customBtn.setAttribute('data-value', 'Other');
+                    customBtn.setAttribute('aria-pressed', 'false');
+                    customBtn.innerHTML = `
+                        <span class="option-key">${nextNum}</span>
+                        <span class="option-copy"><span class="option-label">Other (write your own answer)</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    `;
+                    stack.appendChild(customBtn);
+
+                    const box = document.createElement('div');
+                    box.className = 'custom-answer-box';
+                    box.hidden = true;
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.className = 'custom-answer-input';
+                    input.placeholder = 'Write your own answer...';
+                    input.setAttribute('aria-label', 'Write your own answer');
+                    input.addEventListener('input', () => {
+                        const msg = panel.querySelector('.validation-msg');
+                        if (msg) msg.classList.remove('is-visible');
+                        syncCustomAnswer(panel);
+                    });
+                    box.appendChild(input);
+                    stack.insertAdjacentElement('afterend', box);
+                }
+
                 panel.querySelectorAll('.option-row').forEach((btn) => {
                     btn.addEventListener('click', () => selectOption(panel, btn));
+                });
+            });
+
+            function toggleDreamPill(pill, val) {
+                const panel = pill.closest('.step-panel');
+                const msg = panel ? panel.querySelector('.validation-msg') : null;
+                if (msg) msg.classList.remove('is-visible');
+
+                const idx = responses.dreamFeatures.indexOf(val);
+                if (idx !== -1) {
+                    responses.dreamFeatures.splice(idx, 1);
+                    pill.classList.remove('is-selected');
+                    pill.setAttribute('aria-pressed', 'false');
+                } else {
+                    responses.dreamFeatures.push(val);
+                    pill.classList.add('is-selected');
+                    pill.setAttribute('aria-pressed', 'true');
+                }
+            }
+
+            function closeInlineDreamEditor() {
+                if (dreamInlinePill) dreamInlinePill.hidden = true;
+                if (dreamMakeOwnBtn) dreamMakeOwnBtn.hidden = false;
+                if (dreamInlineInput) dreamInlineInput.value = '';
+            }
+
+            function commitInlineDreamFeature() {
+                if (!dreamInlineInput) return;
+                const val = dreamInlineInput.value.trim();
+                if (!val) {
+                    closeInlineDreamEditor();
+                    return;
+                }
+
+                if (!responses.dreamFeatures.includes(val)) {
+                    responses.dreamFeatures.push(val);
+                    const newPill = document.createElement('button');
+                    newPill.type = 'button';
+                    newPill.className = 'dream-pill is-selected is-custom-created';
+                    newPill.setAttribute('data-value', val);
+                    newPill.setAttribute('aria-pressed', 'true');
+                    newPill.textContent = val;
+                    newPill.addEventListener('click', () => toggleDreamPill(newPill, val));
+                    if (dreamInlinePill && dreamInlinePill.parentNode) {
+                        dreamInlinePill.insertAdjacentElement('afterend', newPill);
+                    }
+                }
+
+                const panel = dreamPillsWrap ? dreamPillsWrap.closest('.step-panel') : null;
+                const msg = panel ? panel.querySelector('.validation-msg') : null;
+                if (msg) msg.classList.remove('is-visible');
+
+                closeInlineDreamEditor();
+            }
+
+            if (dreamMakeOwnBtn && dreamInlinePill && dreamInlineInput) {
+                dreamMakeOwnBtn.addEventListener('click', () => {
+                    dreamMakeOwnBtn.hidden = true;
+                    dreamInlinePill.hidden = false;
+                    setTimeout(() => dreamInlineInput.focus(), 10);
+                });
+            }
+
+            if (dreamInlineAddBtn) {
+                dreamInlineAddBtn.addEventListener('click', commitInlineDreamFeature);
+            }
+
+            if (dreamInlineInput) {
+                dreamInlineInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        commitInlineDreamFeature();
+                    } else if (e.key === 'Escape') {
+                        e.preventDefault();
+                        closeInlineDreamEditor();
+                    }
+                });
+            }
+
+            dreamPills.forEach((pill) => {
+                pill.addEventListener('click', () => {
+                    toggleDreamPill(pill, pill.dataset.value || '');
                 });
             });
 
@@ -2071,7 +2619,11 @@
                     if (frictionCountNote) frictionCountNote.textContent = '0 / 3 selected';
                     if (featuresCountNote) featuresCountNote.textContent = '0 / 3 selected';
                     if (appPickerWrap) appPickerWrap.hidden = true;
-                    document.querySelectorAll('.option-row.is-selected, .choice-pill.is-selected, .app-pill.is-selected').forEach((row) => {
+                    closeInlineDreamEditor();
+                    document.querySelectorAll('.dream-pill.is-custom-created').forEach((el) => el.remove());
+                    document.querySelectorAll('.custom-answer-input').forEach((inp) => { inp.value = ''; });
+                    document.querySelectorAll('.custom-answer-box').forEach((box) => { box.hidden = true; });
+                    document.querySelectorAll('.option-row.is-selected, .choice-pill.is-selected, .app-pill.is-selected, .dream-pill.is-selected').forEach((row) => {
                         row.classList.remove('is-selected');
                         row.setAttribute('aria-pressed', 'false');
                     });
@@ -2081,11 +2633,11 @@
                     return;
                 }
 
-                if (currentStep === 14) {
+                if (currentStep === 17) {
                     responses.feedback = feedbackInput.value.trim();
                 }
 
-                if (currentStep === 15) {
+                if (currentStep === 18) {
                     responses.location = locationInput ? locationInput.value.trim() : '';
                     responses.name = nameInput ? nameInput.value.trim() : '';
                     responses.email = emailInput ? emailInput.value.trim() : '';

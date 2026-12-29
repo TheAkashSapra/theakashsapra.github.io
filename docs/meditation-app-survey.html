@@ -1,0 +1,2863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindfulness &amp; Meditation — User Research Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #f3f1ec;
+            --bg-surface: #fcfbf8;
+            --bg-subtle: #f5f3ee;
+            --ink-primary: #1a211e;
+            --ink-secondary: #525c57;
+            --ink-muted: #7f8883;
+            --accent: #1d5c48;
+            --accent-ink: #ffffff;
+            --accent-wash: rgba(29, 92, 72, 0.065);
+            --rule: rgba(26, 33, 30, 0.11);
+            --rule-strong: rgba(26, 33, 30, 0.24);
+            --danger: #a63a3a;
+            --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            min-height: 100%;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            color: var(--ink-primary);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(20px, 4vw, 48px) 20px;
+        }
+
+        .study-frame {
+            width: 100%;
+            max-width: 680px;
+            background: var(--bg-surface);
+            border: 1px solid var(--rule);
+            border-radius: 16px;
+            box-shadow: 0 18px 48px rgba(20, 26, 23, 0.05);
+            overflow: hidden;
+        }
+
+        .progress-rule {
+            width: 100%;
+            height: 2px;
+            background: rgba(26, 33, 30, 0.07);
+            position: relative;
+        }
+
+        .progress-rule-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .study-inner {
+            padding: clamp(26px, 5vw, 46px) clamp(22px, 5vw, 50px) clamp(24px, 4vw, 34px);
+        }
+
+        .study-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 18px;
+            margin-bottom: 26px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .study-eyebrow {
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .study-header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .audio-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px;
+            border-radius: 999px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--rule);
+        }
+
+        .audio-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 999px;
+            background: transparent;
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--ink-secondary);
+            cursor: pointer;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .audio-btn:hover {
+            color: var(--ink-primary);
+            background: rgba(26, 33, 30, 0.05);
+        }
+
+        .audio-btn:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .audio-btn.is-active {
+            background: var(--accent);
+            color: var(--accent-ink);
+        }
+
+        .audio-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 11px;
+        }
+
+        .audio-bars span {
+            width: 2px;
+            height: 4px;
+            border-radius: 2px;
+            background: currentColor;
+        }
+
+        .audio-btn.is-active .audio-bars span:nth-child(1) {
+            animation: audioBar 0.75s ease-in-out infinite;
+        }
+
+        .audio-btn.is-active .audio-bars span:nth-child(2) {
+            animation: audioBar 0.75s ease-in-out 0.18s infinite;
+        }
+
+        .audio-btn.is-active .audio-bars span:nth-child(3) {
+            animation: audioBar 0.75s ease-in-out 0.34s infinite;
+        }
+
+        @keyframes audioBar {
+            0%, 100% { height: 4px; }
+            50% { height: 11px; }
+        }
+
+        .study-counter {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+            color: var(--ink-secondary);
+        }
+
+        .step-panel {
+            display: none;
+        }
+
+        .step-panel.is-active {
+            display: block;
+            animation: stepReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes stepReveal {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .intro-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4.4vw, 2.6rem);
+            font-weight: 400;
+            line-height: 1.12;
+            letter-spacing: -0.015em;
+            color: var(--ink-primary);
+            margin-bottom: 14px;
+        }
+
+        .intro-lead {
+            font-size: 0.96rem;
+            color: var(--ink-secondary);
+            max-width: 56ch;
+            margin-bottom: 24px;
+        }
+
+        .intro-details {
+            border-top: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
+            padding: 15px 0;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .intro-detail-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--ink-muted);
+            margin-bottom: 2px;
+        }
+
+        .intro-detail-value {
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--ink-primary);
+        }
+
+        .intro-audio-card {
+            margin-top: 18px;
+            padding: 13px 16px;
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--rule);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .intro-audio-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .intro-audio-icon {
+            flex-shrink: 0;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--accent-wash);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+        }
+
+        .intro-audio-title {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+            margin-bottom: 2px;
+        }
+
+        .intro-audio-sub {
+            display: block;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: var(--ink-secondary);
+        }
+
+        .audio-switch {
+            flex-shrink: 0;
+            width: 44px;
+            height: 24px;
+            border-radius: 999px;
+            border: 1px solid var(--rule-strong);
+            background: rgba(26, 33, 30, 0.14);
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .audio-switch::after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .audio-switch.is-on {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .audio-switch.is-on::after {
+            transform: translateX(20px);
+        }
+
+        .audio-switch:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .privacy-disclosure {
+            margin-top: 20px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            background: rgba(29, 92, 72, 0.08);
+            border: 1px solid rgba(29, 92, 72, 0.2);
+            border-left: 3px solid var(--accent);
+        }
+
+        .privacy-disclosure-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .privacy-disclosure-summary {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.84rem;
+            color: #1c3a30;
+            line-height: 1.45;
+        }
+
+        .privacy-disclosure-summary svg {
+            flex-shrink: 0;
+            color: var(--accent);
+        }
+
+        .read-more-toggle {
+            flex-shrink: 0;
+            background: none;
+            border: none;
+            padding: 2px 0;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: opacity 0.16s ease;
+        }
+
+        .read-more-toggle:hover {
+            opacity: 0.78;
+        }
+
+        .privacy-disclosure-body {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(29, 92, 72, 0.16);
+            font-size: 0.82rem;
+            line-height: 1.55;
+            color: var(--ink-secondary);
+        }
+
+        .privacy-disclosure-body[hidden] {
+            display: none;
+        }
+
+        .q-section-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .q-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 3.1vw, 1.9rem);
+            font-weight: 400;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            color: var(--ink-primary);
+            margin-bottom: 8px;
+        }
+
+        .q-helper {
+            font-size: 0.875rem;
+            color: var(--ink-secondary);
+            margin-bottom: 22px;
+        }
+
+        .options-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-row {
+            width: 100%;
+            text-align: left;
+            display: grid;
+            grid-template-columns: 24px 1fr auto;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 15px;
+            background: var(--bg-surface);
+            border: 1px solid var(--rule);
+            border-radius: 10px;
+            font-family: inherit;
+            color: var(--ink-primary);
+            cursor: pointer;
+            transition: border-color 0.16s ease, background-color 0.16s ease;
+        }
+
+        .option-row:hover {
+            border-color: var(--rule-strong);
+            background: var(--bg-subtle);
+        }
+
+        .option-row:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .option-row.is-selected {
+            border-color: var(--accent);
+            background: var(--accent-wash);
+        }
+
+        .option-key {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 1px solid var(--rule);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: var(--ink-muted);
+            background: var(--bg-surface);
+            transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+        }
+
+        .option-row.is-selected .option-key {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: var(--accent-ink);
+        }
+
+        .option-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .option-label {
+            font-size: 0.92rem;
+            font-weight: 500;
+            line-height: 1.35;
+        }
+
+        .option-note {
+            font-size: 0.79rem;
+            color: var(--ink-secondary);
+            line-height: 1.35;
+        }
+
+        .option-control {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1.5px solid var(--rule-strong);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.16s ease, background-color 0.16s ease;
+        }
+
+        .option-row[data-mode="multi"] .option-control {
+            border-radius: 5px;
+        }
+
+        .option-row.is-selected .option-control {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: var(--accent-ink);
+        }
+
+        .option-control svg {
+            width: 11px;
+            height: 11px;
+            opacity: 0;
+            transition: opacity 0.14s ease;
+        }
+
+        .option-row.is-selected .option-control svg {
+            opacity: 1;
+        }
+
+        .sub-followup {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--rule);
+        }
+
+        .sub-followup[hidden] {
+            display: none;
+        }
+
+        .sub-followup-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--ink-secondary);
+            margin-bottom: 10px;
+        }
+
+        .app-pill-track {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 2px 2px 8px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(26, 33, 30, 0.2) transparent;
+        }
+
+        .app-pill-track::-webkit-scrollbar {
+            height: 5px;
+        }
+
+        .app-pill-track::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .app-pill-track::-webkit-scrollbar-thumb {
+            background: rgba(26, 33, 30, 0.18);
+            border-radius: 999px;
+        }
+
+        .app-pill {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px 8px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--rule);
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.83rem;
+            font-weight: 500;
+            color: var(--ink-primary);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+        }
+
+        .app-pill:hover {
+            border-color: var(--rule-strong);
+            background: var(--bg-subtle);
+            transform: translateY(-1px);
+        }
+
+        .app-pill:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .app-pill.is-selected {
+            border-color: var(--accent);
+            background: var(--accent-wash);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .app-picker-inline {
+            margin: 2px 0 6px;
+            padding: 12px 14px 10px;
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--rule);
+        }
+
+        .app-picker-inline[hidden] {
+            display: none;
+        }
+
+        .app-logo {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            background: #ffffff;
+            border: 1px solid rgba(26, 33, 30, 0.08);
+        }
+
+        .app-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .choice-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .choice-pill {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--rule);
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.83rem;
+            font-weight: 500;
+            color: var(--ink-secondary);
+            cursor: pointer;
+            transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .choice-pill:hover {
+            border-color: var(--rule-strong);
+            background: var(--bg-subtle);
+            color: var(--ink-primary);
+        }
+
+        .choice-pill.is-selected {
+            border-color: var(--accent);
+            background: var(--accent-wash);
+            color: var(--accent);
+        }
+
+        .selection-meta {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 20px;
+            font-size: 0.8rem;
+        }
+
+        .limit-note {
+            color: var(--ink-muted);
+        }
+
+        .validation-msg {
+            color: var(--danger);
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+        }
+
+        .validation-msg.is-visible {
+            opacity: 1;
+        }
+
+        .open-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 13px 15px;
+            border: 1px solid var(--rule);
+            border-radius: 10px;
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.915rem;
+            line-height: 1.55;
+            color: var(--ink-primary);
+            resize: vertical;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .open-textarea::placeholder {
+            color: var(--ink-muted);
+        }
+
+        .open-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(29, 92, 72, 0.08);
+        }
+
+        .custom-answer-box {
+            margin-top: 10px;
+        }
+
+        .custom-answer-box[hidden] {
+            display: none;
+        }
+
+        .custom-answer-input {
+            width: 100%;
+            height: 42px;
+            padding: 0 13px;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--ink-primary);
+            box-shadow: 0 0 0 3px rgba(29, 92, 72, 0.07);
+        }
+
+        .custom-answer-input::placeholder {
+            color: var(--ink-muted);
+        }
+
+        .custom-answer-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(29, 92, 72, 0.14);
+        }
+
+        .dream-pills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .dream-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--rule);
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.83rem;
+            font-weight: 500;
+            color: var(--ink-primary);
+            cursor: pointer;
+            transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+        }
+
+        .dream-pill:hover {
+            border-color: var(--rule-strong);
+            background: var(--bg-subtle);
+            transform: translateY(-1px);
+        }
+
+        .dream-pill:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .dream-pill.is-make-own {
+            border-style: dashed;
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(29, 92, 72, 0.04);
+            font-weight: 600;
+        }
+
+        .dream-pill[hidden] {
+            display: none;
+        }
+
+        .dream-pill.is-selected {
+            border-style: solid;
+            border-color: var(--accent);
+            background: var(--accent);
+            color: var(--accent-ink);
+        }
+
+        .dream-inline-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 6px 4px 12px;
+            border-radius: 999px;
+            border: 1.5px solid var(--accent);
+            background: var(--bg-surface);
+            box-shadow: 0 0 0 3px rgba(29, 92, 72, 0.1);
+        }
+
+        .dream-inline-pill[hidden] {
+            display: none;
+        }
+
+        .dream-inline-input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-family: inherit;
+            font-size: 0.83rem;
+            color: var(--ink-primary);
+            width: 175px;
+        }
+
+        .dream-inline-input::placeholder {
+            color: var(--ink-muted);
+        }
+
+        .dream-inline-add {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: var(--accent);
+            color: var(--accent-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .dream-categories {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .dream-category {
+            padding-top: 12px;
+            border-top: 1px solid var(--rule);
+        }
+
+        .dream-category:first-child {
+            padding-top: 0;
+            border-top: none;
+        }
+
+        .dream-category-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            margin-bottom: 9px;
+        }
+
+        .privacy-callout {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 13px 16px;
+            border-radius: 10px;
+            background: rgba(29, 92, 72, 0.11);
+            border: 1px solid rgba(29, 92, 72, 0.24);
+            border-left: 3.5px solid var(--accent);
+            margin-bottom: 20px;
+            font-size: 0.84rem;
+            line-height: 1.5;
+            color: #1c3a30;
+        }
+
+        .privacy-callout strong {
+            color: #113529;
+            font-weight: 600;
+        }
+
+        .privacy-callout svg {
+            flex-shrink: 0;
+            margin-top: 2px;
+            color: var(--accent);
+        }
+
+        .profile-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .profile-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .field-label {
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: var(--ink-primary);
+        }
+
+        .optional-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--accent);
+            background: rgba(29, 92, 72, 0.1);
+            border: 1px solid rgba(29, 92, 72, 0.24);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        .profile-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .field-input {
+            width: 100%;
+            height: 42px;
+            padding: 0 13px;
+            border: 1px solid var(--rule);
+            border-radius: 8px;
+            background: var(--bg-surface);
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--ink-primary);
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .field-input::placeholder {
+            color: var(--ink-muted);
+        }
+
+        .field-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(29, 92, 72, 0.08);
+        }
+
+        .profile-divider {
+            border: none;
+            border-top: 1px solid var(--rule);
+            margin: 2px 0;
+        }
+
+        .personal-section-note {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            margin-top: -2px;
+        }
+
+        .safety-skip-bar {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+        }
+
+        .skip-step-btn {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--accent);
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .study-footer {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--rule);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-back {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--rule);
+            background: transparent;
+            color: var(--ink-secondary);
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+        }
+
+        .btn-back:hover {
+            border-color: var(--rule-strong);
+            color: var(--ink-primary);
+            background: var(--bg-subtle);
+        }
+
+        .btn-back[hidden] {
+            display: none;
+        }
+
+        .kbd-hint {
+            font-size: 0.75rem;
+            color: var(--ink-muted);
+        }
+
+        .btn-next {
+            margin-left: auto;
+            padding: 11px 22px;
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+            background: var(--accent);
+            color: var(--accent-ink);
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.16s ease, transform 0.14s ease;
+        }
+
+        .btn-next:hover {
+            background: #174b3a;
+        }
+
+        .btn-next:active {
+            transform: translateY(1px);
+        }
+
+        .summary-list {
+            margin-top: 22px;
+            border-top: 1px solid var(--rule);
+        }
+
+        .summary-item {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--rule);
+            font-size: 0.86rem;
+        }
+
+        .summary-term {
+            color: var(--ink-muted);
+            font-weight: 500;
+        }
+
+        .summary-val {
+            color: var(--ink-primary);
+        }
+
+        @media (max-width: 580px) {
+            body {
+                padding: 14px 12px 24px;
+                justify-content: flex-start;
+            }
+
+            .study-frame {
+                border-radius: 14px;
+            }
+
+            .study-inner {
+                padding: 20px 16px 20px;
+            }
+
+            .study-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                padding-bottom: 14px;
+                margin-bottom: 20px;
+            }
+
+            .study-header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .intro-details,
+            .profile-grid-2 {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .intro-audio-card {
+                padding: 12px 13px;
+                gap: 12px;
+            }
+
+            .privacy-disclosure-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+
+            .option-key {
+                display: none;
+            }
+
+            .option-row {
+                grid-template-columns: 1fr auto;
+                gap: 12px;
+                padding: 12px 13px;
+            }
+
+            .option-label {
+                font-size: 0.9rem;
+            }
+
+            .app-picker-inline {
+                padding: 11px 12px 9px;
+            }
+
+            .app-pill {
+                padding: 8px 12px 8px 9px;
+                font-size: 0.81rem;
+            }
+
+            .field-input,
+            .open-textarea,
+            .custom-answer-input {
+                font-size: 16px;
+            }
+
+            .study-footer {
+                margin-top: 22px;
+                padding-top: 14px;
+                gap: 10px;
+            }
+
+            .btn-back,
+            .btn-next {
+                min-height: 44px;
+            }
+
+            .btn-next {
+                padding: 11px 18px;
+            }
+
+            .kbd-hint {
+                display: none;
+            }
+
+            .summary-item {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .progress-rule-fill,
+            .step-panel.is-active,
+            .option-row {
+                transition: none;
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="study-frame">
+        <div class="progress-rule" aria-hidden="true">
+            <div class="progress-rule-fill" id="progressFill"></div>
+        </div>
+
+        <div class="study-inner">
+            <header class="study-header">
+                <span class="study-eyebrow">UX Research Study · Meditation &amp; Mindfulness</span>
+                <div class="study-header-right">
+                    <div class="audio-controls" id="audioControls">
+                        <button type="button" class="audio-btn" id="audioPlayBtn" aria-pressed="false" title="Listen to this question">
+                            <span class="audio-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+                            <span id="audioPlayLabel">Listen</span>
+                        </button>
+                        <button type="button" class="audio-btn" id="audioAutoBtn" aria-pressed="false" title="Automatically read each question">Auto</button>
+                    </div>
+                    <span class="study-counter" id="stepCounter">Introduction</span>
+                </div>
+            </header>
+
+            <!-- Step 0: Overview -->
+            <section class="step-panel is-active" data-step="0" aria-labelledby="introTitle">
+                <h1 class="intro-title" id="introTitle">Understanding real habits &amp; drop-off in meditation apps</h1>
+                <p class="intro-lead">
+                    We are studying actual past behavior — what makes people start, pause, or quit mindfulness tools. We can skip any question at any time, and there are no right or wrong answers.
+                </p>
+                <div class="intro-details">
+                    <div>
+                        <span class="intro-detail-label">Duration</span>
+                        <span class="intro-detail-value">About 3 minutes</span>
+                    </div>
+                    <div>
+                        <span class="intro-detail-label">Format</span>
+                        <span class="intro-detail-value">17 behavioral steps + optional profile</span>
+                    </div>
+                    <div>
+                        <span class="intro-detail-label">Confidentiality</span>
+                        <span class="intro-detail-value">Anonymous by default</span>
+                    </div>
+                </div>
+                <div class="intro-audio-card">
+                    <div class="intro-audio-left">
+                        <span class="intro-audio-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                            </svg>
+                        </span>
+                        <div>
+                            <span class="intro-audio-title">Voice narration (Auto-read)</span>
+                            <span class="intro-audio-sub">Turn on to hear each question read aloud in a calm voice — or use <strong>Listen / Auto</strong> in the top bar anytime.</span>
+                        </div>
+                    </div>
+                    <button type="button" class="audio-switch" id="introAudioSwitch" role="switch" aria-checked="false" aria-label="Auto-read questions with voice narration"></button>
+                </div>
+                <div class="privacy-disclosure" role="note">
+                    <div class="privacy-disclosure-bar">
+                        <div class="privacy-disclosure-summary">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                            <span><strong>100% protected from AI</strong> — hosted privately, not by a third party or AI company.</span>
+                        </div>
+                        <button type="button" class="read-more-toggle" id="privacyReadMoreBtn" aria-expanded="false" aria-controls="privacyMoreBody">Read more</button>
+                    </div>
+                    <div class="privacy-disclosure-body" id="privacyMoreBody" hidden>
+                        We deliberately built this standalone research form instead of relying on a third party or AI company so your reflections never pass through external data pipelines or AI model training — keeping everything private for both you and our team. Any personal details later in the study are completely optional.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 1: Screener — Tools Tried -->
+            <section class="step-panel" data-step="1" data-key="tools" data-mode="multi" data-required="true">
+                <span class="q-section-tag">01 · Screener</span>
+                <h2 class="q-title">In the past 12 months, which meditation or mental wellness tools have you tried?</h2>
+                <p class="q-helper">Select all that apply based on your actual use.</p>
+                <div class="options-stack" role="group" aria-label="Tools tried in the past 12 months">
+                    <button type="button" class="option-row" data-mode="multi" data-value="Meditation or mindfulness apps" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy"><span class="option-label">Meditation or mindfulness apps</span><span class="option-note">Headspace, Calm, Insight Timer, Waking Up, etc.</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+
+                    <div class="app-picker-inline" id="appPickerWrap" hidden>
+                        <span class="sub-followup-label">Which meditation app(s) have you used? Scroll to select (optional)</span>
+                        <div class="app-pill-track" role="group" aria-label="Meditation apps used">
+                            <button type="button" class="app-pill" data-app="Headspace" aria-pressed="false">
+                                <span class="app-logo" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=headspace.com&sz=64" alt="" loading="lazy"></span>
+                                <span>Headspace</span>
+                            </button>
+                            <button type="button" class="app-pill" data-app="Calm" aria-pressed="false">
+                                <span class="app-logo" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=calm.com&sz=64" alt="" loading="lazy"></span>
+                                <span>Calm</span>
+                            </button>
+                            <button type="button" class="app-pill" data-app="Innergy" aria-pressed="false">
+                                <span class="app-logo" aria-hidden="true"><img src="assets/innergy-logo.png" alt="" loading="lazy"></span>
+                                <span>Innergy</span>
+                            </button>
+                            <button type="button" class="app-pill" data-app="Insight Timer" aria-pressed="false">
+                                <span class="app-logo" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=insighttimer.com&sz=64" alt="" loading="lazy"></span>
+                                <span>Insight Timer</span>
+                            </button>
+                            <button type="button" class="app-pill" data-app="Waking Up" aria-pressed="false">
+                                <span class="app-logo" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=wakingup.com&sz=64" alt="" loading="lazy"></span>
+                                <span>Waking Up</span>
+                            </button>
+                            <button type="button" class="app-pill" data-app="Ten Percent Happier" aria-pressed="false">
+                                <span class="app-logo" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=tenpercent.com&sz=64" alt="" loading="lazy"></span>
+                                <span>Ten Percent Happier</span>
+                            </button>
+                            <button type="button" class="app-pill" data-app="Balance" aria-pressed="false">
+                                <span class="app-logo" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=balanceapp.com&sz=64" alt="" loading="lazy"></span>
+                                <span>Balance</span>
+                            </button>
+                            <button type="button" class="app-pill" data-app="Aura" aria-pressed="false">
+                                <span class="app-logo" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=aurahealth.io&sz=64" alt="" loading="lazy"></span>
+                                <span>Aura</span>
+                            </button>
+                            <button type="button" class="app-pill" data-app="Breethe" aria-pressed="false">
+                                <span class="app-logo" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=breethe.com&sz=64" alt="" loading="lazy"></span>
+                                <span>Breethe</span>
+                            </button>
+                            <button type="button" class="app-pill" data-app="Other" aria-pressed="false">
+                                <span class="app-logo" style="background:#f1f0ec;" aria-hidden="true">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#525c57" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                </span>
+                                <span>Other</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="button" class="option-row" data-mode="multi" data-value="AI mental health chatbots" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy"><span class="option-label">AI mental health chatbots</span><span class="option-note">Woebot, Wysa, general AI chat, etc.</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="EEG headbands or VR mindfulness" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy"><span class="option-label">EEG headbands or VR mindfulness</span><span class="option-note">Muse, biofeedback wearables, or VR apps</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="In-person classes or therapy" aria-pressed="false">
+                        <span class="option-key">4</span>
+                        <span class="option-copy"><span class="option-label">In-person classes, teachers, or therapy</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="None of these yet" aria-pressed="false">
+                        <span class="option-key">5</span>
+                        <span class="option-copy"><span class="option-label">None of these in the past 12 months</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+
+                <div class="selection-meta">
+                    <span class="validation-msg">Select at least one option to continue.</span>
+                </div>
+            </section>
+
+            <!-- Step 2: Screener — Active vs Quit & Duration -->
+            <section class="step-panel" data-step="2" data-key="status" data-mode="single" data-required="true">
+                <span class="q-section-tag">02 · Retention Status</span>
+                <h2 class="q-title">Are you still using any of those tools today, or did you stop?</h2>
+                <p class="q-helper">Knowing why people quit is just as important as knowing why they stay.</p>
+                <div class="options-stack" role="radiogroup" aria-label="Current usage status">
+                    <button type="button" class="option-row" data-value="Still using regularly (most weeks)" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy"><span class="option-label">Still using regularly (most weeks)</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Still installed, but rarely open it" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy"><span class="option-label">Still installed, but I cut back or rarely open it</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Stopped using / uninstalled" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy"><span class="option-label">I stopped using it / uninstalled</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Haven't started an app yet" aria-pressed="false">
+                        <span class="option-key">4</span>
+                        <span class="option-copy"><span class="option-label">I haven't started using an app yet</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+
+                <div class="sub-followup">
+                    <span class="sub-followup-label">Roughly how long did you stick with the last tool before stopping or cutting back? (Optional)</span>
+                    <div class="choice-pills" role="group" aria-label="Time before stopping" data-extra-key="stickDuration">
+                        <button type="button" class="choice-pill" data-value="Less than 1 week" aria-pressed="false">Less than 1 week</button>
+                        <button type="button" class="choice-pill" data-value="1–4 weeks" aria-pressed="false">1–4 weeks</button>
+                        <button type="button" class="choice-pill" data-value="1–3 months" aria-pressed="false">1–3 months</button>
+                        <button type="button" class="choice-pill" data-value="3+ months" aria-pressed="false">3+ months</button>
+                    </div>
+                </div>
+
+                <div class="selection-meta">
+                    <span class="validation-msg">Select one option to continue.</span>
+                </div>
+            </section>
+
+            <!-- Step 3: Warm-Up & Real-Life Context -->
+            <section class="step-panel" data-step="3" data-key="lowDayBehavior" data-mode="single" data-required="true">
+                <span class="q-section-tag">03 · Real-Life Context</span>
+                <h2 class="q-title">On days when you feel at your lowest or most exhausted, what actually happens?</h2>
+                <p class="q-helper">Think back to the last time you felt mentally drained and thought about opening a wellness app.</p>
+                <div class="options-stack" role="radiogroup" aria-label="Behavior on low-energy days">
+                    <button type="button" class="option-row" data-value="Opened it and completed a session" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy"><span class="option-label">I opened it and completed a session</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Opened it, felt overwhelmed, and closed it" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy"><span class="option-label">I opened it, couldn't decide or felt overwhelmed, and closed it</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Thought about opening it, but didn't have the energy" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy"><span class="option-label">I thought about opening it, but didn't have the energy</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Got distracted by other phone apps instead" aria-pressed="false">
+                        <span class="option-key">4</span>
+                        <span class="option-copy"><span class="option-label">I picked up my phone and got pulled into other apps instead</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+                <div class="selection-meta">
+                    <span class="validation-msg">Select one option to continue.</span>
+                </div>
+            </section>
+
+            <!-- Step 4: Onboarding, Choice Overload & Abandonment -->
+            <section class="step-panel" data-step="4" data-key="abandonment" data-mode="multi" data-max="3" data-required="true">
+                <span class="q-section-tag">04 · Onboarding &amp; Friction</span>
+                <h2 class="q-title">Think about the last app you tried — where did you hesitate, get annoyed, or leave?</h2>
+                <p class="q-helper">Choose up to 3 moments that actually happened to you.</p>
+                <div class="options-stack" role="group" aria-label="Onboarding and abandonment moments">
+                    <button type="button" class="option-row" data-mode="multi" data-value="Subscription prompt or paywall appeared too early" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy"><span class="option-label">A subscription prompt, free trial, or paywall interrupted me</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Opened the home screen and closed without starting" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy"><span class="option-label">Opened the crowded home screen and closed it without starting</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Long onboarding setup before first session" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy"><span class="option-label">Too many setup questions before I could try a session</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Stopped within the first 10–30 days" aria-pressed="false">
+                        <span class="option-key">4</span>
+                        <span class="option-copy"><span class="option-label">Liked it at first, then drifted away within 10–30 days</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Nothing annoyed me — it felt smooth" aria-pressed="false">
+                        <span class="option-key">5</span>
+                        <span class="option-copy"><span class="option-label">None of these — the flow felt smooth</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+                <div class="selection-meta">
+                    <span class="validation-msg">Select at least one option to continue.</span>
+                    <span class="limit-note" id="frictionCountNote">0 / 3 selected</span>
+                </div>
+            </section>
+
+            <!-- Step 5: Installed, But Never Opened -->
+            <section class="step-panel" data-step="5" data-key="neverOpened" data-mode="single" data-required="true">
+                <span class="q-section-tag">05 · Installed, Never Opened</span>
+                <h2 class="q-title">Think about wellness apps sitting on your phone that you rarely or never open. What stopped you?</h2>
+                <p class="q-helper">What changed between feeling excited to install it and leaving it untouched?</p>
+                <div class="options-stack" role="radiogroup" aria-label="Why installed wellness apps go unopened">
+                    <button type="button" class="option-row" data-value="Felt like another chore on my to-do list" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy"><span class="option-label">It started feeling like another chore on my to-do list</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Too many steps before getting any relief" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy"><span class="option-label">Too many taps and menus before getting any quick relief</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Kept waiting for the 'right calm time' to open it" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy"><span class="option-label">I kept waiting for a quiet, free moment that never came</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Forgot it was installed once notifications stopped" aria-pressed="false">
+                        <span class="option-key">4</span>
+                        <span class="option-copy"><span class="option-label">I simply forgot it was there once the initial novelty wore off</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+                <div class="selection-meta">
+                    <span class="validation-msg">Select one option to continue.</span>
+                </div>
+            </section>
+
+            <!-- Step 6: Staying in App vs Switching to Social Media -->
+            <section class="step-panel" data-step="6" data-key="socialPull" data-mode="single" data-required="true">
+                <span class="q-section-tag">06 · App vs. Social Media</span>
+                <h2 class="q-title">When stressed or bored, what makes you tap Instagram, YouTube, or Reels instead of a meditation app?</h2>
+                <p class="q-helper">Or what pulls you away if you close a wellness session halfway?</p>
+                <div class="options-stack" role="radiogroup" aria-label="What pulls users to social media instead">
+                    <button type="button" class="option-row" data-value="Social apps give instant, zero-effort distraction" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy"><span class="option-label">Social apps give instant, zero-effort distraction when my brain is tired</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Unlocking phone triggers social media muscle memory" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy"><span class="option-label">Unlocking my phone triggers muscle memory straight to social feeds</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Meditation session felt too slow or uncomfortable" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy"><span class="option-label">The session felt too slow, or sitting with my thoughts felt uncomfortable</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="I usually stay in the meditation app" aria-pressed="false">
+                        <span class="option-key">4</span>
+                        <span class="option-copy"><span class="option-label">Rarely happens — I usually finish once I start</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+                <div class="selection-meta">
+                    <span class="validation-msg">Select one option to continue.</span>
+                </div>
+            </section>
+
+            <!-- Step 7: Home Screen & Layout Trade-off -->
+            <section class="step-panel" data-step="7" data-key="homeTradeoff" data-mode="single" data-required="true">
+                <span class="q-section-tag">07 · Home Screen Trade-Off</span>
+                <h2 class="q-title">Would you rather open the app to one ready-to-play session, or a menu to browse?</h2>
+                <p class="q-helper">Imagine opening the app on a stressful day — which starting layout serves you better?</p>
+                <div class="options-stack" role="radiogroup" aria-label="Home screen layout trade-off">
+                    <button type="button" class="option-row" data-value="One recommended session ready to play immediately" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy">
+                            <span class="option-label">One recommended session ready to play</span>
+                            <span class="option-note">Zero browsing — hide extra categories in another tab</span>
+                        </span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Browse by mood, time, or topic" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy">
+                            <span class="option-label">A clean menu to browse by mood, time, or topic</span>
+                            <span class="option-note">I like picking what fits my exact moment</span>
+                        </span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Both: 1 instant play card + compact mood pills" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy">
+                            <span class="option-label">One instant-play card on top, with 2–3 compact mood pills below</span>
+                            <span class="option-note">Simple on bad days, flexible when I want to choose</span>
+                        </span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+                <div class="selection-meta">
+                    <span class="validation-msg">Select one option to continue.</span>
+                </div>
+            </section>
+
+            <!-- Step 8: Keep Only 3 Features -->
+            <section class="step-panel" data-step="8" data-key="topFeatures" data-mode="multi" data-max="3" data-required="true">
+                <span class="q-section-tag">08 · Feature Trade-Off</span>
+                <h2 class="q-title">If you could only keep 3 features and delete everything else, which 3 would you keep?</h2>
+                <p class="q-helper">Choose up to 3 features that genuinely earn a spot on your phone.</p>
+                <div class="options-stack" role="group" aria-label="Top 3 features to keep">
+                    <button type="button" class="option-row" data-mode="multi" data-value="Guided audio meditations" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy"><span class="option-label">Guided audio meditations</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Quick 1–2 min breathing resets" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy"><span class="option-label">Quick 1–2 minute breathing resets</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Sleep sounds & wind-down stories" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy"><span class="option-label">Sleep sounds &amp; wind-down stories</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Journaling & mood check-ins" aria-pressed="false">
+                        <span class="option-key">4</span>
+                        <span class="option-copy"><span class="option-label">Journaling &amp; quick mood check-ins</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Science & practical mental-health lessons" aria-pressed="false">
+                        <span class="option-key">5</span>
+                        <span class="option-copy"><span class="option-label">Science &amp; short practical lessons</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Quiet practice calendar" aria-pressed="false">
+                        <span class="option-key">6</span>
+                        <span class="option-copy"><span class="option-label">A quiet practice calendar (no streak penalties)</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+                <div class="selection-meta">
+                    <span class="validation-msg">Select at least one feature to continue.</span>
+                    <span class="limit-note" id="featuresCountNote">0 / 3 selected</span>
+                </div>
+            </section>
+
+            <!-- Step 9: Gamification & Reward Systems Trade-off -->
+            <section class="step-panel" data-step="9" data-key="trackingPref" data-mode="single" data-required="true">
+                <span class="q-section-tag">09 · Tracking &amp; Rewards</span>
+                <h2 class="q-title">Which progress style would you genuinely prefer inside a meditation app?</h2>
+                <p class="q-helper">Also think about what happened the first time you missed a day or broke a streak.</p>
+                <div class="options-stack" role="radiogroup" aria-label="Progress tracking preference">
+                    <button type="button" class="option-row" data-value="(A) Daily streaks, badges, and rewards" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy">
+                            <span class="option-label">(A) Daily streaks, badges, and rewards</span>
+                            <span class="option-note">Gamified milestones keep me motivated</span>
+                        </span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="(B) Quiet calendar with no reset penalty" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy">
+                            <span class="option-label">(B) A quiet calendar showing when I practiced — with no reset penalty</span>
+                            <span class="option-note">Encouraging history without streak guilt</span>
+                        </span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="(C) No tracking at all" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy">
+                            <span class="option-label">(C) No tracking, numbers, or counters at all</span>
+                            <span class="option-note">I just want a calm space without metrics</span>
+                        </span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+                <div class="selection-meta">
+                    <span class="validation-msg">Select one option to continue.</span>
+                </div>
+            </section>
+
+            <!-- Step 10: Hearing vs Seeing vs Interaction vs Chat -->
+            <section class="step-panel" data-step="10" data-key="formatPref" data-mode="single" data-required="true">
+                <span class="q-section-tag">10 · Format &amp; Interaction</span>
+                <h2 class="q-title">When you want to calm down or reflect, which format feels most natural?</h2>
+                <p class="q-helper">Pick the primary way you prefer to engage.</p>
+                <div class="options-stack" role="radiogroup" aria-label="Preferred calming format">
+                    <button type="button" class="option-row" data-value="Listening (eyes closed, audio only)" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy"><span class="option-label">Listening — eyes closed, audio only (press play and do nothing)</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Watching (calming visuals or guided animations)" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy"><span class="option-label">Watching — calming visuals or gentle guided animations</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Interacting (tapping, breathing circles, short exercises)" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy"><span class="option-label">Interacting — tapping, breathing circles, or short tactile exercises</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Chatting or writing through thoughts" aria-pressed="false">
+                        <span class="option-key">4</span>
+                        <span class="option-copy"><span class="option-label">Chatting or writing — talking through my thoughts</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+
+                <div class="sub-followup">
+                    <span class="sub-followup-label">If the app included a chat or reflection feature, which would you trust most? (Optional)</span>
+                    <div class="choice-pills" role="group" aria-label="Preferred reflection/chat type" data-extra-key="chatPref">
+                        <button type="button" class="choice-pill" data-value="Guided prompt / private journal" aria-pressed="false">Guided prompt / journal</button>
+                        <button type="button" class="choice-pill" data-value="AI companion" aria-pressed="false">AI companion</button>
+                        <button type="button" class="choice-pill" data-value="Real human / community" aria-pressed="false">Real human / community</button>
+                        <button type="button" class="choice-pill" data-value="Prefer no chat at all" aria-pressed="false">Prefer no chat</button>
+                    </div>
+                </div>
+
+                <div class="selection-meta">
+                    <span class="validation-msg">Select one option to continue.</span>
+                </div>
+            </section>
+
+            <!-- Step 11: Sensory Fit, Voice & Personalization -->
+            <section class="step-panel" data-step="11" data-key="sensory" data-mode="multi" data-required="true">
+                <span class="q-section-tag">11 · Sensory &amp; Audio Fit</span>
+                <h2 class="q-title">Has a guided voice, instruction, or chatbot ever made you stop or skip a session?</h2>
+                <p class="q-helper">Select any mismatch you have personally experienced.</p>
+                <div class="options-stack" role="group" aria-label="Sensory or personalization mismatches">
+                    <button type="button" class="option-row" data-mode="multi" data-value="Voice tone, pace, or accent felt jarring" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy"><span class="option-label">The narrator's voice, pace, or tone didn't work for me</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Instruction felt impossible (visualization, breath, reframing)" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy"><span class="option-label">An instruction (visualizing, breath holds, or reframing) felt impossible or frustrating</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Chatbot felt rigid, robotic, or off-base" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy"><span class="option-label">A mental health chatbot felt rigid, robotic, or off-base</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Background soundscape or EEG/VR visuals felt distracting" aria-pressed="false">
+                        <span class="option-key">4</span>
+                        <span class="option-copy"><span class="option-label">Background audio or wearable/VR feedback didn't match how I felt</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="No sensory mismatches experienced" aria-pressed="false">
+                        <span class="option-key">5</span>
+                        <span class="option-copy"><span class="option-label">No — none of these have been an issue</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+                <div class="selection-meta">
+                    <span class="validation-msg">Select at least one option to continue.</span>
+                </div>
+            </section>
+
+            <!-- Step 12: Psychological Safety & Difficult Moments -->
+            <section class="step-panel" data-step="12" data-key="safety" data-mode="single" data-required="false">
+                <span class="q-section-tag">12 · Psychological Safety</span>
+                <h2 class="q-title">Have meditation exercises ever brought up unexpected feelings for you?</h2>
+                <p class="q-helper">For example: restlessness, racing thoughts, anxiety, numbness, trouble sleeping, or old memories. You can skip this question at any time.</p>
+                <div class="options-stack" role="radiogroup" aria-label="Unexpected difficult feelings during practice">
+                    <button type="button" class="option-row" data-value="Yes — and the app didn't offer support for it" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy"><span class="option-label">Yes — and the app didn't offer anything to help handle it</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Yes — and I needed a real person or stepped away" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy"><span class="option-label">Yes — I felt I needed a real person (teacher, therapist, or friend) instead</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Yes — but I managed it fine" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy"><span class="option-label">Yes — it came up, and I managed it on my own</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="No, nothing like that" aria-pressed="false">
+                        <span class="option-key">4</span>
+                        <span class="option-copy"><span class="option-label">No, nothing like that has come up</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+                <div class="safety-skip-bar">
+                    <span>Optional &amp; sensitive topic</span>
+                    <button type="button" class="skip-step-btn" id="skipSafetyBtn">Skip this question</button>
+                </div>
+            </section>
+
+            <!-- Step 13: Privacy Trust & Data Expectations -->
+            <section class="step-panel" data-step="13" data-key="privacyTrust" data-mode="single" data-required="true">
+                <span class="q-section-tag">13 · Privacy &amp; Trust</span>
+                <h2 class="q-title">When you type personal thoughts or mood logs into a wellness app, what do you assume happens to that data?</h2>
+                <p class="q-helper">Your honest intuition — not what a privacy policy claims.</p>
+                <div class="options-stack" role="radiogroup" aria-label="Data privacy assumptions">
+                    <button type="button" class="option-row" data-value="Stays private on my device or encrypted" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy"><span class="option-label">I assume it stays private on my device or securely encrypted</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Used by the app to personalize recommendations" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy"><span class="option-label">Used by the company to personalize my recommendations</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="May be shared with third parties or AI training" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy"><span class="option-label">I worry it may be shared with third parties, advertisers, or AI training</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-value="Never type personal thoughts into apps" aria-pressed="false">
+                        <span class="option-key">4</span>
+                        <span class="option-copy"><span class="option-label">I avoid typing personal thoughts into apps altogether</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+                <div class="selection-meta">
+                    <span class="validation-msg">Select one option to continue.</span>
+                </div>
+            </section>
+
+            <!-- Step 14: Time & Distraction Barriers -->
+            <section class="step-panel" data-step="14" data-key="distractions" data-mode="multi" data-required="true">
+                <span class="q-section-tag">14 · Time &amp; Distractions</span>
+                <h2 class="q-title">What keeps you away or distracted from meditating — even when you do find a moment?</h2>
+                <p class="q-helper">Select what honestly stops you from finding time or opening the app when you have it.</p>
+                <div class="options-stack" role="group" aria-label="Time and distraction barriers">
+                    <button type="button" class="option-row" data-mode="multi" data-value="Schedule feels too packed to carve out time" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy"><span class="option-label">My schedule feels too packed to carve out uninterrupted time</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Too mentally tired when free time finally arrives" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy"><span class="option-label">When I do get free time, I feel too mentally drained to start</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Notifications, messages, or social feeds pull attention first" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy"><span class="option-label">Notifications, messages, or social feeds pull my attention first</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="No quiet or private space around me" aria-pressed="false">
+                        <span class="option-key">4</span>
+                        <span class="option-copy"><span class="option-label">I don't have a quiet or private space around me</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Opening the app feels like effort rather than rest" aria-pressed="false">
+                        <span class="option-key">5</span>
+                        <span class="option-copy"><span class="option-label">Opening the app feels like extra effort rather than rest</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+                <div class="selection-meta">
+                    <span class="validation-msg">Select at least one option to continue.</span>
+                </div>
+            </section>
+
+            <!-- Step 15: Practice Challenges -->
+            <section class="step-panel" data-step="15" data-key="challenges" data-mode="multi" data-required="true">
+                <span class="q-section-tag">15 · Practice Challenges</span>
+                <h2 class="q-title">What challenges or difficulties do you actually face while meditating?</h2>
+                <p class="q-helper">Select any obstacles you run into during a session.</p>
+                <div class="options-stack" role="group" aria-label="Challenges faced while meditating">
+                    <button type="button" class="option-row" data-mode="multi" data-value="Mind keeps racing or wandering constantly" aria-pressed="false">
+                        <span class="option-key">1</span>
+                        <span class="option-copy"><span class="option-label">My mind keeps racing or wandering constantly</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Physical discomfort or restlessness sitting still" aria-pressed="false">
+                        <span class="option-key">2</span>
+                        <span class="option-copy"><span class="option-label">Physical discomfort or restlessness while sitting still</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Feeling sleepy or losing focus halfway through" aria-pressed="false">
+                        <span class="option-key">3</span>
+                        <span class="option-copy"><span class="option-label">Feeling sleepy or losing focus halfway through</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Unsure if doing it right or seeing any benefit" aria-pressed="false">
+                        <span class="option-key">4</span>
+                        <span class="option-copy"><span class="option-label">Unsure if I'm doing it right or seeing any real benefit</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                    <button type="button" class="option-row" data-mode="multi" data-value="Getting frustrated when distracted" aria-pressed="false">
+                        <span class="option-key">5</span>
+                        <span class="option-copy"><span class="option-label">Getting frustrated with myself when I get distracted</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    </button>
+                </div>
+                <div class="selection-meta">
+                    <span class="validation-msg">Select at least one option to continue.</span>
+                </div>
+            </section>
+
+            <!-- Step 16: Co-Design Your Ideal App -->
+            <section class="step-panel" data-step="16" data-key="dreamFeatures" data-mode="dream" data-required="true">
+                <span class="q-section-tag">16 · Co-Design Your App</span>
+                <h2 class="q-title">Let's design the app for you and by you.</h2>
+                <p class="q-helper">Pick every feature and option you would want in your ideal meditation app — or start with <strong>Make your own</strong>.</p>
+                <div class="dream-categories" id="dreamPillsWrap" role="group" aria-label="Choose features for your ideal meditation app">
+                    <div class="dream-category">
+                        <span class="dream-category-label">Your Own Idea</span>
+                        <div class="dream-pills-wrap">
+                            <button type="button" class="dream-pill is-make-own" id="dreamMakeOwnBtn">+ Make your own</button>
+                            <div class="dream-inline-pill" id="dreamInlinePill" hidden>
+                                <input type="text" id="dreamInlineInput" class="dream-inline-input" placeholder="Type &amp; press Enter..." aria-label="Make your own feature">
+                                <button type="button" class="dream-inline-add" id="dreamInlineAddBtn" aria-label="Add custom feature">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dream-category">
+                        <span class="dream-category-label">Practice, Relief &amp; Core Sessions</span>
+                        <div class="dream-pills-wrap">
+                            <button type="button" class="dream-pill" data-value="1-Tap SOS Calm" aria-pressed="false">1-Tap SOS Calm</button>
+                            <button type="button" class="dream-pill" data-value="Handling Pressure" aria-pressed="false">Handling Pressure</button>
+                            <button type="button" class="dream-pill" data-value="Guided Audio Meditations" aria-pressed="false">Guided Audio Meditations</button>
+                            <button type="button" class="dream-pill" data-value="Unguided Timer & Bell" aria-pressed="false">Unguided Timer &amp; Bell</button>
+                            <button type="button" class="dream-pill" data-value="Quick Breathing Exercises" aria-pressed="false">Quick Breathing Exercises</button>
+                            <button type="button" class="dream-pill" data-value="Short 1–3 Min Micro-Breaks" aria-pressed="false">Short 1–3 Min Micro-Breaks</button>
+                            <button type="button" class="dream-pill" data-value="Body Scan & Progressive Relaxation" aria-pressed="false">Body Scan &amp; Progressive Relaxation</button>
+                            <button type="button" class="dream-pill" data-value="Sleep Stories & Soundscapes" aria-pressed="false">Sleep Stories &amp; Soundscapes</button>
+                            <button type="button" class="dream-pill" data-value="Binaural Beats & Ambient Music" aria-pressed="false">Binaural Beats &amp; Ambient Music</button>
+                            <button type="button" class="dream-pill" data-value="Nature & Rain Sounds" aria-pressed="false">Nature &amp; Rain Sounds</button>
+                        </div>
+                    </div>
+
+                    <div class="dream-category">
+                        <span class="dream-category-label">Science, Research &amp; Theory</span>
+                        <div class="dream-pills-wrap">
+                            <button type="button" class="dream-pill" data-value="Neuroscience Study" aria-pressed="false">Neuroscience Study</button>
+                            <button type="button" class="dream-pill" data-value="Meditation Study" aria-pressed="false">Meditation Study</button>
+                            <button type="button" class="dream-pill" data-value="Meditation Research Papers" aria-pressed="false">Meditation Research Papers</button>
+                            <button type="button" class="dream-pill" data-value="Scientific Theory of Meditation" aria-pressed="false">Scientific Theory of Meditation</button>
+                            <button type="button" class="dream-pill" data-value="Science & Psychology Bites" aria-pressed="false">Science &amp; Psychology Bites</button>
+                        </div>
+                    </div>
+
+                    <div class="dream-category">
+                        <span class="dream-category-label">Daily Life, Personalization &amp; Widgets</span>
+                        <div class="dream-pills-wrap">
+                            <button type="button" class="dream-pill" data-value="Auto-Suggested Content for Daily Life" aria-pressed="false">Auto-Suggested Content for Daily Life</button>
+                            <button type="button" class="dream-pill" data-value="Understand My Day & Suggest Content" aria-pressed="false">Understand My Day &amp; Suggest Content</button>
+                            <button type="button" class="dream-pill" data-value="Personalized Daily Suggestion" aria-pressed="false">Personalized Daily Suggestion</button>
+                            <button type="button" class="dream-pill" data-value="Mood Check-In" aria-pressed="false">Mood Check-In</button>
+                            <button type="button" class="dream-pill" data-value="Private Journaling" aria-pressed="false">Private Journaling</button>
+                            <button type="button" class="dream-pill" data-value="Widgets" aria-pressed="false">Widgets</button>
+                            <button type="button" class="dream-pill" data-value="Tracker" aria-pressed="false">Tracker</button>
+                            <button type="button" class="dream-pill" data-value="Tracker in My Home Screen" aria-pressed="false">Tracker in My Home Screen</button>
+                            <button type="button" class="dream-pill" data-value="Quiet Calendar (No Streak Guilt)" aria-pressed="false">Quiet Calendar (No Streak Guilt)</button>
+                            <button type="button" class="dream-pill" data-value="Gentle Mindful Reminders" aria-pressed="false">Gentle Mindful Reminders</button>
+                            <button type="button" class="dream-pill" data-value="Wearable / Health Sync" aria-pressed="false">Wearable / Health Sync</button>
+                            <button type="button" class="dream-pill" data-value="Offline Downloads" aria-pressed="false">Offline Downloads</button>
+                        </div>
+                    </div>
+
+                    <div class="dream-category">
+                        <span class="dream-category-label">Interface &amp; Human Integrity</span>
+                        <div class="dream-pills-wrap">
+                            <button type="button" class="dream-pill" data-value="Less Clutter" aria-pressed="false">Less Clutter</button>
+                            <button type="button" class="dream-pill" data-value="Minimalist Zero-Clutter Home" aria-pressed="false">Minimalist Zero-Clutter Home</button>
+                            <button type="button" class="dream-pill" data-value="Dark / Low-Light Night Mode" aria-pressed="false">Dark / Low-Light Night Mode</button>
+                            <button type="button" class="dream-pill" data-value="Voice & Accent Choice" aria-pressed="false">Voice &amp; Accent Choice</button>
+                            <button type="button" class="dream-pill" data-value="No AI — Only Human-Generated Content" aria-pressed="false">No AI — Only Human-Generated Content</button>
+                        </div>
+                    </div>
+
+                    <div class="dream-category">
+                        <span class="dream-category-label">Community &amp; Guidance</span>
+                        <div class="dream-pills-wrap">
+                            <button type="button" class="dream-pill" data-value="Community" aria-pressed="false">Community</button>
+                            <button type="button" class="dream-pill" data-value="Community with Same Hobby & Goal" aria-pressed="false">Community with Same Hobby &amp; Goal</button>
+                            <button type="button" class="dream-pill" data-value="Expert Section" aria-pressed="false">Expert Section</button>
+                            <button type="button" class="dream-pill" data-value="Story Share Section in Community" aria-pressed="false">Story Share Section in Community</button>
+                            <button type="button" class="dream-pill" data-value="Ask for Suggestions, Help & Guidance" aria-pressed="false">Ask for Suggestions, Help &amp; Guidance</button>
+                            <button type="button" class="dream-pill" data-value="AI Companion / Guided Chat" aria-pressed="false">AI Companion / Guided Chat</button>
+                        </div>
+                    </div>
+
+                    <div class="dream-category">
+                        <span class="dream-category-label">Motivation &amp; Gamification</span>
+                        <div class="dream-pills-wrap">
+                            <button type="button" class="dream-pill" data-value="Gamification" aria-pressed="false">Gamification</button>
+                            <button type="button" class="dream-pill" data-value="Rewards" aria-pressed="false">Rewards</button>
+                            <button type="button" class="dream-pill" data-value="Daily Streaks & Milestones" aria-pressed="false">Daily Streaks &amp; Milestones</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="selection-meta">
+                    <span class="validation-msg">Select at least one feature or write your own to continue.</span>
+                </div>
+            </section>
+
+            <!-- Step 17: Closing — Remove One Thing & Open Story -->
+            <section class="step-panel" data-step="17" data-key="feedback" data-mode="text" data-required="false">
+                <span class="q-section-tag">17 · Closing Reflection</span>
+                <h2 class="q-title">Any story, experience, or pain point you'd like to share with us?</h2>
+                <p class="q-helper">Optional. For instance: if you could <em>remove</em> one thing from meditation tools — or share a moment something actually helped in real life — tell us here.</p>
+                <textarea id="feedbackInput" class="open-textarea" placeholder="For example: I'd remove the streak counter — or share a real stressful moment where a practice helped (or didn't)..."></textarea>
+            </section>
+
+            <!-- Step 18: Optional Demographics & Personal Details -->
+            <section class="step-panel" data-step="18" data-mode="profile" data-required="false">
+                <h2 class="q-title">A little about you <span style="color: var(--ink-muted); font-style: italic;">(optional)</span></h2>
+                <p class="q-helper">Share only what you feel comfortable with to help us understand patterns across different readers.</p>
+
+                <div class="privacy-callout" role="note">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span><strong>All details below are 100% optional.</strong> Your personal details (such as your name and email) are never required — you can skip any or all fields and submit immediately.</span>
+                </div>
+
+                <div class="profile-stack">
+                    <div class="profile-group">
+                        <div class="field-label-row">
+                            <span class="field-label">Gender</span>
+                            <span class="optional-tag">Optional</span>
+                        </div>
+                        <div class="choice-pills" role="group" aria-label="Gender (optional)" data-profile-key="gender">
+                            <button type="button" class="choice-pill" data-value="Woman" aria-pressed="false">Woman</button>
+                            <button type="button" class="choice-pill" data-value="Man" aria-pressed="false">Man</button>
+                            <button type="button" class="choice-pill" data-value="Non-binary / Other" aria-pressed="false">Non-binary / Other</button>
+                            <button type="button" class="choice-pill" data-value="Prefer not to say" aria-pressed="false">Prefer not to say</button>
+                        </div>
+                    </div>
+
+                    <div class="profile-group">
+                        <div class="field-label-row">
+                            <span class="field-label">Age group</span>
+                            <span class="optional-tag">Optional</span>
+                        </div>
+                        <div class="choice-pills" role="group" aria-label="Age group (optional)" data-profile-key="age">
+                            <button type="button" class="choice-pill" data-value="Under 18" aria-pressed="false">Under 18</button>
+                            <button type="button" class="choice-pill" data-value="18–24" aria-pressed="false">18–24</button>
+                            <button type="button" class="choice-pill" data-value="25–34" aria-pressed="false">25–34</button>
+                            <button type="button" class="choice-pill" data-value="35–44" aria-pressed="false">35–44</button>
+                            <button type="button" class="choice-pill" data-value="45–54" aria-pressed="false">45–54</button>
+                            <button type="button" class="choice-pill" data-value="55+" aria-pressed="false">55+</button>
+                        </div>
+                    </div>
+
+                    <div class="profile-group">
+                        <div class="field-label-row">
+                            <label class="field-label" for="locationInput">Geography / Location</label>
+                            <span class="optional-tag">Optional</span>
+                        </div>
+                        <input type="text" id="locationInput" class="field-input" placeholder="e.g., Berlin, Germany or New Delhi, India" autocomplete="country-name">
+                    </div>
+
+                    <hr class="profile-divider">
+                    <p class="personal-section-note">Personal contact details — completely optional, only if you are open to a brief follow-up conversation.</p>
+
+                    <div class="profile-grid-2">
+                        <div class="profile-group">
+                            <div class="field-label-row">
+                                <label class="field-label" for="nameInput">Your name</label>
+                                <span class="optional-tag">Optional</span>
+                            </div>
+                            <input type="text" id="nameInput" class="field-input" placeholder="Optional" autocomplete="name">
+                        </div>
+
+                        <div class="profile-group">
+                            <div class="field-label-row">
+                                <label class="field-label" for="emailInput">Email address</label>
+                                <span class="optional-tag">Optional</span>
+                            </div>
+                            <input type="email" id="emailInput" class="field-input" placeholder="Optional (name@example.com)" autocomplete="email">
+                        </div>
+                    </div>
+                </div>
+                <p class="validation-msg" id="submitErrorMsg" style="margin-top: 12px;" role="alert"></p>
+            </section>
+
+            <!-- Step 19: Completion Summary -->
+            <section class="step-panel" data-step="19" aria-labelledby="completeTitle">
+                <h2 class="intro-title" id="completeTitle">Thank you for your time</h2>
+                <p class="intro-lead">
+                    Your response has been recorded for this UX research study. Below is a summary of what you shared.
+                </p>
+                <div class="summary-list" id="summaryList"></div>
+            </section>
+
+            <footer class="study-footer">
+                <div class="footer-left">
+                    <button type="button" class="btn-back" id="prevBtn" hidden>Back</button>
+                    <span class="kbd-hint" id="kbdHint">Press Enter to continue</span>
+                </div>
+                <button type="button" class="btn-next" id="nextBtn">Begin study</button>
+            </footer>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            const RECIPIENT_EMAIL = 'akashrajinder5@gmail.com';
+            const TOTAL_QUESTIONS = 18;
+            let currentStep = 0;
+            let isSubmitting = false;
+
+            const responses = {
+                tools: [],
+                appsUsed: [],
+                status: '',
+                stickDuration: '',
+                lowDayBehavior: '',
+                abandonment: [],
+                neverOpened: '',
+                socialPull: '',
+                homeTradeoff: '',
+                topFeatures: [],
+                trackingPref: '',
+                formatPref: '',
+                chatPref: '',
+                sensory: [],
+                safety: '',
+                privacyTrust: '',
+                distractions: [],
+                challenges: [],
+                dreamFeatures: [],
+                feedback: '',
+                gender: '',
+                age: '',
+                location: '',
+                name: '',
+                email: ''
+            };
+
+            const panels = Array.from(document.querySelectorAll('.step-panel'));
+            const stepCounter = document.getElementById('stepCounter');
+            const progressFill = document.getElementById('progressFill');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const kbdHint = document.getElementById('kbdHint');
+            const feedbackInput = document.getElementById('feedbackInput');
+            const locationInput = document.getElementById('locationInput');
+            const nameInput = document.getElementById('nameInput');
+            const emailInput = document.getElementById('emailInput');
+            const frictionCountNote = document.getElementById('frictionCountNote');
+            const featuresCountNote = document.getElementById('featuresCountNote');
+            const summaryList = document.getElementById('summaryList');
+            const skipSafetyBtn = document.getElementById('skipSafetyBtn');
+            const submitErrorMsg = document.getElementById('submitErrorMsg');
+            const appPickerWrap = document.getElementById('appPickerWrap');
+            const appPills = Array.from(document.querySelectorAll('.app-pill'));
+            const dreamPillsWrap = document.getElementById('dreamPillsWrap');
+            const dreamMakeOwnBtn = document.getElementById('dreamMakeOwnBtn');
+            const dreamInlinePill = document.getElementById('dreamInlinePill');
+            const dreamInlineInput = document.getElementById('dreamInlineInput');
+            const dreamInlineAddBtn = document.getElementById('dreamInlineAddBtn');
+            const dreamPills = Array.from(document.querySelectorAll('.dream-pill[data-value]'));
+            const privacyReadMoreBtn = document.getElementById('privacyReadMoreBtn');
+            const privacyMoreBody = document.getElementById('privacyMoreBody');
+
+            if (privacyReadMoreBtn && privacyMoreBody) {
+                privacyReadMoreBtn.addEventListener('click', () => {
+                    const isExpanded = privacyReadMoreBtn.getAttribute('aria-expanded') === 'true';
+                    privacyReadMoreBtn.setAttribute('aria-expanded', isExpanded ? 'false' : 'true');
+                    privacyMoreBody.hidden = isExpanded;
+                    privacyReadMoreBtn.textContent = isExpanded ? 'Read more' : 'Show less';
+                });
+            }
+
+            const summaryLabels = [
+                ['tools', 'Tools tried (12m)'],
+                ['appsUsed', 'Apps used'],
+                ['status', 'Current status'],
+                ['stickDuration', 'Time before stopping'],
+                ['lowDayBehavior', 'Low-energy day behavior'],
+                ['abandonment', 'Onboarding & abandonment'],
+                ['neverOpened', 'Unopened apps barrier'],
+                ['socialPull', 'Social media pull'],
+                ['homeTradeoff', 'Home screen trade-off'],
+                ['topFeatures', 'Top 3 features'],
+                ['trackingPref', 'Tracking preference'],
+                ['formatPref', 'Format preference'],
+                ['chatPref', 'Reflection / chat trust'],
+                ['sensory', 'Sensory & audio fit'],
+                ['safety', 'Unexpected feelings'],
+                ['privacyTrust', 'Data privacy assumption'],
+                ['distractions', 'Time & distraction barriers'],
+                ['challenges', 'Challenges while meditating'],
+                ['dreamFeatures', 'Co-designed app features'],
+                ['feedback', 'Story / pain point'],
+                ['gender', 'Gender (optional)'],
+                ['age', 'Age group (optional)'],
+                ['location', 'Geography / Location'],
+                ['name', 'Name (optional)'],
+                ['email', 'Email (optional)']
+            ];
+
+            function getActivePanel() {
+                return panels.find((p) => Number(p.dataset.step) === currentStep);
+            }
+
+            function renderSummary() {
+                summaryList.innerHTML = '';
+                summaryLabels.forEach(([key, label]) => {
+                    const row = document.createElement('div');
+                    row.className = 'summary-item';
+
+                    const term = document.createElement('span');
+                    term.className = 'summary-term';
+                    term.textContent = label;
+
+                    const valEl = document.createElement('span');
+                    valEl.className = 'summary-val';
+                    const raw = responses[key];
+                    const formatted = Array.isArray(raw) ? raw.join(' · ') : raw;
+                    valEl.textContent = formatted || 'Not provided';
+
+                    row.appendChild(term);
+                    row.appendChild(valEl);
+                    summaryList.appendChild(row);
+                });
+            }
+
+            function updateView() {
+                panels.forEach((panel) => {
+                    panel.classList.toggle('is-active', Number(panel.dataset.step) === currentStep);
+                });
+
+                if (currentStep === 0) {
+                    stepCounter.textContent = 'Introduction';
+                    progressFill.style.width = '0%';
+                    prevBtn.hidden = true;
+                    nextBtn.textContent = 'Begin study';
+                    kbdHint.textContent = 'Press Enter to begin';
+                } else if (currentStep <= TOTAL_QUESTIONS) {
+                    stepCounter.textContent = `${String(currentStep).padStart(2, '0')} / ${String(TOTAL_QUESTIONS).padStart(2, '0')}`;
+                    progressFill.style.width = `${(currentStep / TOTAL_QUESTIONS) * 100}%`;
+                    prevBtn.hidden = false;
+                    nextBtn.textContent = currentStep === TOTAL_QUESTIONS ? 'Submit response' : 'Continue';
+                    kbdHint.textContent = currentStep >= 17 ? 'Optional · Enter to continue' : 'Keys 1–6 to choose · Enter';
+                } else {
+                    stepCounter.textContent = 'Complete';
+                    progressFill.style.width = '100%';
+                    prevBtn.hidden = true;
+                    nextBtn.textContent = 'Start new response';
+                    kbdHint.textContent = '';
+                    renderSummary();
+                }
+
+                if (currentStep === 17) {
+                    setTimeout(() => feedbackInput.focus(), 60);
+                }
+
+                stopSpeech();
+                if (autoReadEnabled && currentStep <= TOTAL_QUESTIONS) {
+                    speakCurrentStep();
+                }
+            }
+
+            function validateStep() {
+                const panel = getActivePanel();
+                if (!panel) return true;
+
+                const key = panel.dataset.key;
+                const mode = panel.dataset.mode;
+                const customBtn = panel.querySelector('.option-row.is-custom-option');
+                const customInput = panel.querySelector('.custom-answer-input');
+                const msg = panel.querySelector('.validation-msg');
+
+                if (customBtn && customBtn.classList.contains('is-selected') && customInput) {
+                    const customVal = customInput.value.trim();
+                    if (!customVal) {
+                        if (msg) {
+                            msg.textContent = 'Please type your custom answer or pick an option above.';
+                            msg.classList.add('is-visible');
+                        }
+                        customInput.focus();
+                        return false;
+                    }
+                }
+
+                if (panel.dataset.required !== 'true') return true;
+
+                if (mode === 'dream') {
+                    const ok = Array.isArray(responses.dreamFeatures) && responses.dreamFeatures.length > 0;
+                    if (msg) {
+                        msg.textContent = 'Select at least one feature or write your own to continue.';
+                        msg.classList.toggle('is-visible', !ok);
+                    }
+                    return ok;
+                }
+
+                const val = responses[key];
+                const ok = mode === 'multi' ? Array.isArray(val) && val.length > 0 : Boolean(val);
+
+                if (msg) {
+                    if (!ok) {
+                        msg.textContent = mode === 'multi'
+                            ? 'Select at least one option to continue.'
+                            : 'Select one option to continue.';
+                    }
+                    msg.classList.toggle('is-visible', !ok);
+                }
+                return ok;
+            }
+
+            function syncCustomAnswer(panel) {
+                const key = panel.dataset.key;
+                const mode = panel.dataset.mode;
+                const customBtn = panel.querySelector('.option-row.is-custom-option');
+                const customInput = panel.querySelector('.custom-answer-input');
+                if (!customBtn || !customInput) return;
+
+                const rawText = customInput.value.trim();
+                const formatted = rawText ? `Other: ${rawText}` : 'Other';
+
+                if (mode === 'single') {
+                    if (customBtn.classList.contains('is-selected')) {
+                        responses[key] = rawText ? formatted : '';
+                    }
+                } else if (mode === 'multi') {
+                    const arr = responses[key];
+                    const existingIdx = arr.findIndex((item) => item === 'Other' || item.startsWith('Other: '));
+                    if (customBtn.classList.contains('is-selected')) {
+                        if (existingIdx !== -1) {
+                            arr[existingIdx] = formatted;
+                        } else {
+                            arr.push(formatted);
+                        }
+                    } else if (existingIdx !== -1) {
+                        arr.splice(existingIdx, 1);
+                    }
+                }
+            }
+
+            function selectOption(panel, btn) {
+                const key = panel.dataset.key;
+                const mode = panel.dataset.mode;
+                const isCustom = btn.classList.contains('is-custom-option');
+                const customBox = panel.querySelector('.custom-answer-box');
+                const customInput = panel.querySelector('.custom-answer-input');
+                const value = btn.dataset.value || '';
+                const msg = panel.querySelector('.validation-msg');
+                if (msg) msg.classList.remove('is-visible');
+
+                if (mode === 'single') {
+                    panel.querySelectorAll('.option-row').forEach((row) => {
+                        const active = row === btn;
+                        row.classList.toggle('is-selected', active);
+                        row.setAttribute('aria-pressed', active ? 'true' : 'false');
+                    });
+
+                    if (isCustom) {
+                        if (customBox) customBox.hidden = false;
+                        syncCustomAnswer(panel);
+                        if (customInput) setTimeout(() => customInput.focus(), 20);
+                    } else {
+                        if (customBox) customBox.hidden = true;
+                        responses[key] = value;
+                    }
+                } else if (mode === 'multi') {
+                    const max = Number(panel.dataset.max || 99);
+                    const arr = responses[key];
+
+                    if (isCustom) {
+                        const isCurrentlySelected = btn.classList.contains('is-selected');
+                        if (isCurrentlySelected) {
+                            btn.classList.remove('is-selected');
+                            btn.setAttribute('aria-pressed', 'false');
+                            if (customBox) customBox.hidden = true;
+                            if (customInput) customInput.value = '';
+                            syncCustomAnswer(panel);
+                        } else if (arr.length < max) {
+                            btn.classList.add('is-selected');
+                            btn.setAttribute('aria-pressed', 'true');
+                            if (customBox) customBox.hidden = false;
+                            syncCustomAnswer(panel);
+                            if (customInput) setTimeout(() => customInput.focus(), 20);
+                        }
+                    } else {
+                        const idx = arr.indexOf(value);
+                        if (idx !== -1) {
+                            arr.splice(idx, 1);
+                            btn.classList.remove('is-selected');
+                            btn.setAttribute('aria-pressed', 'false');
+                        } else if (arr.length < max) {
+                            arr.push(value);
+                            btn.classList.add('is-selected');
+                            btn.setAttribute('aria-pressed', 'true');
+                        }
+                    }
+
+                    if (key === 'tools' && appPickerWrap) {
+                        const hasApps = arr.includes('Meditation or mindfulness apps');
+                        appPickerWrap.hidden = !hasApps;
+                        if (!hasApps) {
+                            responses.appsUsed = [];
+                            appPills.forEach((p) => {
+                                p.classList.remove('is-selected');
+                                p.setAttribute('aria-pressed', 'false');
+                            });
+                        }
+                    }
+                    if (key === 'abandonment' && frictionCountNote) {
+                        frictionCountNote.textContent = `${arr.length} / ${max} selected`;
+                    }
+                    if (key === 'topFeatures' && featuresCountNote) {
+                        featuresCountNote.textContent = `${arr.length} / ${max} selected`;
+                    }
+                }
+            }
+
+            panels.forEach((panel) => {
+                const mode = panel.dataset.mode;
+                if (mode !== 'single' && mode !== 'multi') return;
+
+                const stack = panel.querySelector('.options-stack');
+                if (stack && !stack.querySelector('.is-custom-option')) {
+                    const nextNum = stack.querySelectorAll('.option-row').length + 1;
+                    const customBtn = document.createElement('button');
+                    customBtn.type = 'button';
+                    customBtn.className = 'option-row is-custom-option';
+                    if (mode === 'multi') customBtn.setAttribute('data-mode', 'multi');
+                    customBtn.setAttribute('data-value', 'Other');
+                    customBtn.setAttribute('aria-pressed', 'false');
+                    customBtn.innerHTML = `
+                        <span class="option-key">${nextNum}</span>
+                        <span class="option-copy"><span class="option-label">Other (write your own answer)</span></span>
+                        <span class="option-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                    `;
+                    stack.appendChild(customBtn);
+
+                    const box = document.createElement('div');
+                    box.className = 'custom-answer-box';
+                    box.hidden = true;
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.className = 'custom-answer-input';
+                    input.placeholder = 'Write your own answer...';
+                    input.setAttribute('aria-label', 'Write your own answer');
+                    input.addEventListener('input', () => {
+                        const msg = panel.querySelector('.validation-msg');
+                        if (msg) msg.classList.remove('is-visible');
+                        syncCustomAnswer(panel);
+                    });
+                    box.appendChild(input);
+                    stack.insertAdjacentElement('afterend', box);
+                }
+
+                panel.querySelectorAll('.option-row').forEach((btn) => {
+                    btn.addEventListener('click', () => selectOption(panel, btn));
+                });
+            });
+
+            function toggleDreamPill(pill, val) {
+                const panel = pill.closest('.step-panel');
+                const msg = panel ? panel.querySelector('.validation-msg') : null;
+                if (msg) msg.classList.remove('is-visible');
+
+                const idx = responses.dreamFeatures.indexOf(val);
+                if (idx !== -1) {
+                    responses.dreamFeatures.splice(idx, 1);
+                    pill.classList.remove('is-selected');
+                    pill.setAttribute('aria-pressed', 'false');
+                } else {
+                    responses.dreamFeatures.push(val);
+                    pill.classList.add('is-selected');
+                    pill.setAttribute('aria-pressed', 'true');
+                }
+            }
+
+            function closeInlineDreamEditor() {
+                if (dreamInlinePill) dreamInlinePill.hidden = true;
+                if (dreamMakeOwnBtn) dreamMakeOwnBtn.hidden = false;
+                if (dreamInlineInput) dreamInlineInput.value = '';
+            }
+
+            function commitInlineDreamFeature() {
+                if (!dreamInlineInput) return;
+                const val = dreamInlineInput.value.trim();
+                if (!val) {
+                    closeInlineDreamEditor();
+                    return;
+                }
+
+                if (!responses.dreamFeatures.includes(val)) {
+                    responses.dreamFeatures.push(val);
+                    const newPill = document.createElement('button');
+                    newPill.type = 'button';
+                    newPill.className = 'dream-pill is-selected is-custom-created';
+                    newPill.setAttribute('data-value', val);
+                    newPill.setAttribute('aria-pressed', 'true');
+                    newPill.textContent = val;
+                    newPill.addEventListener('click', () => toggleDreamPill(newPill, val));
+                    if (dreamInlinePill && dreamInlinePill.parentNode) {
+                        dreamInlinePill.insertAdjacentElement('afterend', newPill);
+                    }
+                }
+
+                const panel = dreamPillsWrap ? dreamPillsWrap.closest('.step-panel') : null;
+                const msg = panel ? panel.querySelector('.validation-msg') : null;
+                if (msg) msg.classList.remove('is-visible');
+
+                closeInlineDreamEditor();
+            }
+
+            if (dreamMakeOwnBtn && dreamInlinePill && dreamInlineInput) {
+                dreamMakeOwnBtn.addEventListener('click', () => {
+                    dreamMakeOwnBtn.hidden = true;
+                    dreamInlinePill.hidden = false;
+                    setTimeout(() => dreamInlineInput.focus(), 10);
+                });
+            }
+
+            if (dreamInlineAddBtn) {
+                dreamInlineAddBtn.addEventListener('click', commitInlineDreamFeature);
+            }
+
+            if (dreamInlineInput) {
+                dreamInlineInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        commitInlineDreamFeature();
+                    } else if (e.key === 'Escape') {
+                        e.preventDefault();
+                        closeInlineDreamEditor();
+                    }
+                });
+            }
+
+            dreamPills.forEach((pill) => {
+                pill.addEventListener('click', () => {
+                    toggleDreamPill(pill, pill.dataset.value || '');
+                });
+            });
+
+            appPills.forEach((pill) => {
+                pill.addEventListener('click', () => {
+                    const appName = pill.dataset.app || '';
+                    const idx = responses.appsUsed.indexOf(appName);
+                    if (idx !== -1) {
+                        responses.appsUsed.splice(idx, 1);
+                        pill.classList.remove('is-selected');
+                        pill.setAttribute('aria-pressed', 'false');
+                    } else {
+                        responses.appsUsed.push(appName);
+                        pill.classList.add('is-selected');
+                        pill.setAttribute('aria-pressed', 'true');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.choice-pills').forEach((group) => {
+                const pKey = group.getAttribute('data-profile-key') || group.getAttribute('data-extra-key');
+                if (!pKey) return;
+                const pills = Array.from(group.querySelectorAll('.choice-pill'));
+                pills.forEach((pill) => {
+                    pill.addEventListener('click', () => {
+                        const val = pill.dataset.value || '';
+                        const isAlready = responses[pKey] === val;
+                        responses[pKey] = isAlready ? '' : val;
+                        pills.forEach((p) => {
+                            const selected = !isAlready && p === pill;
+                            p.classList.toggle('is-selected', selected);
+                            p.setAttribute('aria-pressed', selected ? 'true' : 'false');
+                        });
+                    });
+                });
+            });
+
+            if (skipSafetyBtn) {
+                skipSafetyBtn.addEventListener('click', () => {
+                    responses.safety = 'Skipped';
+                    const panel = getActivePanel();
+                    if (panel) {
+                        panel.querySelectorAll('.option-row.is-selected').forEach((r) => {
+                            r.classList.remove('is-selected');
+                            r.setAttribute('aria-pressed', 'false');
+                        });
+                    }
+                    currentStep += 1;
+                    updateView();
+                });
+            }
+
+            async function submitSurveyToMail() {
+                if (isSubmitting) return;
+                isSubmitting = true;
+                if (submitErrorMsg) {
+                    submitErrorMsg.textContent = '';
+                    submitErrorMsg.classList.remove('is-visible');
+                }
+                nextBtn.disabled = true;
+                nextBtn.textContent = 'Sending...';
+
+                const payload = {
+                    _subject: `Meditation UX Survey${responses.name ? ` — from ${responses.name}` : ''}`,
+                    _template: 'table',
+                    _captcha: 'false',
+                    SubmittedAt: new Date().toLocaleString()
+                };
+
+                summaryLabels.forEach(([key, label]) => {
+                    const raw = responses[key];
+                    const formatted = Array.isArray(raw) ? raw.join(' · ') : raw;
+                    payload[label] = formatted || 'Not provided';
+                });
+
+                try {
+                    const response = await fetch(`https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await response.json();
+                    if (response.ok && data.success !== 'false') {
+                        currentStep += 1;
+                        updateView();
+                    } else {
+                        if (submitErrorMsg) {
+                            submitErrorMsg.textContent = (data && data.message) ? String(data.message) : 'Could not send response. Please try again.';
+                            submitErrorMsg.classList.add('is-visible');
+                        }
+                        nextBtn.textContent = 'Submit response';
+                    }
+                } catch (_) {
+                    if (submitErrorMsg) {
+                        submitErrorMsg.textContent = 'Network issue while sending. Please check your connection and try again.';
+                        submitErrorMsg.classList.add('is-visible');
+                    }
+                    nextBtn.textContent = 'Submit response';
+                } finally {
+                    isSubmitting = false;
+                    nextBtn.disabled = false;
+                }
+            }
+
+            function goNext() {
+                if (isSubmitting) return;
+                if (currentStep > TOTAL_QUESTIONS) {
+                    Object.keys(responses).forEach((k) => {
+                        responses[k] = Array.isArray(responses[k]) ? [] : '';
+                    });
+                    feedbackInput.value = '';
+                    if (locationInput) locationInput.value = '';
+                    if (nameInput) nameInput.value = '';
+                    if (emailInput) emailInput.value = '';
+                    if (frictionCountNote) frictionCountNote.textContent = '0 / 3 selected';
+                    if (featuresCountNote) featuresCountNote.textContent = '0 / 3 selected';
+                    if (appPickerWrap) appPickerWrap.hidden = true;
+                    closeInlineDreamEditor();
+                    document.querySelectorAll('.dream-pill.is-custom-created').forEach((el) => el.remove());
+                    document.querySelectorAll('.custom-answer-input').forEach((inp) => { inp.value = ''; });
+                    document.querySelectorAll('.custom-answer-box').forEach((box) => { box.hidden = true; });
+                    document.querySelectorAll('.option-row.is-selected, .choice-pill.is-selected, .app-pill.is-selected, .dream-pill.is-selected').forEach((row) => {
+                        row.classList.remove('is-selected');
+                        row.setAttribute('aria-pressed', 'false');
+                    });
+                    document.querySelectorAll('.validation-msg.is-visible').forEach((m) => m.classList.remove('is-visible'));
+                    currentStep = 0;
+                    updateView();
+                    return;
+                }
+
+                if (currentStep === 17) {
+                    responses.feedback = feedbackInput.value.trim();
+                }
+
+                if (currentStep === 18) {
+                    responses.location = locationInput ? locationInput.value.trim() : '';
+                    responses.name = nameInput ? nameInput.value.trim() : '';
+                    responses.email = emailInput ? emailInput.value.trim() : '';
+                    submitSurveyToMail();
+                    return;
+                }
+
+                if (!validateStep()) return;
+                currentStep += 1;
+                updateView();
+            }
+
+            function goBack() {
+                if (currentStep > 0 && currentStep <= TOTAL_QUESTIONS) {
+                    currentStep -= 1;
+                    updateView();
+                }
+            }
+
+            prevBtn.addEventListener('click', goBack);
+            nextBtn.addEventListener('click', goNext);
+
+            document.addEventListener('keydown', (e) => {
+                const activeTag = document.activeElement ? document.activeElement.tagName : '';
+                if (activeTag === 'TEXTAREA' || activeTag === 'INPUT') {
+                    if (activeTag === 'INPUT' && e.key === 'Enter') {
+                        e.preventDefault();
+                        goNext();
+                    } else if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+                        e.preventDefault();
+                        goNext();
+                    }
+                    return;
+                }
+
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    goNext();
+                    return;
+                }
+
+                if (e.key >= '1' && e.key <= '6') {
+                    const panel = getActivePanel();
+                    if (!panel) return;
+                    const idx = Number(e.key) - 1;
+                    const rows = panel.querySelectorAll('.option-row');
+                    if (rows[idx]) {
+                        e.preventDefault();
+                        selectOption(panel, rows[idx]);
+                    }
+                }
+            });
+
+            const audioPlayBtn = document.getElementById('audioPlayBtn');
+            const audioPlayLabel = document.getElementById('audioPlayLabel');
+            const audioAutoBtn = document.getElementById('audioAutoBtn');
+            const introAudioSwitch = document.getElementById('introAudioSwitch');
+            const speechSupported = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+            let autoReadEnabled = false;
+            let isSpeaking = false;
+            let currentAudio = null;
+
+            function setSpeakingUI(active) {
+                isSpeaking = active;
+                if (!audioPlayBtn || !audioPlayLabel) return;
+                audioPlayBtn.classList.toggle('is-active', active);
+                audioPlayBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+                audioPlayLabel.textContent = active ? 'Stop' : 'Listen';
+            }
+
+            function stopSpeech() {
+                if (currentAudio) {
+                    currentAudio.pause();
+                    currentAudio.currentTime = 0;
+                    currentAudio = null;
+                }
+                if (speechSupported) {
+                    window.speechSynthesis.cancel();
+                }
+                setSpeakingUI(false);
+            }
+
+            function getStepSpeechText() {
+                const panel = getActivePanel();
+                if (!panel) return '';
+                const titleEl = panel.querySelector('.q-title, .intro-title');
+                const helperEl = panel.querySelector('.q-helper, .intro-lead');
+                const parts = [];
+                if (titleEl && titleEl.textContent) parts.push(titleEl.textContent.trim());
+                if (helperEl && helperEl.textContent) parts.push(helperEl.textContent.trim());
+                return parts.join('. ');
+            }
+
+            let cachedVoices = speechSupported ? window.speechSynthesis.getVoices() : [];
+            if (speechSupported && 'onvoiceschanged' in window.speechSynthesis) {
+                window.speechSynthesis.addEventListener('voiceschanged', () => {
+                    cachedVoices = window.speechSynthesis.getVoices();
+                });
+            }
+
+            function pickBestNaturalVoice() {
+                const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
+                const english = voices.filter((v) => /^en/i.test(v.lang));
+                if (!english.length) return null;
+
+                function scoreVoice(v) {
+                    const n = v.name;
+                    let score = 0;
+                    if (/online \(natural\)/i.test(n) || /\bnatural\b/i.test(n)) score += 100;
+                    if (/\b(aria|jenny|ava|emma|sonia|libby|guy|ryan)\b/i.test(n)) score += 40;
+                    if (/google uk english female|google us english/i.test(n)) score += 35;
+                    if (/\b(samantha|karen|serena|moira|daniel)\b/i.test(n)) score += 30;
+                    if (/google/i.test(n)) score += 15;
+                    if (/david|zira|mark|hazel|george|susan|espeak/i.test(n)) score -= 50;
+                    if (/^en-US/i.test(v.lang) || /^en-GB/i.test(v.lang)) score += 5;
+                    return score;
+                }
+
+                return english.slice().sort((a, b) => scoreVoice(b) - scoreVoice(a))[0];
+            }
+
+            function speakFallbackTTS() {
+                if (!speechSupported) {
+                    setSpeakingUI(false);
+                    return;
+                }
+                const text = getStepSpeechText();
+                if (!text) {
+                    setSpeakingUI(false);
+                    return;
+                }
+
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.94;
+                utterance.pitch = 1.0;
+
+                const preferred = pickBestNaturalVoice();
+                if (preferred) {
+                    utterance.voice = preferred;
+                    utterance.lang = preferred.lang;
+                }
+
+                utterance.onstart = () => setSpeakingUI(true);
+                utterance.onend = () => setSpeakingUI(false);
+                utterance.onerror = () => setSpeakingUI(false);
+
+                setSpeakingUI(true);
+                window.speechSynthesis.speak(utterance);
+            }
+
+            function speakCurrentStep() {
+                stopSpeech();
+                const audioSrc = `assets/survey-audio/step-${currentStep}.mp3`;
+                const audio = new Audio(audioSrc);
+                currentAudio = audio;
+                setSpeakingUI(true);
+
+                audio.addEventListener('ended', () => {
+                    if (currentAudio === audio) {
+                        currentAudio = null;
+                        setSpeakingUI(false);
+                    }
+                });
+
+                audio.addEventListener('error', () => {
+                    if (currentAudio === audio) {
+                        currentAudio = null;
+                        speakFallbackTTS();
+                    }
+                });
+
+                audio.play().catch(() => {
+                    if (currentAudio === audio) {
+                        currentAudio = null;
+                        speakFallbackTTS();
+                    }
+                });
+            }
+
+            if (audioPlayBtn) {
+                audioPlayBtn.addEventListener('click', () => {
+                    if (isSpeaking) {
+                        stopSpeech();
+                    } else {
+                        speakCurrentStep();
+                    }
+                });
+            }
+
+            function setAutoRead(enabled) {
+                autoReadEnabled = enabled;
+                if (audioAutoBtn) {
+                    audioAutoBtn.classList.toggle('is-active', autoReadEnabled);
+                    audioAutoBtn.setAttribute('aria-pressed', autoReadEnabled ? 'true' : 'false');
+                }
+                if (introAudioSwitch) {
+                    introAudioSwitch.classList.toggle('is-on', autoReadEnabled);
+                    introAudioSwitch.setAttribute('aria-checked', autoReadEnabled ? 'true' : 'false');
+                }
+                if (autoReadEnabled) {
+                    speakCurrentStep();
+                } else {
+                    stopSpeech();
+                }
+            }
+
+            if (audioAutoBtn) {
+                audioAutoBtn.addEventListener('click', () => setAutoRead(!autoReadEnabled));
+            }
+
+            if (introAudioSwitch) {
+                introAudioSwitch.addEventListener('click', () => setAutoRead(!autoReadEnabled));
+            }
+
+            window.addEventListener('beforeunload', stopSpeech);
+
+            updateView();
+        })();
+    </script>
+</body>
+</html>
